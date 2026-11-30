@@ -62,13 +62,17 @@
 .pdt-cats{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}.pdt-tag{font:inherit;font-size:.75rem;font-weight:600;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:.05rem .45rem;cursor:pointer}.pdt-tag:hover{border-color:var(--c)}
 .pdt-act{display:flex;gap:.2rem}.pdt-star,.pdt-one-ics{font-size:1.2rem;line-height:1;background:none;border:0;cursor:pointer;padding:.25rem;border-radius:8px;color:var(--mut)}.pdt-star[aria-pressed="true"]{color:#e0a100}.pdt-star:hover,.pdt-one-ics:hover{background:var(--bg)}
 .pdt-empty{padding:1.2rem;background:var(--card);border:1px dashed var(--line);border-radius:10px;margin-top:1rem}
+.pdt-favbar{margin-top:.7rem;padding:.55rem .7rem;background:#fff8e1;border:1px solid #f0d68a;border-radius:12px}.pdt-favbar[hidden],.pdt-shared[hidden]{display:none}
+.pdt-shared{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-top:.7rem;padding:.6rem .8rem;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px solid var(--acc);border-radius:12px}
+#pdt-print{display:none}
+@media print{html.pdt-printing body>*:not(#pdt-print){display:none!important}html.pdt-printing #pdt-print{display:block;font-size:11pt;color:#000}#pdt-print h1{font-size:16pt;margin:0 0 .3rem}#pdt-print table{width:100%;border-collapse:collapse;margin:.6rem 0}#pdt-print th,#pdt-print td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;font-size:10pt;text-transform:none;letter-spacing:0;color:#000}#pdt-print td:first-child{white-space:nowrap}}
 .pdt-notes{columns:2;column-gap:1.5rem}.pdt-notes li{break-inside:avoid;margin-bottom:.35rem}
 @media(max-width:700px){.pdt-lab{min-width:100%}.pdt-it{grid-template-columns:3.6rem minmax(0,1fr)}.pdt-act{grid-column:2;justify-content:flex-start}.pdt-notes{columns:1}}
 @media print{.pdt-filters,.pdt-act{display:none}.pdt-day{position:static}.pdt-it{break-inside:avoid}}
 </style><div class="theme-head"><a class="back" href="index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button>
 <div class="ev-head"><div><div class="kicker">Championnats de France · saison 2026-2027</div><h1>49<sup>e</sup> Championnat de France 10/18&nbsp;m</h1>
 <p class="lead">Le rendez-vous national du tir à 10 m et de l’arbalète field à 18 m : carabine, pistolet, cible mobile, para tir et arbalète, à Châlons-en-Champagne.</p>
-<div class="ev-facts"><div><small>Dates</small><b>du 8 au 13 février 2027</b></div><div><small>Lieu</small><b>Châlons-en-Champagne (CHA)</b></div><div><small>Organisateur</small><b>FFTir</b></div></div></div>
+<div class="ev-facts"><div><small>Dates</small><b>du 8 au 13 février 2027</b></div><div><small>Lieu</small><b>Châlons-en-Champagne (CHA)</b></div><div><small>Organisateur</small><a href="https://www.fftir.org/" target="_blank" rel="noopener" title="Fédération Française de Tir"><img src="img/logo-fftir.webp" alt="FFTir – Fédération Française de Tir" width="120" height="59" style="display:block;width:110px;height:auto;margin-top:.2rem"></a></div></div></div>
 <img class="ev-logo" src="img/49e-cdf-10-18m-chalons.png" alt="Logo du 49e Championnat de France de tir, Châlons-en-Champagne" width="800" height="800"></div></div>
 
 <section id="epreuves" class="first"><div class="kicker">Qui tire ?</div><h2>Les disciplines</h2>
@@ -81,7 +85,7 @@
 </section>
 
 <section id="plan-de-tir"><div class="kicker">Qui tire quand ?</div><h2>Le plan de tir</h2>
-<p>Le plan de tir prévisionnel de la FFTir (version du 01/10/2026) : <b>166 créneaux</b> du lundi 8 au samedi 13 février 2027. Choisissez un ou plusieurs critères pour retrouver vos relais, vos finales ou ceux de votre club. Touchez l’étoile ☆ pour garder un relais dans « Mes relais », et 📅 pour l’ajouter à votre agenda.</p>
+<p>Le plan de tir prévisionnel de la FFTir (version du 01/10/2026) : <b>166 créneaux</b> du lundi 8 au samedi 13 février 2027. Choisissez un ou plusieurs critères pour retrouver vos relais, vos finales ou ceux de votre club. Touchez l’étoile ☆ pour garder un créneau dans « Mes séries », et 📅 pour l’ajouter à votre agenda.</p>
 <div class="tip"><b>Plan prévisionnel :</b> il peut être modifié à tout moment, les mises à jour sont publiées sur le site fédéral. Pour le pistolet et la carabine 10 m, <b>l’heure affichée est celle du 1er coup de match</b> : les 25 minutes d’installation, de préparation et d’essais commencent avant.</div>
 <div id="pdt-app"><noscript><p>La recherche a besoin de JavaScript. Consultez le <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir en PDF</a>.</p></noscript></div>
 <h3 style="margin-top:1.5rem">À savoir</h3>
@@ -96,7 +100,7 @@
 <p class="note">Données reprises du <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir PDF de la FFTir</a> (version du 01/10/2026) : en cas de différence, c’est le document fédéral qui fait foi. Le n° 37 figure deux fois dans le document (carabine CF et carabine S3).</p>
 </section>
 <script src="js/pdt-cdf10-2027.js?v=20261130"></script>
-<script src="js/pdt-app.js?v=20261130b"></script>
+<script src="js/pdt-app.js?v=20261130d"></script>
 <section id="documents"><div class="kicker">Informations sportives</div><h2>Les documents de la FFTir</h2>
 <div class="sec-tiles"><a class="tile-page" href="#plan-de-tir"><small>Version du 01/10/2026</small><b>Le plan de tir : recherche →</b></a><a class="tile-page" href="docs/plan-de-tir-cdf-10-18m-2027.pdf"><small>Version du 01/10/2026</small><b>Le plan de tir (PDF) ⬇</b></a><a class="tile-page" href="https://www.fftir.org/wp-content/uploads/2026/10/TABLEAU-DEROGATION-V2.pdf" target="_blank" rel="noopener"><small>Dérogations</small><b>Les sportifs pouvant prétendre à une dérogation (PDF) ↗</b></a></div>
 <h3 style="margin-top:1.2rem">Fiches match mixte par équipe – régional</h3>

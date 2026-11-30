@@ -20,6 +20,7 @@
   var FK = 'mts-pdt-cdf10-2027';
   var fav = load();
   var st = { q: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false };
+  var shared = null; /* séries reçues par un lien « Partager mes séries » */
 
   function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -39,7 +40,12 @@
   root.innerHTML =
     '<div class="pdt-filters">' +
     '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de relais, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
-    '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes relais <span id="pdt-fn"></span></button></div>' +
+    '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes séries <span id="pdt-fn"></span></button></div>' +
+    '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
+    '<button type="button" class="pdt-btn" id="pdt-fshare">↗ Partager mes séries</button>' +
+    '<button type="button" class="pdt-btn" id="pdt-fprint">🖨 Imprimer mes séries</button>' +
+    '<button type="button" class="pdt-btn" id="pdt-fics">📅 Mes séries dans l’agenda</button></div>' +
+    '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return '<i style="background:' + COL[v] + '"></i>' + esc(v); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
@@ -50,7 +56,7 @@
     '<label>Pas de tir<select id="pdt-l"><option value="">Tous</option>' + LIEUX.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
     '</div>' +
     '<div class="pdt-row pdt-acts"><span id="pdt-count" aria-live="polite"></span><span class="pdt-sp"></span>' +
-    '<button type="button" class="pdt-btn" id="pdt-ics" title="Ajouter les relais affichés à votre agenda (fichier .ics)">📅 Agenda (.ics)</button>' +
+    '<button type="button" class="pdt-btn" id="pdt-ics" title="Ajouter les créneaux affichés à votre agenda (fichier .ics)">📅 Agenda (.ics)</button>' +
     '<button type="button" class="pdt-btn" id="pdt-link" title="Copier le lien de cette recherche">🔗 Lien de la recherche</button>' +
     '<button type="button" class="pdt-btn" id="pdt-reset">Tout effacer</button></div>' +
     '</div><div id="pdt-res"></div>';
@@ -71,7 +77,32 @@
   $('pdt-e').addEventListener('change', function () { st.e = this.value; render(); });
   $('pdt-l').addEventListener('change', function () { st.l = this.value; render(); });
   $('pdt-f').addEventListener('click', function () { st.f = !st.f; render(); });
-  $('pdt-reset').addEventListener('click', function () { st = { q: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false }; render(); });
+  $('pdt-reset').addEventListener('click', function () { st = { q: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false }; shared = null; render(); });
+  function favItems() { return ITEMS.filter(function (x) { return fav.indexOf(x.id) >= 0; }); }
+  function favLink() { return location.origin + location.pathname + '#pdt?r=' + favItems().map(function (x) { return ITEMS.indexOf(x); }).join('.'); }
+  $('pdt-fshare').addEventListener('click', function () {
+    var u = favLink(), b = this, n = favItems().length;
+    var txt = 'Mes ' + n + (n > 1 ? ' séries' : ' série') + ' au 49e Championnat de France 10/18 m (Châlons-en-Champagne, 8-13 février 2027)';
+    function ok() { b.textContent = '✓ Lien copié'; setTimeout(function () { b.textContent = '↗ Partager mes séries'; }, 1800); }
+    if (navigator.share) { navigator.share({ title: 'Mes séries – CdF 10/18 m', text: txt, url: u }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copiez ce lien :', u); }); else prompt('Copiez ce lien :', u);
+  });
+  $('pdt-fprint').addEventListener('click', function () { printList(favItems(), 'Mes séries'); });
+  $('pdt-fics').addEventListener('click', function () { var r = favItems(); if (r.length) ics(r, 'mes-series-cdf-10-18m'); });
+  root.addEventListener('click', function (e) {
+    var a = e.target.closest('#pdt-sh-add'); if (a) { shared.forEach(function (x) { if (fav.indexOf(x.id) < 0) fav.push(x.id); }); save(); shared = null; st.f = true; render(); return; }
+    var c = e.target.closest('#pdt-sh-close'); if (c) { shared = null; render(); return; }
+    var p = e.target.closest('#pdt-sh-print'); if (p) { printList(shared, 'Séries partagées'); }
+  });
+  function printList(list, name) {
+    var w = document.createElement('div'); w.id = 'pdt-print';
+    var h = '<h1>' + esc(name) + ' – 49<sup>e</sup> Championnat de France 10/18 m</h1><p>Châlons-en-Champagne, Parc des expositions Le Capitole · plan de tir prévisionnel FFTir du ' + esc(D.version) + ' · actu.montirsportif.com</p><table><thead><tr><th>Jour</th><th>Heure</th><th>N°</th><th>Créneau</th><th>Pas de tir</th></tr></thead><tbody>';
+    list.forEach(function (x) { h += '<tr><td>' + esc(dayLong(x.date).replace(' 2027', '')) + '</td><td>' + x.debut + ' – ' + x.fin + '</td><td>' + esc(x.n || '') + '</td><td><b>' + esc(title(x)) + '</b>' + (x.det ? '<br><small>' + esc(x.det) + '</small>' : '') + '</td><td>' + esc(x.lieu) + '</td></tr>'; });
+    w.innerHTML = h + '</tbody></table><p><small>Pistolet et carabine : l’heure affichée est celle du 1er coup de match (25 min d’installation, préparation et essais avant). Plan susceptible de modifications : vérifiez sur le site fédéral.</small></p>';
+    document.body.appendChild(w); document.documentElement.classList.add('pdt-printing');
+    function done() { document.documentElement.classList.remove('pdt-printing'); w.remove(); window.removeEventListener('afterprint', done); }
+    window.addEventListener('afterprint', done); window.print(); setTimeout(function () { if (document.getElementById('pdt-print')) done(); }, 60000);
+  }
   $('pdt-ics').addEventListener('click', function () { var r = filter(); if (r.length) ics(r, 'plan-de-tir-cdf-10-18m'); });
   $('pdt-link').addEventListener('click', function () {
     var u = location.href; var b = this;
@@ -83,6 +114,7 @@
   function filter() {
     var q = norm(st.q).split(/\s+/).filter(Boolean);
     return ITEMS.filter(function (x) {
+      if (shared && shared.indexOf(x) < 0) return false;
       if (st.f && fav.indexOf(x.id) < 0) return false;
       if (st.j.length && st.j.indexOf(x.date + '|' + x.jour) < 0) return false;
       if (st.d.length && st.d.indexOf(x.disc) < 0) return false;
@@ -104,11 +136,14 @@
     Array.prototype.forEach.call(root.querySelectorAll('.pdt-chip'), function (b) { b.setAttribute('aria-pressed', st[b.dataset.k].indexOf(b.dataset.v) >= 0 ? 'true' : 'false'); });
     $('pdt-c').value = st.c; $('pdt-e').value = st.e; $('pdt-l').value = st.l; if ($('pdt-q').value !== st.q) $('pdt-q').value = st.q;
     $('pdt-f').setAttribute('aria-pressed', st.f ? 'true' : 'false'); $('pdt-fn').textContent = fav.length ? '(' + fav.length + ')' : '';
+    $('pdt-favbar').hidden = !fav.length; $('pdt-fn2').textContent = fav.length + (fav.length > 1 ? ' séries dans Mes séries' : ' série dans Mes séries');
+    $('pdt-shared').hidden = !shared;
+    if (shared) $('pdt-shared').innerHTML = '<b>Séries partagées avec vous (' + shared.length + ')</b><span class="pdt-sp"></span><button type="button" class="pdt-btn" id="pdt-sh-add">★ Les ajouter à mes séries</button><button type="button" class="pdt-btn" id="pdt-sh-print">🖨 Imprimer</button><button type="button" class="pdt-btn" id="pdt-sh-close">Voir tout le plan</button>';
     var r = filter();
     $('pdt-count').textContent = r.length + (r.length > 1 ? ' créneaux' : ' créneau') + (r.length === ITEMS.length ? '' : ' sur ' + ITEMS.length);
     $('pdt-ics').disabled = !r.length;
     var h = '', day = '';
-    if (!r.length) h = '<p class="pdt-empty">' + (st.f && !fav.length ? 'Aucun relais dans « Mes relais » : touchez l’étoile ☆ d’un relais pour l’y ajouter.' : 'Aucun créneau ne correspond. Enlevez un critère ou touchez « Tout effacer ».') + '</p>';
+    if (!r.length) h = '<p class="pdt-empty">' + (st.f && !fav.length ? 'Aucune série dans « Mes séries » : touchez l’étoile ☆ d’un créneau pour l’y ajouter.' : 'Aucun créneau ne correspond. Enlevez un critère ou touchez « Tout effacer ».') + '</p>';
     r.forEach(function (x) {
       if (x.date !== day) { if (day) h += '</ol>'; day = x.date; h += '<h4 class="pdt-day">' + esc(dayLong(x.date)) + '</h4><ol class="pdt-list">'; }
       var on = fav.indexOf(x.id) >= 0, c = COL[x.disc] || '#5a6676';
@@ -118,7 +153,7 @@
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta"><span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
         (x.cat.length ? '<div class="pdt-cats">' + x.cat.map(function (k) { return '<button type="button" class="pdt-tag" data-k="c" data-v="' + esc(k) + '" title="' + esc(CAT[k] ? 'Voir tous les créneaux ' + CAT[k] : 'Voir tous les créneaux ' + k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
-        '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes relais' : 'Ajouter à Mes relais') + '">' + (on ? '★' : '☆') + '</button>' +
+        '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
         '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div></li>';
     });
     if (day) h += '</ol>';
@@ -146,6 +181,7 @@
     ['j', 'd', 't', 'h'].forEach(function (k) { if (st[k].length) p.push(k + '=' + encodeURIComponent(st[k].join('~'))); });
     ['c', 'e', 'l'].forEach(function (k) { if (st[k]) p.push(k + '=' + encodeURIComponent(st[k])); });
     if (st.f) p.push('f=1');
+    if (shared) p.push('r=' + shared.map(function (x) { return ITEMS.indexOf(x); }).join('.'));
     var h = p.length ? '#pdt?' + p.join('&') : '';
     if (h !== location.hash && (h || /^#pdt\?/.test(location.hash))) history.replaceState(null, '', location.pathname + location.search + (h || '#plan-de-tir'));
   }
@@ -153,7 +189,8 @@
     var m = location.hash.match(/^#pdt\?(.*)$/); if (!m) return false;
     m[1].split('&').forEach(function (kv) {
       var i = kv.indexOf('='), k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
-      if (['j', 'd', 't', 'h'].indexOf(k) >= 0) st[k] = v.split('~'); else if (k === 'f') st.f = true; else if (k in st) st[k] = v;
+      if (k === 'r') { shared = v.split('.').map(function (i) { return ITEMS[+i]; }).filter(Boolean); if (!shared.length) shared = null; }
+      else if (['j', 'd', 't', 'h'].indexOf(k) >= 0) st[k] = v.split('~'); else if (k === 'f') st.f = true; else if (k in st) st[k] = v;
     });
     return true;
   }
