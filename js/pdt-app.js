@@ -26,6 +26,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function mins(h) { var p = h.split('h'); return +p[0] * 60 + +p[1]; }
+  var INSTALL = 25; /* minutes d'installation, préparation et essais avant le 1er coup de match */
+  function inst(x) { if (x.type !== 'Match') return ''; var m = mins(x.debut) - INSTALL; return ('0' + Math.floor(m / 60)).slice(-2) + 'h' + ('0' + m % 60).slice(-2); }
   function load() { try { return JSON.parse(localStorage.getItem(FK) || '[]'); } catch (e) { return []; } }
   function save() { try { localStorage.setItem(FK, JSON.stringify(fav)); } catch (e) {} }
   function catLabel(c) { return CAT[c] ? c + ' – ' + CAT[c] : c; }
@@ -96,9 +98,9 @@
   });
   function printList(list, name) {
     var w = document.createElement('div'); w.id = 'pdt-print';
-    var h = '<h1>' + esc(name) + ' – 49<sup>e</sup> Championnat de France 10/18 m</h1><p>Châlons-en-Champagne, Parc des expositions Le Capitole · plan de tir prévisionnel FFTir du ' + esc(D.version) + ' · actu.montirsportif.com</p><table><thead><tr><th>Jour</th><th>Heure</th><th>N°</th><th>Créneau</th><th>Pas de tir</th></tr></thead><tbody>';
-    list.forEach(function (x) { h += '<tr><td>' + esc(dayLong(x.date).replace(' 2027', '')) + '</td><td>' + x.debut + ' – ' + x.fin + '</td><td>' + esc(x.n || '') + '</td><td><b>' + esc(title(x)) + '</b>' + (x.det ? '<br><small>' + esc(x.det) + '</small>' : '') + '</td><td>' + esc(x.lieu) + '</td></tr>'; });
-    w.innerHTML = h + '</tbody></table><p><small>Pistolet et carabine : l’heure affichée est celle du 1er coup de match (25 min d’installation, préparation et essais avant). Plan susceptible de modifications : vérifiez sur le site fédéral.</small></p>';
+    var h = '<h1>' + esc(name) + ' – 49<sup>e</sup> Championnat de France 10/18 m</h1><p>Châlons-en-Champagne, Parc des expositions Le Capitole · plan de tir prévisionnel FFTir du ' + esc(D.version) + ' · actu.montirsportif.com</p><table><thead><tr><th>Jour</th><th>Installation</th><th>Match</th><th>N°</th><th>Créneau</th><th>Pas de tir</th></tr></thead><tbody>';
+    list.forEach(function (x) { h += '<tr><td>' + esc(dayLong(x.date).replace(' 2027', '')) + '</td><td>' + (inst(x) || '–') + '</td><td>' + x.debut + ' – ' + x.fin + '</td><td>' + esc(x.n || '') + '</td><td><b>' + esc(title(x)) + '</b>' + (x.det ? '<br><small>' + esc(x.det) + '</small>' : '') + '</td><td>' + esc(x.lieu) + '</td></tr>'; });
+    w.innerHTML = h + '</tbody></table><p><small>Installation = 25 min avant le 1er coup de match (installation, préparation et essais). Plan susceptible de modifications : vérifiez sur le site fédéral.</small></p>';
     document.body.appendChild(w); document.documentElement.classList.add('pdt-printing');
     function done() { document.documentElement.classList.remove('pdt-printing'); w.remove(); window.removeEventListener('afterprint', done); }
     window.addEventListener('afterprint', done); window.print(); setTimeout(function () { if (document.getElementById('pdt-print')) done(); }, 60000);
@@ -148,7 +150,7 @@
       if (x.date !== day) { if (day) h += '</ol>'; day = x.date; h += '<h4 class="pdt-day">' + esc(dayLong(x.date)) + '</h4><ol class="pdt-list">'; }
       var on = fav.indexOf(x.id) >= 0, c = COL[x.disc] || '#5a6676';
       h += '<li class="pdt-it t-' + norm(x.type).replace(/[^a-z]/g, '') + '" style="--c:' + c + '">' +
-        '<div class="pdt-time"><b>' + x.debut + '</b><small>' + x.fin + '</small></div>' +
+        '<div class="pdt-time">' + (inst(x) ? '<span class="pdt-inst" title="Heure d’installation (' + INSTALL + ' min avant le 1er coup de match)">Install. ' + inst(x) + '</span>' : '') + '<b>' + x.debut + '</b><small>' + x.fin + '</small></div>' +
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta"><span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
@@ -208,7 +210,7 @@
         'DTSTART;TZID=Europe/Paris:' + dt(x.date, x.debut), 'DTEND;TZID=Europe/Paris:' + dt(x.date, x.fin),
         'SUMMARY:' + t((x.n ? 'Relais ' + x.n + ' – ' : '') + title(x)),
         'LOCATION:' + t('Parc des expositions Le Capitole, 68 avenue du Président Roosevelt, 51000 Châlons-en-Champagne (' + x.lieu + ')'),
-        'DESCRIPTION:' + t('49e Championnat de France 10/18 m – plan de tir prévisionnel FFTir du ' + D.version + '. ' + x.disc + (x.det ? ' – ' + x.det : '') + '. Vérifiez les mises à jour sur le site fédéral.'),
+        'DESCRIPTION:' + t((inst(x) ? 'Installation à ' + inst(x) + ' (25 min avant le 1er coup de match à ' + x.debut + '). ' : '') + '49e Championnat de France 10/18 m – plan de tir prévisionnel FFTir du ' + D.version + '. ' + x.disc + (x.det ? ' – ' + x.det : '') + '. Vérifiez les mises à jour sur le site fédéral.'),
         'END:VEVENT');
     });
     L.push('END:VCALENDAR');

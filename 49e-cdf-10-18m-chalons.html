@@ -55,7 +55,7 @@
 .pdt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
 .pdt-it{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:.7rem;align-items:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.6rem .7rem}
 .pdt-it.t-finale{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card))}.pdt-it.t-entrainement,.pdt-it.t-ceremonie{opacity:.85}
-.pdt-time b{display:block;font-size:1.05rem}.pdt-time small{color:var(--mut)}
+.pdt-time b{display:block;font-size:1.05rem}.pdt-inst{display:block;font-size:.7rem;font-weight:700;color:var(--c);white-space:nowrap;margin-bottom:.1rem}.pdt-time small{color:var(--mut)}
 .pdt-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.pdt-n{background:var(--c);color:#fff;font-weight:700;border-radius:6px;padding:0 .45rem;font-size:.85rem}
 .pdt-ty{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}.pdt-lib{font-weight:600}
 .pdt-meta{font-size:.85rem;color:var(--mut);margin-top:.15rem}.pdt-disc{color:var(--txt)}
@@ -86,7 +86,7 @@
 
 <section id="plan-de-tir"><div class="kicker">Qui tire quand ?</div><h2>Le plan de tir</h2>
 <p>Le plan de tir prévisionnel de la FFTir (version du 01/10/2026) : <b>166 créneaux</b> du lundi 8 au samedi 13 février 2027. Choisissez un ou plusieurs critères pour retrouver vos relais, vos finales ou ceux de votre club. Touchez l’étoile ☆ pour garder un créneau dans « Mes séries », et 📅 pour l’ajouter à votre agenda.</p>
-<div class="tip"><b>Plan prévisionnel :</b> il peut être modifié à tout moment, les mises à jour sont publiées sur le site fédéral. Pour le pistolet et la carabine 10 m, <b>l’heure affichée est celle du 1er coup de match</b> : les 25 minutes d’installation, de préparation et d’essais commencent avant.</div>
+<div class="tip"><b>Plan prévisionnel :</b> il peut être modifié à tout moment, les mises à jour sont publiées sur le site fédéral. L’heure en gras est celle du 1er coup de match ; <b>l’heure d’installation</b> (« Install. ») est indiquée au-dessus de chaque série : 25 minutes avant, pour l’installation, la préparation et les essais.</div>
 <div id="pdt-app"><noscript><p>La recherche a besoin de JavaScript. Consultez le <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir en PDF</a>.</p></noscript></div>
 <h3 style="margin-top:1.5rem">À savoir</h3>
 <ul class="check pdt-notes">
@@ -100,7 +100,7 @@
 <p class="note">Données reprises du <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir PDF de la FFTir</a> (version du 01/10/2026) : en cas de différence, c’est le document fédéral qui fait foi. Le n° 37 figure deux fois dans le document (carabine CF et carabine S3).</p>
 </section>
 <script src="js/pdt-cdf10-2027.js?v=20261130"></script>
-<script src="js/pdt-app.js?v=20261130d"></script>
+<script src="js/pdt-app.js?v=20261201"></script>
 <section id="documents"><div class="kicker">Informations sportives</div><h2>Les documents de la FFTir</h2>
 <div class="sec-tiles"><a class="tile-page" href="#plan-de-tir"><small>Version du 01/10/2026</small><b>Le plan de tir : recherche →</b></a><a class="tile-page" href="docs/plan-de-tir-cdf-10-18m-2027.pdf"><small>Version du 01/10/2026</small><b>Le plan de tir (PDF) ⬇</b></a><a class="tile-page" href="https://www.fftir.org/wp-content/uploads/2026/10/TABLEAU-DEROGATION-V2.pdf" target="_blank" rel="noopener"><small>Dérogations</small><b>Les sportifs pouvant prétendre à une dérogation (PDF) ↗</b></a></div>
 <h3 style="margin-top:1.2rem">Fiches match mixte par équipe – régional</h3>
