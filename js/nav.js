@@ -21,6 +21,7 @@
   var T = {
     'index.html': ['Accueil', null],
     'calendrier-fftir-2026-2027.html': ['Calendrier sportif FFTir 2026-2027', 'index.html'],
+    '49e-cdf-10-18m-chalons.html': ['49e Championnat de France 10/18 m', 'calendrier-fftir-2026-2027.html'],
     'c-est-nouveau.html': ["C'est nouveau", 'index.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
     'a-propos.html': ['À propos', 'index.html']
