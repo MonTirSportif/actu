@@ -45,8 +45,8 @@
 .pdt-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}.pdt-row input{flex:1 1 260px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:99px;font:inherit;background:var(--bg)}
 .pdt-grp{display:flex;flex-wrap:wrap;gap:.4rem .6rem;align-items:center;margin-top:.7rem}.pdt-lab{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);min-width:6.5rem}
 .pdt-chips{display:flex;flex-wrap:wrap;gap:.35rem}.pdt-chip,.pdt-btn,.pdt-fav-toggle{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--txt);border-radius:99px;padding:.3rem .75rem;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem}
-.pdt-chip i{width:.65rem;height:.65rem;border-radius:50%;display:inline-block}.pdt-chip:hover,.pdt-btn:hover,.pdt-fav-toggle:hover{border-color:var(--acc)}
-.pdt-chip[aria-pressed="true"],.pdt-fav-toggle[aria-pressed="true"]{background:var(--txt);color:#fff;border-color:var(--txt)}.pdt-chip[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+.pdt-pic{width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;display:inline-block;vertical-align:-.3rem;flex:none}.pdt-meta .pdt-pic{margin-right:.3rem}i.pdt-dot{width:.7rem;height:.7rem;vertical-align:0;margin:0 .275rem}.pdt-chip:hover,.pdt-btn:hover,.pdt-fav-toggle:hover{border-color:var(--acc)}
+.pdt-chip[aria-pressed="true"],.pdt-fav-toggle[aria-pressed="true"]{background:var(--txt);color:#fff;border-color:var(--txt)}.pdt-chip[aria-pressed="true"] .pdt-pic{box-shadow:0 0 0 2px #fff}
 .pdt-fav-toggle{font-weight:600}.pdt-btn:disabled{opacity:.5;cursor:default}
 .pdt-sel{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.pdt-sel label{display:flex;flex-direction:column;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);flex:1 1 200px;gap:.25rem}
 .pdt-sel select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;font-weight:400;color:var(--txt);padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
@@ -100,7 +100,7 @@
 <p class="note">Données reprises du <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir PDF de la FFTir</a> (version du 01/10/2026) : en cas de différence, c’est le document fédéral qui fait foi. Le n° 37 figure deux fois dans le document (carabine CF et carabine S3).</p>
 </section>
 <script src="js/pdt-cdf10-2027.js?v=20261130"></script>
-<script src="js/pdt-app.js?v=20261201d"></script>
+<script src="js/pdt-app.js?v=20261201e"></script>
 <section id="documents"><div class="kicker">Informations sportives</div><h2>Les documents de la FFTir</h2>
 <div class="sec-tiles"><a class="tile-page" href="#plan-de-tir"><small>Version du 01/10/2026</small><b>Le plan de tir : recherche →</b></a><a class="tile-page" href="docs/plan-de-tir-cdf-10-18m-2027.pdf"><small>Version du 01/10/2026</small><b>Le plan de tir (PDF) ⬇</b></a><a class="tile-page" href="https://www.fftir.org/wp-content/uploads/2026/10/TABLEAU-DEROGATION-V2.pdf" target="_blank" rel="noopener"><small>Dérogations</small><b>Les sportifs pouvant prétendre à une dérogation (PDF) ↗</b></a></div>
 <h3 style="margin-top:1.2rem">Fiches match mixte par équipe – régional</h3>

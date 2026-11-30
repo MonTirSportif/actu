@@ -5,6 +5,10 @@
   var D = window.PDT_CDF10, ITEMS = D.items.map(function (x, i) { x.id = x.date + '-' + x.debut + '-' + (x.n || '') + '-' + i; return x; });
   var COL = { 'Pistolet 10 m': '#e0601f', 'Pistolet vitesse 10 m': '#12938a', 'Pistolet standard 10 m': '#2c6fb7', 'Carabine 10 m': '#3d8f2a',
     'Arbalète field 18 m': '#b0389a', 'Arbalète match 10 m': '#7656d6', 'Cible mobile 10 m': '#8a5f00', 'Cérémonie': '#5a6676' };
+  /* pictogrammes FFTir des disciplines (l'arbalète n'a pas encore le sien sur le site : pastille de couleur en attendant) */
+  var PIC = { 'Pistolet 10 m': 'picto-pistolet-fftir.png', 'Pistolet vitesse 10 m': 'picto-pistolet-fftir.png', 'Pistolet standard 10 m': 'picto-pistolet-fftir.png',
+    'Carabine 10 m': 'picto-carabine-fftir.png', 'Cible mobile 10 m': 'picto-carabine-fftir.png' };
+  function pic(d, cls) { return PIC[d] ? '<img class="' + cls + '" src="img/' + PIC[d] + '" alt="" width="20" height="20">' : '<i class="' + cls + ' pdt-dot" style="background:' + (COL[d] || '#5a6676') + '"></i>'; }
   var CAT = { S1: 'Seniors 1', S2: 'Seniors 2', S3: 'Seniors 3', D1: 'Dames 1', D2: 'Dames 2', D3: 'Dames 3', CG: 'Cadets garçons', CF: 'Cadettes',
     JG: 'Juniors garçons', JF: 'Juniors filles', Jeunes: 'Jeunes (match mixte)', S: 'Seniors (match mixte)', D: 'Dames (match mixte)',
     P1: 'Para tir P1', P2: 'Para tir P2', P5: 'Para tir P5', R1: 'Para tir R1', R2: 'Para tir R2', R3: 'Para tir R3', R4: 'Para tir R4', R5: 'Para tir R5',
@@ -49,7 +53,7 @@
     '<button type="button" class="pdt-btn" id="pdt-fics">📅 Mes séries dans l’agenda</button></div>' +
     '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
-    '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return '<i style="background:' + COL[v] + '"></i>' + esc(v); }) + '</div>' +
+    '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return pic(v, 'pdt-pic') + esc(v); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Moment</span>' + chips('h', SLOTS.map(function (s) { return s[0]; }), function (v, i) { return SLOTS[i][1]; }) + '</div>' +
     '<div class="pdt-sel">' +
@@ -151,7 +155,7 @@
         '<dl class="pdt-time">' + (inst(x) ? '<div class="pdt-inst" title="Heure d’installation (' + INSTALL + ' min avant le 1er coup de match)"><dt>Inst.</dt><dd>' + inst(x) + '</dd></div>' : '') + '<div class="pdt-deb"><dt>Début</dt><dd>' + x.debut + '</dd></div><div class="pdt-fin"><dt>Fin</dt><dd>' + x.fin + '</dd></div></dl>' +
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
-        '<div class="pdt-meta"><span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
+        '<div class="pdt-meta">' + (x.type !== 'Cérémonie' ? pic(x.disc, 'pdt-pic') : '') + '<span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
         '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
         '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div></li>';
     });
