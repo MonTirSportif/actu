@@ -71,8 +71,6 @@
     if (s) { var id = s.dataset.id, j = fav.indexOf(id); if (j >= 0) fav.splice(j, 1); else fav.push(id); save(); render(); return; }
     var c = e.target.closest('.pdt-one-ics');
     if (c) { var it = ITEMS.filter(function (x) { return x.id === c.dataset.id; }); ics(it, 'relais-' + (it[0].n || 'cdf10')); return; }
-    var t = e.target.closest('.pdt-tag');
-    if (t) { if (t.dataset.k === 'c') { st.c = t.dataset.v; } render(); }
   });
   $('pdt-q').addEventListener('input', function () { st.q = this.value; render(); });
   $('pdt-c').addEventListener('change', function () { st.c = this.value; render(); });
@@ -154,7 +152,6 @@
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta"><span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
-        (x.cat.length ? '<div class="pdt-cats">' + x.cat.map(function (k) { return '<button type="button" class="pdt-tag" data-k="c" data-v="' + esc(k) + '" title="' + esc(CAT[k] ? 'Voir tous les créneaux ' + CAT[k] : 'Voir tous les créneaux ' + k) + '">' + esc(k) + '</button>'; }).join('') + '</div>' : '') +
         '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
         '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div></li>';
     });
