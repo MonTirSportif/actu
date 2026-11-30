@@ -166,7 +166,7 @@
     if (x.ep === 'Match mixte par équipe') t += ' – match mixte par équipe';
     if (x.ep === 'Championnat de France des clubs') t += ' – CdF des clubs';
     if (x.ep === "Championnat d'Europe") t += " – Championnat d'Europe";
-    return t + (x.cat.length ? ' ' + x.cat.filter(function (c) { return c !== 'S' && c !== 'D' && c !== 'Jeunes'; }).join('/') : '');
+    return t + (x.cat.length ? ' ' + x.cat.join('/') : '');
   }
   function dayLong(iso) {
     var j = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], d = new Date(iso + 'T12:00:00');
