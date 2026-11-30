@@ -53,9 +53,9 @@
 .pdt-acts{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}#pdt-count{font-weight:700}.pdt-sp{flex:1}
 .pdt-day{margin:1.4rem 0 .5rem;font-size:1.05rem;position:sticky;top:0;background:var(--bg);padding:.35rem 0;z-index:2}
 .pdt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
-.pdt-it{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;gap:.7rem;align-items:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.6rem .7rem}
+.pdt-it{display:grid;grid-template-columns:6.6rem minmax(0,1fr) auto;gap:.7rem;align-items:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.6rem .7rem}
 .pdt-it.t-finale{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card))}.pdt-it.t-entrainement,.pdt-it.t-ceremonie{opacity:.85}
-.pdt-time b{display:block;font-size:1.05rem}.pdt-inst{display:block;font-size:.7rem;font-weight:700;color:var(--c);white-space:nowrap;margin-bottom:.1rem}.pdt-time small{color:var(--mut)}
+.pdt-time{margin:0;display:flex;flex-direction:column;gap:.1rem}.pdt-time div{display:flex;align-items:baseline;justify-content:space-between;gap:.35rem;white-space:nowrap}.pdt-time dt{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}.pdt-time dd{margin:0;font-variant-numeric:tabular-nums}.pdt-inst dt,.pdt-inst dd{color:var(--c);font-weight:700}.pdt-deb dd{font-weight:700;font-size:1.05rem}.pdt-fin dd{color:var(--mut);font-size:.88rem}
 .pdt-top{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.pdt-n{background:var(--c);color:#fff;font-weight:700;border-radius:6px;padding:0 .45rem;font-size:.85rem}
 .pdt-ty{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--c)}.pdt-lib{font-weight:600}
 .pdt-meta{font-size:.85rem;color:var(--mut);margin-top:.15rem}.pdt-disc{color:var(--txt)}
@@ -67,7 +67,7 @@
 #pdt-print{display:none}
 @media print{html.pdt-printing body>*:not(#pdt-print){display:none!important}html.pdt-printing #pdt-print{display:block;font-size:11pt;color:#000}#pdt-print h1{font-size:16pt;margin:0 0 .3rem}#pdt-print table{width:100%;border-collapse:collapse;margin:.6rem 0}#pdt-print th,#pdt-print td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;font-size:10pt;text-transform:none;letter-spacing:0;color:#000}#pdt-print td:first-child{white-space:nowrap}}
 .pdt-notes{columns:2;column-gap:1.5rem}.pdt-notes li{break-inside:avoid;margin-bottom:.35rem}
-@media(max-width:700px){.pdt-lab{min-width:100%}.pdt-it{grid-template-columns:3.6rem minmax(0,1fr)}.pdt-act{grid-column:2;justify-content:flex-start}.pdt-notes{columns:1}}
+@media(max-width:700px){.pdt-lab{min-width:100%}.pdt-it{grid-template-columns:6rem minmax(0,1fr)}.pdt-act{grid-column:2;justify-content:flex-start}.pdt-notes{columns:1}}
 @media print{.pdt-filters,.pdt-act{display:none}.pdt-day{position:static}.pdt-it{break-inside:avoid}}
 </style><div class="theme-head"><a class="back" href="index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button>
 <div class="ev-head"><div><div class="kicker">Championnats de France · saison 2026-2027</div><h1>49<sup>e</sup> Championnat de France 10/18&nbsp;m</h1>
@@ -86,7 +86,7 @@
 
 <section id="plan-de-tir"><div class="kicker">Qui tire quand ?</div><h2>Le plan de tir</h2>
 <p>Le plan de tir prévisionnel de la FFTir (version du 01/10/2026) : <b>166 créneaux</b> du lundi 8 au samedi 13 février 2027. Choisissez un ou plusieurs critères pour retrouver vos relais, vos finales ou ceux de votre club. Touchez l’étoile ☆ pour garder un créneau dans « Mes séries », et 📅 pour l’ajouter à votre agenda.</p>
-<div class="tip"><b>Plan prévisionnel :</b> il peut être modifié à tout moment, les mises à jour sont publiées sur le site fédéral. L’heure en gras est celle du 1er coup de match ; <b>l’heure d’installation</b> (« Install. ») est indiquée au-dessus de chaque série : 25 minutes avant, pour l’installation, la préparation et les essais.</div>
+<div class="tip"><b>Plan prévisionnel :</b> il peut être modifié à tout moment, les mises à jour sont publiées sur le site fédéral. Chaque série indique trois heures : <b>Inst.</b> (installation, 25 minutes avant pour l’installation, la préparation et les essais), <b>Début</b> (1er coup de match) et <b>Fin</b>.</div>
 <div id="pdt-app"><noscript><p>La recherche a besoin de JavaScript. Consultez le <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir en PDF</a>.</p></noscript></div>
 <h3 style="margin-top:1.5rem">À savoir</h3>
 <ul class="check pdt-notes">
@@ -100,7 +100,7 @@
 <p class="note">Données reprises du <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir PDF de la FFTir</a> (version du 01/10/2026) : en cas de différence, c’est le document fédéral qui fait foi. Le n° 37 figure deux fois dans le document (carabine CF et carabine S3).</p>
 </section>
 <script src="js/pdt-cdf10-2027.js?v=20261130"></script>
-<script src="js/pdt-app.js?v=20261201"></script>
+<script src="js/pdt-app.js?v=20261201b"></script>
 <section id="documents"><div class="kicker">Informations sportives</div><h2>Les documents de la FFTir</h2>
 <div class="sec-tiles"><a class="tile-page" href="#plan-de-tir"><small>Version du 01/10/2026</small><b>Le plan de tir : recherche →</b></a><a class="tile-page" href="docs/plan-de-tir-cdf-10-18m-2027.pdf"><small>Version du 01/10/2026</small><b>Le plan de tir (PDF) ⬇</b></a><a class="tile-page" href="https://www.fftir.org/wp-content/uploads/2026/10/TABLEAU-DEROGATION-V2.pdf" target="_blank" rel="noopener"><small>Dérogations</small><b>Les sportifs pouvant prétendre à une dérogation (PDF) ↗</b></a></div>
 <h3 style="margin-top:1.2rem">Fiches match mixte par équipe – régional</h3>

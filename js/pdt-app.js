@@ -150,7 +150,7 @@
       if (x.date !== day) { if (day) h += '</ol>'; day = x.date; h += '<h4 class="pdt-day">' + esc(dayLong(x.date)) + '</h4><ol class="pdt-list">'; }
       var on = fav.indexOf(x.id) >= 0, c = COL[x.disc] || '#5a6676';
       h += '<li class="pdt-it t-' + norm(x.type).replace(/[^a-z]/g, '') + '" style="--c:' + c + '">' +
-        '<div class="pdt-time">' + (inst(x) ? '<span class="pdt-inst" title="Heure d’installation (' + INSTALL + ' min avant le 1er coup de match)">Install. ' + inst(x) + '</span>' : '') + '<b>' + x.debut + '</b><small>' + x.fin + '</small></div>' +
+        '<dl class="pdt-time">' + (inst(x) ? '<div class="pdt-inst" title="Heure d’installation (' + INSTALL + ' min avant le 1er coup de match)"><dt>Inst.</dt><dd>' + inst(x) + '</dd></div>' : '') + '<div class="pdt-deb"><dt>Début</dt><dd>' + x.debut + '</dd></div><div class="pdt-fin"><dt>Fin</dt><dd>' + x.fin + '</dd></div></dl>' +
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta"><span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
