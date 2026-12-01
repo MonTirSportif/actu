@@ -25,5 +25,15 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Calendrier",
+      "url": "calendrier-fftir-2026-2027.html"
+    },
+    {
+      "name": "CdF 10/18 m",
+      "url": "49e-cdf-10-18m-chalons.html"
+    }
   ]
 }
