@@ -63,6 +63,18 @@
   function catLabel(c) { return CAT[c] ? c + ' – ' + CAT[c] : c; }
 
   /* ---------- interface ---------- */
+  function shareBox(scope, label) {
+    return '<span class="share-wrap pdt-fsw" data-scope="' + scope + '"><button type="button" class="share-btn pdt-sbtn" aria-haspopup="true" aria-expanded="false" title="Partager, imprimer ou ajouter à l’agenda">' + SVG.share + label + '</button>' +
+      '<div class="share-menu pdt-smenu" role="menu" hidden>' +
+      '<button type="button" role="menuitem" data-a="print"><i>' + SVG.print + '</i>Imprimer / PDF</button>' +
+      '<button type="button" role="menuitem" data-a="ics"><i>' + SVG.cal + '</i>Ajouter à mon agenda</button>' +
+      (navigator.share ? '<button type="button" role="menuitem" data-a="device"><i>' + SVG.device + '</i>Partager via l’appareil…</button>' : '') +
+      '<button type="button" role="menuitem" data-a="mail"><i>' + SVG.mail + '</i>E-mail</button>' +
+      '<button type="button" role="menuitem" data-a="wa"><i><b class="share-badge" style="background:#25d366">W</b></i>WhatsApp</button>' +
+      '<button type="button" role="menuitem" data-a="sms"><i>' + SVG.sms + '</i>SMS</button>' +
+      '<button type="button" role="menuitem" data-a="copy"><i>' + SVG.copy + '</i>Copier le lien</button>' +
+      '<div class="share-ok" hidden>Lien copié ✓</div></div></span>';
+  }
   function svg(p) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>'; }
   var SVG = {
     share: svg('<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/>'),
@@ -84,16 +96,7 @@
     '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de relais, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
     '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes séries <span id="pdt-fn"></span></button></div>' +
     '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
-    '<span class="share-wrap pdt-fsw"><button type="button" class="share-btn" id="pdt-fshare" aria-haspopup="true" aria-expanded="false" title="Partager, imprimer ou ajouter mes séries à l’agenda">' + SVG.share + 'Partager mes séries</button>' +
-    '<div class="share-menu pdt-fmenu" id="pdt-fmenu" role="menu" hidden>' +
-    '<button type="button" role="menuitem" data-a="print"><i>' + SVG.print + '</i>Imprimer / PDF</button>' +
-    '<button type="button" role="menuitem" data-a="ics"><i>' + SVG.cal + '</i>Ajouter à mon agenda</button>' +
-    (navigator.share ? '<button type="button" role="menuitem" data-a="device"><i>' + SVG.device + '</i>Partager via l’appareil…</button>' : '') +
-    '<button type="button" role="menuitem" data-a="mail"><i>' + SVG.mail + '</i>E-mail</button>' +
-    '<button type="button" role="menuitem" data-a="wa"><i><b class="share-badge" style="background:#25d366">W</b></i>WhatsApp</button>' +
-    '<button type="button" role="menuitem" data-a="sms"><i>' + SVG.sms + '</i>SMS</button>' +
-    '<button type="button" role="menuitem" data-a="copy"><i>' + SVG.copy + '</i>Copier le lien</button>' +
-    '<div class="share-ok" id="pdt-fok" hidden>Lien copié ✓</div></div></span></div>' +
+    shareBox('fav', 'Partager mes séries') + '</div>' +
     '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Tireur</span>' + (PERS.length ? '<input type="search" id="pdt-p" class="pdt-pin" placeholder="Nom d’un tireur, club ou département" aria-label="Rechercher un tireur qualifié">' : '<input type="search" class="pdt-pin" disabled placeholder="Listes des qualifiés à venir" aria-label="Recherche de tireur : liste des qualifiés pas encore publiée" title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir">') + '</div>' + (PERS.length ? '<div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
@@ -139,27 +142,30 @@
     var t = favPers().map(function (pp) { return PERS.indexOf(pp); }).join('.');
     return location.origin + location.pathname + '#pdt?' + (r ? 'r=' + r : '') + (r && t ? '&' : '') + (t ? 'tr=' + t : '');
   }
-  function fClose() { $('pdt-fmenu').hidden = true; $('pdt-fshare').setAttribute('aria-expanded', 'false'); }
-  $('pdt-fshare').addEventListener('click', function (e) { e.stopPropagation(); var m = $('pdt-fmenu'); m.hidden = !m.hidden; this.setAttribute('aria-expanded', String(!m.hidden)); });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.pdt-fsw')) fClose(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fClose(); });
-  $('pdt-fmenu').addEventListener('click', function (e) {
+  function fClose(except) { Array.prototype.forEach.call(root.querySelectorAll('.pdt-fsw'), function (w) { if (w === except) return; w.querySelector('.pdt-smenu').hidden = true; w.querySelector('.pdt-sbtn').setAttribute('aria-expanded', 'false'); }); }
+  document.addEventListener('click', function (e) {
+    var w = e.target.closest('.pdt-fsw');
+    if (!w) { fClose(); return; }
+    var sb = e.target.closest('.pdt-sbtn');
+    if (sb) { fClose(w); var m = w.querySelector('.pdt-smenu'); m.hidden = !m.hidden; sb.setAttribute('aria-expanded', String(!m.hidden)); return; }
     var b = e.target.closest('[data-a]'); if (!b) return;
-    var a = b.dataset.a, u = favLink(), n = favItems().length;
-    var txt = 'Mes ' + n + (n > 1 ? ' séries' : ' série') + ' au 49e Championnat de France 10/18 m (Châlons-en-Champagne, 8-13 février 2027)';
+    var fv = w.dataset.scope === 'fav', list = fv ? favItems() : sharedItems() || [], pers = fv ? favPers() : sharedP || [];
+    var a = b.dataset.a, u = fv ? favLink() : location.href, n = list.length, name = fv ? 'Mes séries' : 'Séries partagées';
+    var txt = (fv ? 'Mes ' : '') + n + (n > 1 ? ' séries' : ' série') + ' au 49e Championnat de France 10/18 m (Châlons-en-Champagne, 8-13 février 2027)';
     if (a === 'copy') {
-      var ok = function () { $('pdt-fok').hidden = false; setTimeout(function () { $('pdt-fok').hidden = true; fClose(); }, 1200); };
+      var okd = w.querySelector('.share-ok'), ok = function () { okd.hidden = false; setTimeout(function () { okd.hidden = true; fClose(); }, 1200); };
       if (navigator.clipboard) navigator.clipboard.writeText(u).then(ok, function () { prompt('Copiez ce lien :', u); }); else prompt('Copiez ce lien :', u);
       return;
     }
     fClose();
-    if (a === 'print') setTimeout(function () { printList(favItems(), 'Mes séries', favPers()); }, 50);
-    else if (a === 'ics') { var r = favItems(); if (r.length) ics(r, 'mes-series-cdf-10-18m'); }
-    else if (a === 'device') navigator.share({ title: 'Mes séries – CdF 10/18 m', text: txt, url: u }).catch(function () {});
-    else if (a === 'mail') location.href = 'mailto:?subject=' + encodeURIComponent('Mes séries – CdF 10/18 m') + '&body=' + encodeURIComponent(txt + '\n' + u);
+    if (a === 'print') setTimeout(function () { printList(list, name, pers); }, 50);
+    else if (a === 'ics') { if (n) ics(list, fv ? 'mes-series-cdf-10-18m' : 'series-partagees-cdf-10-18m'); }
+    else if (a === 'device') navigator.share({ title: name + ' – CdF 10/18 m', text: txt, url: u }).catch(function () {});
+    else if (a === 'mail') location.href = 'mailto:?subject=' + encodeURIComponent(name + ' – CdF 10/18 m') + '&body=' + encodeURIComponent(txt + '\n' + u);
     else if (a === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + u), '_blank', 'noopener');
     else if (a === 'sms') location.href = 'sms:?&body=' + encodeURIComponent(txt + ' ' + u);
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fClose(); });
 
   function sharedItems() { if (!shared && !sharedP) return null; var o = (shared || []).slice(); persItems(sharedP || []).forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return ITEMS.filter(function (x) { return o.indexOf(x) >= 0; }); }
   /* tireurs à afficher dans une série : suivis, partagés ou trouvés par la recherche */
@@ -168,7 +174,6 @@
   root.addEventListener('click', function (e) {
     var a = e.target.closest('#pdt-sh-add'); if (a) { (shared || []).forEach(function (x) { if (fav.indexOf(x.id) < 0) fav.push(x.id); }); (sharedP || []).forEach(function (pp) { if (favP.indexOf(pp.k) < 0) favP.push(pp.k); }); save(); saveP(); shared = null; sharedP = null; st.f = true; render(); return; }
     var c = e.target.closest('#pdt-sh-close'); if (c) { shared = null; sharedP = null; render(); return; }
-    var p = e.target.closest('#pdt-sh-print'); if (p) { printList(sharedItems(), 'Séries partagées', sharedP || []); }
   });
   function printList(list, name, pers) {
     var w = document.createElement('div'); w.id = 'pdt-print';
@@ -218,7 +223,7 @@
     $('pdt-favbar').hidden = !nf && !np; $('pdt-fn2').textContent = nf + (nf > 1 ? ' séries' : ' série') + (np ? ' · ' + np + (np > 1 ? ' tireurs suivis' : ' tireur suivi') : '') + ' dans Mes séries';
     if ($('pdt-p')) { if ($('pdt-p').value !== st.p) $('pdt-p').value = st.p; renderPers(); }
     $('pdt-shared').hidden = !shared && !sharedP;
-    if (shared || sharedP) $('pdt-shared').innerHTML = '<b>Séries partagées avec vous (' + sharedItems().length + ')' + (sharedP ? ' · ' + sharedP.map(function (pp) { return esc(pp.nom); }).join(', ') : '') + '</b><span class="pdt-sp"></span><button type="button" class="pdt-btn" id="pdt-sh-add">★ Les ajouter à mes séries</button><button type="button" class="pdt-btn" id="pdt-sh-print">🖨 Imprimer</button><button type="button" class="pdt-btn" id="pdt-sh-close">Voir tout le plan</button>';
+    if (shared || sharedP) $('pdt-shared').innerHTML = '<b>Séries partagées avec vous (' + sharedItems().length + ')' + (sharedP ? ' · ' + sharedP.map(function (pp) { return esc(pp.nom); }).join(', ') : '') + '</b><span class="pdt-sp"></span><button type="button" class="pdt-btn" id="pdt-sh-add">★ Les ajouter à mes séries</button>' + shareBox('sh', 'Partager') + '<button type="button" class="pdt-btn" id="pdt-sh-close">Voir tout le plan</button>';
     var r = filter();
     $('pdt-count').textContent = r.length + (r.length > 1 ? ' créneaux' : ' créneau') + (r.length === ITEMS.length ? '' : ' sur ' + ITEMS.length);
     $('pdt-ics').disabled = !r.length;
