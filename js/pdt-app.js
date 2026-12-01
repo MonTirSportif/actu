@@ -196,7 +196,8 @@
     var w = document.createElement('div'); w.id = 'pdt-print';
     var h = '<h1>' + esc(name) + ' – 49<sup>e</sup> Championnat de France 10/18 m</h1><p>Châlons-en-Champagne, Parc des expositions Le Capitole · plan de tir prévisionnel FFTir du ' + esc(D.version) + ' · actu.montirsportif.com</p><table><thead><tr><th>Jour</th><th>Installation</th><th>Match</th><th>N°</th><th>Créneau</th><th>Pas de tir</th></tr></thead><tbody>';
     list.forEach(function (x) { h += '<tr><td>' + esc(dayLong(x.date).replace(' 2027', '')) + '</td><td>' + (inst(x) || '–') + '</td><td>' + x.debut + ' – ' + x.fin + '</td><td>' + esc(x.n || '') + '</td><td><b>' + esc(title(x)) + '</b>' + (x.det ? '<br><small>' + esc(x.det) + '</small>' : '') + inSerie(x, pers || []).map(function (t) { return '<br>' + esc(t.nom) + ' – poste ' + esc(t.p); }).join('') + '</td><td>' + esc(x.lieu) + '</td></tr>'; });
-    w.innerHTML = h + '</tbody></table><p><small>Installation = 25 min avant le 1er coup de match (installation, préparation et essais). Plan susceptible de modifications : vérifiez sur le site fédéral.</small></p>';
+    var MP = window.MTS_PRINT || { head: '', foot: '' };
+    w.innerHTML = MP.head + h + '</tbody></table><p><small>Installation = 25 min avant le 1er coup de match (installation, préparation et essais). Plan susceptible de modifications : vérifiez sur le site fédéral.</small></p>' + MP.foot;
     document.body.appendChild(w); document.documentElement.classList.add('pdt-printing');
     function done() { document.documentElement.classList.remove('pdt-printing'); w.remove(); window.removeEventListener('afterprint', done); }
     window.addEventListener('afterprint', done); window.print(); setTimeout(function () { if (document.getElementById('pdt-print')) done(); }, 60000);
