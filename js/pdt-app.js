@@ -122,7 +122,8 @@
     '<label>Pas de tir<select id="pdt-l"><option value="">Tous</option>' + LIEUX.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
     '</div>' +
     '<div class="pdt-row pdt-acts"><span id="pdt-count" aria-live="polite"></span><span class="pdt-sp"></span>' +
-    '<button type="button" class="pdt-btn" id="pdt-ics" title="Ajouter les créneaux affichés à votre agenda (fichier .ics)">📅 Agenda (.ics)</button>' +
+    '<span class="share-wrap pdt-cw"><button type="button" class="pdt-btn" id="pdt-ics" aria-haspopup="true" aria-expanded="false" title="Ajouter les créneaux affichés à votre agenda">📅 Agenda ▾</button>' +
+    '<div class="share-menu pdt-cmenu" id="pdt-cmenu" role="menu" hidden>' + calItems(false) + '</div></span>' +
     '<button type="button" class="pdt-btn" id="pdt-link" title="Copier le lien de cette recherche">🔗 Lien de la recherche</button>' +
     '<button type="button" class="pdt-btn" id="pdt-reset">Tout effacer</button></div>' +
     '</div><div id="pdt-res"></div>';
@@ -134,7 +135,7 @@
     var s = e.target.closest('.pdt-star');
     if (s) { var id = s.dataset.id, j = fav.indexOf(id); if (j >= 0) fav.splice(j, 1); else fav.push(id); save(); render(); return; }
     var c = e.target.closest('.pdt-one-ics');
-    if (c) { var it = ITEMS.filter(function (x) { return x.id === c.dataset.id; }); ics(it, 'relais-' + (it[0].n || 'cdf10')); return; }
+    if (c) { e.stopPropagation(); openPop(c); return; }
   });
   $('pdt-q').addEventListener('input', function () { st.q = this.value; render(); });
   if (PERS.length) {
@@ -202,7 +203,28 @@
     function done() { document.documentElement.classList.remove('pdt-printing'); w.remove(); window.removeEventListener('afterprint', done); }
     window.addEventListener('afterprint', done); window.print(); setTimeout(function () { if (document.getElementById('pdt-print')) done(); }, 60000);
   }
-  $('pdt-ics').addEventListener('click', function () { var r = filter(); if (r.length) ics(r, 'plan-de-tir-cdf-10-18m'); });
+  /* ---------- menus agenda ---------- */
+  var pop = document.createElement('div'); pop.className = 'share-menu pdt-cpop'; pop.setAttribute('role', 'menu'); pop.hidden = true; pop.innerHTML = calItems(true); document.body.appendChild(pop);
+  var popId = null, popBtn = null;
+  function closeCal() { pop.hidden = true; popId = null; $('pdt-cmenu').hidden = true; $('pdt-ics').setAttribute('aria-expanded', 'false'); }
+  function openPop(btn) {
+    if (popBtn === btn && !pop.hidden) { closeCal(); return; }
+    closeCal(); popId = btn.dataset.id; popBtn = btn;
+    var r = btn.getBoundingClientRect(); pop.hidden = false;
+    var w = pop.offsetWidth; pop.style.top = (r.bottom + window.scrollY + 4) + 'px'; pop.style.left = Math.max(8, Math.min(r.right + window.scrollX - w, document.documentElement.clientWidth - w - 8)) + 'px';
+  }
+  $('pdt-ics').addEventListener('click', function (e) { e.stopPropagation(); var m = $('pdt-cmenu'), o = m.hidden; closeCal(); if (o && filter().length) { m.hidden = false; this.setAttribute('aria-expanded', 'true'); } });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-cal]');
+    if (b && (b.closest('#pdt-cmenu') || b.closest('.pdt-cpop'))) {
+      var one = !!b.closest('.pdt-cpop'), list = one ? ITEMS.filter(function (x) { return x.id === popId; }) : filter(), f = b.dataset.cal;
+      var name = one ? 'serie-' + (list[0].n || 'cdf10') : 'plan-de-tir-cdf-10-18m';
+      closeCal(); if (list.length) calExport(f, list, name); return;
+    }
+    if (!e.target.closest('.pdt-cw') && !e.target.closest('.pdt-cpop')) closeCal();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCal(); });
+  window.addEventListener('resize', function () { if (!pop.hidden) closeCal(); });
   $('pdt-link').addEventListener('click', function () {
     var u = location.href; var b = this;
     function ok() { b.textContent = '✓ Lien copié'; setTimeout(function () { b.textContent = '🔗 Lien de la recherche'; }, 1800); }
@@ -259,7 +281,7 @@
         (BYI[x.id] ? '<button type="button" class="pdt-wl" data-id="' + x.id + '" aria-expanded="' + (openL.indexOf(x.id) >= 0) + '">👥 ' + (openL.indexOf(x.id) >= 0 ? 'Masquer' : 'Voir') + ' les ' + BYI[x.id].length + ' tireurs ' + (openL.indexOf(x.id) >= 0 ? '▴' : '▾') + '</button>' : '') +
         (tt.length ? '<ul class="pdt-who">' + tt.map(function (t) { return '<li><b>' + esc(t.nom) + '</b> · poste ' + esc(t.p) + ' <small>' + esc(t.club) + '</small></li>'; }).join('') + '</ul>' : '') +
         '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
-        '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div>' +
+        '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" aria-haspopup="true" title="Ajouter ce créneau à mon agenda (iPhone, Google, Outlook…)">📅</button></div>' +
         (BYI[x.id] && openL.indexOf(x.id) >= 0 ? '<ol class="pdt-wlist">' + BYI[x.id].map(function (t) {
           var pp = PK[t.nom + '|' + t.club], on = favP.indexOf(pp.k) >= 0;
           return '<li><span class="pdt-wp">' + esc(t.p) + '</span><button type="button" class="pdt-pstar" data-k="' + esc(pp.k) + '" aria-pressed="' + on + '" title="' + (on ? 'Ne plus suivre' : 'Suivre ce tireur dans Mes séries') + '">' + (on ? '★' : '☆') + '</button><span><b>' + esc(t.nom) + '</b> <small>' + esc(t.club) + ' (' + esc(t.dpt) + ')' + (x.cat.length > 1 ? ' · ' + esc(t.c) : '') + '</small></span></li>';
@@ -323,7 +345,45 @@
     return true;
   }
 
-  /* ---------- agenda .ics ---------- */
+  /* ---------- agendas : .ics, .vcs, .csv, Google, Outlook ---------- */
+  function calItems(one) {
+    var I = function (f, ico, lab, sub) { return '<button type="button" role="menuitem" data-cal="' + f + '"><i>' + ico + '</i><span>' + lab + (sub ? '<small style="display:block;font-size:.72rem;color:var(--mut);font-weight:400">' + sub + '</small>' : '') + '</span></button>'; };
+    return I('ics', '📅', 'Fichier .ics', 'iPhone, Apple, Outlook, Thunderbird…') +
+      (one ? I('google', '<b class="share-badge" style="background:#1a73e8">G</b>', 'Google Agenda', 'ouvre l’agenda en ligne') +
+        I('outlook', '<b class="share-badge" style="background:#0f6cbd">O</b>', 'Outlook.com', 'compte Microsoft personnel') +
+        I('office', '<b class="share-badge" style="background:#d83b01">M</b>', 'Microsoft 365', 'compte professionnel ou école') : '') +
+      I('vcs', '🗓', 'Fichier .vcs', 'anciens agendas (vCalendar)') +
+      I('csv', '📊', 'Fichier .csv', 'import Google Agenda, Outlook, Excel');
+  }
+  function ev(x) {
+    return { sum: (x.n ? 'Série ' + x.n + ' – ' : '') + title(x),
+      loc: 'Parc des expositions Le Capitole, 68 avenue du Président Roosevelt, 51000 Châlons-en-Champagne (' + x.lieu + ')',
+      desc: inSerie(x, favPers()).map(function (y) { return y.nom + ' : poste ' + y.p + '. '; }).join('') + (inst(x) ? 'Installation à ' + inst(x) + ' (25 min avant le 1er coup de match à ' + x.debut + '). ' : '') + '49e Championnat de France 10/18 m – plan de tir prévisionnel FFTir du ' + D.version + '. ' + x.disc + (x.det ? ' – ' + x.det : '') + '. Vérifiez les mises à jour sur le site fédéral.',
+      s: x.date + 'T' + x.debut.replace('h', ':') + ':00', e: x.date + 'T' + x.fin.replace('h', ':') + ':00' };
+  }
+  function utc(local) { return new Date(local + '+01:00').toISOString().replace(/[-:]/g, '').replace(/\.\d+/, ''); } /* février : heure d'hiver UTC+1 */
+  function dl(text, name, type) {
+    var blob = new Blob([text], { type: type }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function calExport(f, list, name) {
+    if (f === 'ics') return ics(list, name);
+    var E = list.map(ev), x = E[0];
+    if (f === 'google') return window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.sum) + '&dates=' + utc(x.s) + '/' + utc(x.e) + '&ctz=Europe/Paris&details=' + encodeURIComponent(x.desc) + '&location=' + encodeURIComponent(x.loc), '_blank', 'noopener');
+    if (f === 'outlook' || f === 'office') return window.open('https://outlook.' + (f === 'office' ? 'office' : 'live') + '.com/calendar/0/action/compose?rru=addevent&subject=' + encodeURIComponent(x.sum) + '&startdt=' + encodeURIComponent(x.s + '+01:00') + '&enddt=' + encodeURIComponent(x.e + '+01:00') + '&body=' + encodeURIComponent(x.desc) + '&location=' + encodeURIComponent(x.loc), '_blank', 'noopener');
+    if (f === 'vcs') {
+      var V = ['BEGIN:VCALENDAR', 'VERSION:1.0', 'PRODID:-//MonTirSportif//Plan de tir CdF 10-18 m//FR'];
+      E.forEach(function (y) { V.push('BEGIN:VEVENT', 'DTSTART:' + utc(y.s), 'DTEND:' + utc(y.e), 'SUMMARY;CHARSET=UTF-8:' + y.sum, 'LOCATION;CHARSET=UTF-8:' + y.loc, 'DESCRIPTION;CHARSET=UTF-8:' + y.desc, 'END:VEVENT'); });
+      V.push('END:VCALENDAR'); return dl(V.join('\r\n'), name + '.vcs', 'text/x-vcalendar;charset=utf-8');
+    }
+    if (f === 'csv') {
+      var q = function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }, md = function (d) { var p = d.slice(0, 10).split('-'); return p[1] + '/' + p[2] + '/' + p[0]; };
+      var C = ['Subject,Start Date,Start Time,End Date,End Time,All Day Event,Description,Location'];
+      E.forEach(function (y) { C.push([q(y.sum), md(y.s), y.s.slice(11, 16), md(y.e), y.e.slice(11, 16), 'False', q(y.desc), q(y.loc)].join(',')); });
+      return dl('\ufeff' + C.join('\r\n'), name + '.csv', 'text/csv;charset=utf-8');
+    }
+  }
   function ics(list, name) {
     function dt(date, h) { return date.replace(/-/g, '') + 'T' + h.replace('h', '') + '00'; }
     function t(s) { return String(s).replace(/[,;\\]/g, function (c) { return '\\' + c; }); }
@@ -334,15 +394,13 @@
     list.forEach(function (x) {
       L.push('BEGIN:VEVENT', 'UID:' + x.id + '@actu.montirsportif.com', 'DTSTAMP:' + now,
         'DTSTART;TZID=Europe/Paris:' + dt(x.date, x.debut), 'DTEND;TZID=Europe/Paris:' + dt(x.date, x.fin),
-        'SUMMARY:' + t((x.n ? 'Relais ' + x.n + ' – ' : '') + title(x)),
+        'SUMMARY:' + t(ev(x).sum),
         'LOCATION:' + t('Parc des expositions Le Capitole, 68 avenue du Président Roosevelt, 51000 Châlons-en-Champagne (' + x.lieu + ')'),
         'DESCRIPTION:' + t(inSerie(x, favPers()).map(function (y) { return y.nom + ' : poste ' + y.p + '. '; }).join('') + (inst(x) ? 'Installation à ' + inst(x) + ' (25 min avant le 1er coup de match à ' + x.debut + '). ' : '') + '49e Championnat de France 10/18 m – plan de tir prévisionnel FFTir du ' + D.version + '. ' + x.disc + (x.det ? ' – ' + x.det : '') + '. Vérifiez les mises à jour sur le site fédéral.'),
         'END:VEVENT');
     });
     L.push('END:VCALENDAR');
-    var blob = new Blob([L.join('\r\n')], { type: 'text/calendar;charset=utf-8' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name + '.ics'; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    dl(L.join('\r\n'), name + '.ics', 'text/calendar;charset=utf-8');
   }
 
   var fromLink = fromHash();
