@@ -40,12 +40,20 @@
   function saveP() { try { localStorage.setItem(TK, JSON.stringify(favP)); } catch (e) {} }
   function persItems(list) { var o = []; list.forEach(function (pp) { pp.ins.forEach(function (t) { if (t.item && o.indexOf(t.item) < 0) o.push(t.item); }); }); return o; }
   function favPers() { return favP.map(function (k) { return PK[k]; }).filter(Boolean); }
-  function persMatch(q) {
-    var w = norm(q).split(/\s+/).filter(Boolean); if (!w.length || norm(q).length < 2) return [];
-    return PERS.filter(function (pp) { var h = norm(pp.nom + ' ' + pp.club + ' ' + pp.dpt); return w.every(function (x) { return h.indexOf(x) >= 0; }); });
+  function pActive() { return norm(st.p).length >= 2 || !!st.pc || !!st.pd; }
+  function persMatch() {
+    if (!pActive()) return [];
+    var w = norm(st.p).length >= 2 ? norm(st.p).split(/\s+/).filter(Boolean) : [];
+    return PERS.filter(function (pp) {
+      if (st.pc && pp.club !== st.pc) return false;
+      if (st.pd && pp.dpt !== st.pd) return false;
+      var h = norm(pp.nom + ' ' + pp.club); return w.every(function (x) { return h.indexOf(x) >= 0; });
+    });
   }
+  var CLUBS = uniq(PERS.map(function (pp) { return pp.club; })).sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+  var DPTS = uniq(PERS.map(function (pp) { return pp.dpt; })).sort();
   function shortEp(t) { return t.el.replace(' mètres', ' m') + ' ' + t.c; }
-  var st = { q: '', p: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false };
+  var st = { q: '', p: '', pc: '', pd: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false };
   var sharedP = null; /* tireurs reçus par un lien */
   var BYI = {}; TR.forEach(function (t) { if (t.item) (BYI[t.item.id] = BYI[t.item.id] || []).push(t); });
   Object.keys(BYI).forEach(function (k) { BYI[k].sort(function (a, b) { return +a.p - +b.p; }); });
@@ -98,7 +106,12 @@
     '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
     shareBox('fav', 'Partager mes séries') + '</div>' +
     '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
-    '<div class="pdt-grp"><span class="pdt-lab">Tireur</span>' + (PERS.length ? '<input type="search" id="pdt-p" class="pdt-pin" placeholder="Nom d’un tireur, club ou département" aria-label="Rechercher un tireur qualifié">' : '<input type="search" class="pdt-pin" disabled placeholder="Listes des qualifiés à venir" aria-label="Recherche de tireur : liste des qualifiés pas encore publiée" title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir">') + '</div>' + (PERS.length ? '<div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
+    '<div class="pdt-grp pdt-tgrp"><span class="pdt-lab">Tireurs qualifiés</span>' + (PERS.length ? '' : '<small class="pdt-soon">listes à venir</small>') + '</div>' +
+    '<div class="pdt-sel pdt-tsel">' +
+    '<label>Nom du tireur<input type="search" id="pdt-p" class="pdt-pin" placeholder="' + (PERS.length ? 'Nom ou prénom' : 'Listes à venir') + '"' + (PERS.length ? '' : ' disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir"') + '></label>' +
+    '<label>Club<select id="pdt-pc"' + (PERS.length ? '' : ' disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir"') + '><option value="">Tous</option>' + CLUBS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+    '<label>Département<select id="pdt-pd"' + (PERS.length ? '' : ' disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir"') + '><option value="">Tous</option>' + DPTS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+    '</div>' + (PERS.length ? '<div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return pic(v, 'pdt-pic') + esc(v); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
@@ -124,7 +137,11 @@
     if (c) { var it = ITEMS.filter(function (x) { return x.id === c.dataset.id; }); ics(it, 'relais-' + (it[0].n || 'cdf10')); return; }
   });
   $('pdt-q').addEventListener('input', function () { st.q = this.value; render(); });
-  if ($('pdt-p')) $('pdt-p').addEventListener('input', function () { st.p = this.value; render(); });
+  if (PERS.length) {
+    $('pdt-p').addEventListener('input', function () { st.p = this.value; render(); });
+    $('pdt-pc').addEventListener('change', function () { st.pc = this.value; render(); });
+    $('pdt-pd').addEventListener('change', function () { st.pd = this.value; render(); });
+  }
   root.addEventListener('click', function (e) {
     var w = e.target.closest('.pdt-wl');
     if (w) { var j = openL.indexOf(w.dataset.id); if (j >= 0) openL.splice(j, 1); else openL.push(w.dataset.id); render(); return; }
@@ -135,7 +152,7 @@
   $('pdt-e').addEventListener('change', function () { st.e = this.value; render(); });
   $('pdt-l').addEventListener('change', function () { st.l = this.value; render(); });
   $('pdt-f').addEventListener('click', function () { st.f = !st.f; render(); });
-  $('pdt-reset').addEventListener('click', function () { st = { q: '', p: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false }; shared = null; sharedP = null; render(); });
+  $('pdt-reset').addEventListener('click', function () { st = { q: '', p: '', pc: '', pd: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false }; shared = null; sharedP = null; render(); });
   function favItems() { var pi = persItems(favPers()); return ITEMS.filter(function (x) { return fav.indexOf(x.id) >= 0 || pi.indexOf(x) >= 0; }); }
   function favLink() {
     var r = ITEMS.filter(function (x) { return fav.indexOf(x.id) >= 0; }).map(function (x) { return ITEMS.indexOf(x); }).join('.');
@@ -169,7 +186,7 @@
 
   function sharedItems() { if (!shared && !sharedP) return null; var o = (shared || []).slice(); persItems(sharedP || []).forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return ITEMS.filter(function (x) { return o.indexOf(x) >= 0; }); }
   /* tireurs à afficher dans une série : suivis, partagés ou trouvés par la recherche */
-  function shown() { var o = favPers().slice(); (sharedP || []).concat(persMatch(st.p).slice(0, 60)).forEach(function (pp) { if (o.indexOf(pp) < 0) o.push(pp); }); return o; }
+  function shown() { var o = favPers().slice(); (sharedP || []).concat(persMatch().slice(0, 60)).forEach(function (pp) { if (o.indexOf(pp) < 0) o.push(pp); }); return o; }
   function inSerie(x, list) { var o = []; list.forEach(function (pp) { pp.ins.forEach(function (t) { if (t.item === x) o.push(t); }); }); return o; }
   root.addEventListener('click', function (e) {
     var a = e.target.closest('#pdt-sh-add'); if (a) { (shared || []).forEach(function (x) { if (fav.indexOf(x.id) < 0) fav.push(x.id); }); (sharedP || []).forEach(function (pp) { if (favP.indexOf(pp.k) < 0) favP.push(pp.k); }); save(); saveP(); shared = null; sharedP = null; st.f = true; render(); return; }
@@ -194,7 +211,7 @@
   /* ---------- filtre ---------- */
   function filter() {
     var q = norm(st.q).split(/\s+/).filter(Boolean), SH = sharedItems(), FAV = st.f ? favItems() : null;
-    var PM = st.p && norm(st.p).length >= 2 ? persItems(persMatch(st.p)) : null;
+    var PM = pActive() ? persItems(persMatch()) : null;
     return ITEMS.filter(function (x) {
       if (SH && SH.indexOf(x) < 0) return false;
       if (st.f && FAV.indexOf(x) < 0) return false;
@@ -221,7 +238,7 @@
     var nf = favItems().length, np = favP.length;
     $('pdt-f').setAttribute('aria-pressed', st.f ? 'true' : 'false'); $('pdt-fn').textContent = nf ? '(' + nf + ')' : '';
     $('pdt-favbar').hidden = !nf && !np; $('pdt-fn2').textContent = nf + (nf > 1 ? ' séries' : ' série') + (np ? ' · ' + np + (np > 1 ? ' tireurs suivis' : ' tireur suivi') : '') + ' dans Mes séries';
-    if ($('pdt-p')) { if ($('pdt-p').value !== st.p) $('pdt-p').value = st.p; renderPers(); }
+    if (PERS.length) { if ($('pdt-p').value !== st.p) $('pdt-p').value = st.p; $('pdt-pc').value = st.pc; $('pdt-pd').value = st.pd; renderPers(); }
     $('pdt-shared').hidden = !shared && !sharedP;
     if (shared || sharedP) $('pdt-shared').innerHTML = '<b>Séries partagées avec vous (' + sharedItems().length + ')' + (sharedP ? ' · ' + sharedP.map(function (pp) { return esc(pp.nom); }).join(', ') : '') + '</b><span class="pdt-sp"></span><button type="button" class="pdt-btn" id="pdt-sh-add">★ Les ajouter à mes séries</button>' + shareBox('sh', 'Partager') + '<button type="button" class="pdt-btn" id="pdt-sh-close">Voir tout le plan</button>';
     var r = filter();
@@ -252,8 +269,8 @@
     hash();
   }
   function renderPers() {
-    var box = $('pdt-plist'), m = persMatch(st.p);
-    if (!st.p || norm(st.p).length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+    var box = $('pdt-plist'), m = persMatch();
+    if (!pActive()) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     if (!m.length) { box.innerHTML = '<p class="pdt-pnone">Aucun tireur qualifié ne correspond.</p>'; return; }
     var MAX = 15;
@@ -284,6 +301,8 @@
     var p = [];
     if (st.q) p.push('q=' + encodeURIComponent(st.q));
     if (st.p) p.push('p=' + encodeURIComponent(st.p));
+    if (st.pc) p.push('pc=' + encodeURIComponent(st.pc));
+    if (st.pd) p.push('pd=' + encodeURIComponent(st.pd));
     ['j', 'd', 't', 'h'].forEach(function (k) { if (st[k].length) p.push(k + '=' + encodeURIComponent(st[k].join('~'))); });
     ['c', 'e', 'l'].forEach(function (k) { if (st[k]) p.push(k + '=' + encodeURIComponent(st[k])); });
     if (st.f) p.push('f=1');
