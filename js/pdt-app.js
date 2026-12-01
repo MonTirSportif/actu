@@ -45,7 +45,7 @@
     }).join('') + '</div>';
   }
   root.innerHTML =
-    '<div class="pdt-filters">' +
+    '<div class="pdt-filters"><h3 class="pdt-title">Recherche multicritère</h3>' +
     '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de relais, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
     '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes séries <span id="pdt-fn"></span></button></div>' +
     '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
