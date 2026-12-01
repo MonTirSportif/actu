@@ -75,7 +75,8 @@
     return '<span class="share-wrap pdt-fsw" data-scope="' + scope + '"><button type="button" class="share-btn pdt-sbtn" aria-haspopup="true" aria-expanded="false" title="Partager, imprimer ou ajouter à l’agenda">' + SVG.share + label + '</button>' +
       '<div class="share-menu pdt-smenu" role="menu" hidden>' +
       '<button type="button" role="menuitem" data-a="print"><i>' + SVG.print + '</i>Imprimer / PDF</button>' +
-      '<button type="button" role="menuitem" data-a="ics"><i>' + SVG.cal + '</i>Ajouter à mon agenda</button>' +
+      '<div class="pdt-msep">Ajouter à mon agenda</div>' + calItems(false).replace(/data-cal="/g, 'data-a="cal-') +
+      '<div class="pdt-msep">Partager</div>' +
       (navigator.share ? '<button type="button" role="menuitem" data-a="device"><i>' + SVG.device + '</i>Partager via l’appareil…</button>' : '') +
       '<button type="button" role="menuitem" data-a="mail"><i>' + SVG.mail + '</i>E-mail</button>' +
       '<button type="button" role="menuitem" data-a="wa"><i><b class="share-badge" style="background:#25d366">W</b></i>WhatsApp</button>' +
@@ -101,7 +102,7 @@
   }
   root.innerHTML =
     '<div class="pdt-filters"><h3 class="pdt-title">Recherche multicritère</h3>' +
-    '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de relais, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
+    '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de série, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
     '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes séries <span id="pdt-fn"></span></button></div>' +
     '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
     shareBox('fav', 'Partager mes séries') + '</div>' +
@@ -177,7 +178,7 @@
     }
     fClose();
     if (a === 'print') setTimeout(function () { printList(list, name, pers); }, 50);
-    else if (a === 'ics') { if (n) ics(list, fv ? 'mes-series-cdf-10-18m' : 'series-partagees-cdf-10-18m'); }
+    else if (a.indexOf('cal-') === 0) { if (n) calExport(a.slice(4), list, fv ? 'mes-series-cdf-10-18m' : 'series-partagees-cdf-10-18m'); }
     else if (a === 'device') navigator.share({ title: name + ' – CdF 10/18 m', text: txt, url: u }).catch(function () {});
     else if (a === 'mail') location.href = 'mailto:?subject=' + encodeURIComponent(name + ' – CdF 10/18 m') + '&body=' + encodeURIComponent(txt + '\n' + u);
     else if (a === 'wa') window.open('https://wa.me/?text=' + encodeURIComponent(txt + ' ' + u), '_blank', 'noopener');
