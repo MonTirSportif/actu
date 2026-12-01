@@ -47,6 +47,9 @@
   function shortEp(t) { return t.el.replace(' mètres', ' m') + ' ' + t.c; }
   var st = { q: '', p: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false };
   var sharedP = null; /* tireurs reçus par un lien */
+  var BYI = {}; TR.forEach(function (t) { if (t.item) (BYI[t.item.id] = BYI[t.item.id] || []).push(t); });
+  Object.keys(BYI).forEach(function (k) { BYI[k].sort(function (a, b) { return +a.p - +b.p; }); });
+  var openL = []; /* séries dont la liste des tireurs est dépliée */
   var shared = null; /* séries reçues par un lien « Partager mes séries » */
 
   function uniq(a) { var o = []; a.forEach(function (x) { if (o.indexOf(x) < 0) o.push(x); }); return o; }
@@ -103,6 +106,8 @@
   $('pdt-q').addEventListener('input', function () { st.q = this.value; render(); });
   if ($('pdt-p')) $('pdt-p').addEventListener('input', function () { st.p = this.value; render(); });
   root.addEventListener('click', function (e) {
+    var w = e.target.closest('.pdt-wl');
+    if (w) { var j = openL.indexOf(w.dataset.id); if (j >= 0) openL.splice(j, 1); else openL.push(w.dataset.id); render(); return; }
     var b = e.target.closest('.pdt-pstar'); if (!b) return;
     var k = b.dataset.k, i = favP.indexOf(k); if (i >= 0) favP.splice(i, 1); else favP.push(k); saveP(); render();
   });
@@ -197,9 +202,14 @@
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta">' + (x.type !== 'Cérémonie' ? pic(x.disc, 'pdt-pic') : '') + '<span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
+        (BYI[x.id] ? '<button type="button" class="pdt-wl" data-id="' + x.id + '" aria-expanded="' + (openL.indexOf(x.id) >= 0) + '">👥 ' + (openL.indexOf(x.id) >= 0 ? 'Masquer' : 'Voir') + ' les ' + BYI[x.id].length + ' tireurs ' + (openL.indexOf(x.id) >= 0 ? '▴' : '▾') + '</button>' : '') +
         (tt.length ? '<ul class="pdt-who">' + tt.map(function (t) { return '<li><b>' + esc(t.nom) + '</b> · poste ' + esc(t.p) + ' <small>' + esc(t.club) + '</small></li>'; }).join('') + '</ul>' : '') +
         '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
-        '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div></li>';
+        '<button type="button" class="pdt-one-ics" data-id="' + x.id + '" title="Ajouter ce créneau à mon agenda">📅</button></div>' +
+        (BYI[x.id] && openL.indexOf(x.id) >= 0 ? '<ol class="pdt-wlist">' + BYI[x.id].map(function (t) {
+          var pp = PK[t.nom + '|' + t.club], on = favP.indexOf(pp.k) >= 0;
+          return '<li><span class="pdt-wp">' + esc(t.p) + '</span><button type="button" class="pdt-pstar" data-k="' + esc(pp.k) + '" aria-pressed="' + on + '" title="' + (on ? 'Ne plus suivre' : 'Suivre ce tireur dans Mes séries') + '">' + (on ? '★' : '☆') + '</button><span><b>' + esc(t.nom) + '</b> <small>' + esc(t.club) + ' (' + esc(t.dpt) + ')' + (x.cat.length > 1 ? ' · ' + esc(t.c) : '') + '</small></span></li>';
+        }).join('') + '</ol>' : '') + '</li>';
     });
     if (day) h += '</ol>';
     $('pdt-res').innerHTML = h;
