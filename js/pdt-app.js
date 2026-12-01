@@ -5,9 +5,10 @@
   var D = window.PDT_CDF10, ITEMS = D.items.map(function (x, i) { x.id = x.date + '-' + x.debut + '-' + (x.n || '') + '-' + i; return x; });
   var COL = { 'Pistolet 10 m': '#e0601f', 'Pistolet vitesse 10 m': '#12938a', 'Pistolet standard 10 m': '#2c6fb7', 'Carabine 10 m': '#3d8f2a',
     'Arbalète field 18 m': '#b0389a', 'Arbalète match 10 m': '#7656d6', 'Cible mobile 10 m': '#8a5f00', 'Cérémonie': '#5a6676' };
-  /* pictogrammes FFTir des disciplines (l'arbalète n'a pas encore le sien sur le site : pastille de couleur en attendant) */
+  /* pictogrammes FFTir des disciplines (pastille de couleur pour les cérémonies) */
   var PIC = { 'Pistolet 10 m': 'picto-pistolet-fftir.png', 'Pistolet vitesse 10 m': 'picto-pistolet-fftir.png', 'Pistolet standard 10 m': 'picto-pistolet-fftir.png',
-    'Carabine 10 m': 'picto-carabine-fftir.png', 'Cible mobile 10 m': 'picto-carabine-fftir.png' };
+    'Carabine 10 m': 'picto-carabine-fftir.png', 'Cible mobile 10 m': 'picto-carabine-fftir.png',
+    'Arbalète field 18 m': 'picto-arbalete-fftir.png', 'Arbalète match 10 m': 'picto-arbalete-fftir.png' };
   function pic(d, cls) { return PIC[d] ? '<img class="' + cls + '" src="img/' + PIC[d] + '" alt="" width="20" height="20">' : '<i class="' + cls + ' pdt-dot" style="background:' + (COL[d] || '#5a6676') + '"></i>'; }
   var CAT = { S1: 'Seniors 1', S2: 'Seniors 2', S3: 'Seniors 3', D1: 'Dames 1', D2: 'Dames 2', D3: 'Dames 3', CG: 'Cadets garçons', CF: 'Cadettes',
     JG: 'Juniors garçons', JF: 'Juniors filles', Jeunes: 'Jeunes (match mixte)', S: 'Seniors (match mixte)', D: 'Dames (match mixte)',
