@@ -78,7 +78,7 @@
     '<button type="button" class="pdt-btn" id="pdt-fprint">🖨 Imprimer mes séries</button>' +
     '<button type="button" class="pdt-btn" id="pdt-fics">📅 Mes séries dans l’agenda</button></div>' +
     '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
-    (PERS.length ? '<div class="pdt-grp"><span class="pdt-lab">Tireur</span><input type="search" id="pdt-p" class="pdt-pin" placeholder="Nom d’un tireur, club ou département" aria-label="Rechercher un tireur qualifié"></div><div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
+    '<div class="pdt-grp"><span class="pdt-lab">Tireur</span>' + (PERS.length ? '<input type="search" id="pdt-p" class="pdt-pin" placeholder="Nom d’un tireur, club ou département" aria-label="Rechercher un tireur qualifié">' : '<input type="search" class="pdt-pin" disabled placeholder="Listes des qualifiés à venir" aria-label="Recherche de tireur : liste des qualifiés pas encore publiée" title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir">') + '</div>' + (PERS.length ? '<div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return pic(v, 'pdt-pic') + esc(v); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
@@ -202,6 +202,7 @@
         '<div class="pdt-body"><div class="pdt-top">' + (x.n ? '<span class="pdt-n" title="N° de relais">' + esc(x.n) + '</span>' : '') +
         '<span class="pdt-ty">' + esc(x.type) + '</span><b class="pdt-lib">' + esc(title(x)) + '</b></div>' +
         '<div class="pdt-meta">' + (x.type !== 'Cérémonie' ? pic(x.disc, 'pdt-pic') : '') + '<span class="pdt-disc">' + esc(x.disc) + '</span>' + (x.ep && x.ep !== 'Individuel' ? ' · ' + esc(x.ep) : '') + (x.det ? ' · ' + esc(x.det) : '') + ' · ' + esc(x.lieu) + '</div>' +
+        (!PERS.length && x.type === 'Match' ? '<button type="button" class="pdt-wl" disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir">👥 Liste des tireurs à venir</button>' : '') +
         (BYI[x.id] ? '<button type="button" class="pdt-wl" data-id="' + x.id + '" aria-expanded="' + (openL.indexOf(x.id) >= 0) + '">👥 ' + (openL.indexOf(x.id) >= 0 ? 'Masquer' : 'Voir') + ' les ' + BYI[x.id].length + ' tireurs ' + (openL.indexOf(x.id) >= 0 ? '▴' : '▾') + '</button>' : '') +
         (tt.length ? '<ul class="pdt-who">' + tt.map(function (t) { return '<li><b>' + esc(t.nom) + '</b> · poste ' + esc(t.p) + ' <small>' + esc(t.club) + '</small></li>'; }).join('') + '</ul>' : '') +
         '</div><div class="pdt-act"><button type="button" class="pdt-star" data-id="' + x.id + '" aria-pressed="' + on + '" title="' + (on ? 'Retirer de Mes séries' : 'Ajouter à Mes séries') + '">' + (on ? '★' : '☆') + '</button>' +
