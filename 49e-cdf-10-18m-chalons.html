@@ -57,7 +57,7 @@
 .pdt-sel{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}.pdt-sel label{display:flex;flex-direction:column;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);flex:1 1 200px;gap:.25rem}
 .pdt-sel select{font:inherit;font-size:.92rem;text-transform:none;letter-spacing:0;font-weight:400;color:var(--txt);padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .pdt-acts{margin-top:.9rem;padding-top:.8rem;border-top:1px solid var(--line)}#pdt-count{font-weight:700}.pdt-sp{flex:1}
-.pdt-day{margin:1.4rem 0 .5rem;font-size:1.05rem;position:sticky;top:0;background:var(--bg);padding:.35rem 0;z-index:2}
+.pdt-dayd{margin:.6rem 0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:.2rem .9rem}.pdt-day{margin:0;font-size:1.05rem;font-weight:700;padding:.7rem 1.6rem .7rem 0}.pdt-day small{font-weight:400;color:var(--mut)}.pdt-dayd[open]>.pdt-day{position:sticky;top:0;background:var(--card);z-index:2}.pdt-dayd>.pdt-list{margin-bottom:.8rem}
 .pdt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.45rem}
 .pdt-it{display:grid;grid-template-columns:6.6rem minmax(0,1fr) auto;gap:.7rem;align-items:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:10px;padding:.6rem .7rem}
 .pdt-it.t-finale{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 9%,var(--card)),var(--card))}.pdt-it.t-entrainement,.pdt-it.t-ceremonie{opacity:.85}
@@ -74,7 +74,7 @@
 @media print{html.pdt-printing body>*:not(#pdt-print){display:none!important}html.pdt-printing #pdt-print{display:block;font-size:11pt;color:#000}#pdt-print h1{font-size:16pt;margin:0 0 .3rem}#pdt-print table{width:100%;border-collapse:collapse;margin:.6rem 0}#pdt-print th,#pdt-print td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top;font-size:10pt;text-transform:none;letter-spacing:0;color:#000}#pdt-print td:first-child{white-space:nowrap}}
 .pdt-notes{columns:2;column-gap:1.5rem}.pdt-notes li{break-inside:avoid;margin-bottom:.35rem}
 @media(max-width:700px){.pdt-lab{min-width:100%}.pdt-it{grid-template-columns:6rem minmax(0,1fr) auto;gap:.5rem}.pdt-act{gap:0;margin:-.2rem -.3rem 0 0}.pdt-notes{columns:1}}
-@media print{.pdt-filters,.pdt-act{display:none}.pdt-day{position:static}.pdt-it{break-inside:avoid}}
+@media print{.pdt-filters,.pdt-act{display:none}.pdt-day{position:static}.pdt-dayd>*{display:block}.pdt-it{break-inside:avoid}}
 </style><div class="theme-head"><a class="back" href="index.html">← Retour</a><button type="button" class="print-btn" onclick="window.print()" title="Imprimer cette page ou l’enregistrer en PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimer</button>
 <div class="ev-head"><div><div class="kicker">Championnats de France · saison 2026-2027</div><h1>49<sup>e</sup> Championnat de France 10/18&nbsp;m</h1>
 <p class="lead">Le rendez-vous national du tir à 10 m et de l’arbalète field à 18 m : carabine, pistolet, cible mobile, para tir et arbalète, à Châlons-en-Champagne.</p>
@@ -98,7 +98,7 @@
 <p class="note">Données reprises du <a href="docs/plan-de-tir-cdf-10-18m-2027.pdf">plan de tir PDF de la FFTir</a> (version du 01/10/2026) : en cas de différence, c’est le document fédéral qui fait foi. Le n° 37 figure deux fois dans le document (carabine CF et carabine S3).</p>
 </section>
 <script src="js/pdt-cdf10-2027.js?v=20261130"></script>
-<script src="js/pdt-app.js?v=20261201r"></script>
+<script src="js/pdt-app.js?v=20261209d"></script>
 
 <section id="epreuves"><div class="kicker">Qui tire ?</div><h2>Les disciplines</h2>
 <div class="cal-wrap"><table id="cal"><thead><tr><th scope="col">Discipline</th><th scope="col">Date limite régionaux</th><th scope="col">Date limite réception palmarès ou fiches</th><th scope="col">Sélection / évaluation nationale ou Club France</th></tr></thead><tbody>

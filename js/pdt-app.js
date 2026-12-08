@@ -256,6 +256,7 @@
   }
 
   /* ---------- affichage ---------- */
+  var openD = {};
   function render() {
     Array.prototype.forEach.call(root.querySelectorAll('.pdt-chip'), function (b) { b.setAttribute('aria-pressed', st[b.dataset.k].indexOf(b.dataset.v) >= 0 ? 'true' : 'false'); });
     $('pdt-c').value = st.c; $('pdt-e').value = st.e; $('pdt-l').value = st.l; if ($('pdt-q').value !== st.q) $('pdt-q').value = st.q;
@@ -270,8 +271,10 @@
     $('pdt-ics').disabled = !r.length;
     var h = '', day = '', SP = shown();
     if (!r.length) h = '<p class="pdt-empty">' + (st.f && !nf ? 'Aucune série dans « Mes séries » : touchez l’étoile ☆ d’un créneau' + (PERS.length ? ' ou d’un tireur' : '') + ' pour l’y ajouter.' : 'Aucun créneau ne correspond. Enlevez un critère ou touchez « Tout effacer ».') + '</p>';
+    var allOpen = r.length < ITEMS.length, perDay = {};
+    r.forEach(function (x) { perDay[x.date] = (perDay[x.date] || 0) + 1; });
     r.forEach(function (x) {
-      if (x.date !== day) { if (day) h += '</ol>'; day = x.date; h += '<h4 class="pdt-day">' + esc(dayLong(x.date)) + '</h4><ol class="pdt-list">'; }
+      if (x.date !== day) { if (day) h += '</ol></details>'; day = x.date; h += '<details class="pdt-dayd" data-d="' + esc(x.date) + '"' + (allOpen || openD[x.date] ? ' open' : '') + '><summary class="pdt-day">' + esc(dayLong(x.date)) + ' <small>(' + perDay[x.date] + (perDay[x.date] > 1 ? ' créneaux' : ' créneau') + ')</small></summary><ol class="pdt-list">'; }
       var on = fav.indexOf(x.id) >= 0, c = COL[x.disc] || '#5a6676', tt = inSerie(x, SP);
       h += '<li class="pdt-it t-' + norm(x.type).replace(/[^a-z]/g, '') + '" style="--c:' + c + '">' +
         '<dl class="pdt-time">' + (inst(x) ? '<div class="pdt-inst" title="Heure d’installation (' + INSTALL + ' min avant le 1er coup de match)"><dt>Inst.</dt><dd>' + inst(x) + '</dd></div>' : '') + '<div class="pdt-deb"><dt>Début</dt><dd>' + x.debut + '</dd></div><div class="pdt-fin"><dt>Fin</dt><dd>' + x.fin + '</dd></div></dl>' +
@@ -288,8 +291,9 @@
           return '<li><span class="pdt-wp">' + esc(t.p) + '</span><button type="button" class="pdt-pstar" data-k="' + esc(pp.k) + '" aria-pressed="' + on + '" title="' + (on ? 'Ne plus suivre' : 'Suivre ce tireur dans Mes séries') + '">' + (on ? '★' : '☆') + '</button><span><b>' + esc(t.nom) + '</b> <small>' + esc(t.club) + ' (' + esc(t.dpt) + ')' + (x.cat.length > 1 ? ' · ' + esc(t.c) : '') + '</small></span></li>';
         }).join('') + '</ol>' : '') + '</li>';
     });
-    if (day) h += '</ol>';
+    if (day) h += '</ol></details>';
     $('pdt-res').innerHTML = h;
+    Array.prototype.forEach.call($('pdt-res').querySelectorAll('.pdt-dayd'), function (d) { d.addEventListener('toggle', function () { if (!allOpen) openD[d.dataset.d] = d.open; }); });
     hash();
   }
   function renderPers() {
