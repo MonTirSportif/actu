@@ -1,9 +1,10 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-02b-qqfl7-carte-cartesite-cs2-lf-somm';
+var VERSION = 'mts-actu-2026-12-08-beziers';
 var PRECACHE = [
   "./",
   "49e-cdf-10-18m-chalons.html",
+  "cdf-ecoles-de-tir-2026-beziers.html",
   "a-propos.html",
   "c-est-nouveau.html",
   "calendrier-fftir-2026-2027.html",
@@ -24,7 +25,7 @@ var PRECACHE = [
   "img/logo.png",
   "img/picto-actu.png",
   "js/listen.js",
-  "js/nav.js?v=20261202hdr",
+  "js/nav.js?v=20261208bz",
   "js/pdt-app.js?v=20261201r",
   "js/pdt-cdf10-2027.js?v=20261130",
   "js/search.js?v=20261202",
