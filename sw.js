@@ -1,8 +1,9 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-09-pdt-jours';
+var VERSION = 'mts-actu-2026-12-09-pdt-jours-visuels';
 var PRECACHE = [
   "./",
+  "img/icones.svg",
   "49e-cdf-10-18m-chalons.html",
   "cdf-ecoles-de-tir-2026-beziers.html",
   "a-propos.html",
