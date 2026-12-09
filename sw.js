@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-09-accessibilite';
+var VERSION = 'mts-actu-2026-12-09-images';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -12,19 +12,19 @@ var PRECACHE = [
   "index.html",
   "plan-du-site.html",
   "offline.html",
-  "css/site.css?v=20261209a",
+  "css/site.css?v=20261209b",
   "fonts/barlow-condensed-latin-600-normal.woff2",
   "fonts/barlow-condensed-latin-700-normal.woff2",
   "fonts/inter-latin-400-normal.woff2",
   "fonts/inter-latin-500-normal.woff2",
   "fonts/inter-latin-600-normal.woff2",
-  "img/49e-cdf-10-18m-chalons.png",
+  "img/49e-cdf-10-18m-chalons.webp",
   "img/app/apple-touch-icon-v2.png",
   "img/app/icone-192-v2.png",
   "img/app/icone-512-v2.png",
   "img/logo-fftir.webp",
-  "img/logo.png",
-  "img/picto-actu.png",
+  "img/logo.webp",
+  "img/picto-actu.webp",
   "js/listen.js",
   "js/nav.js?v=20261208bz",
   "js/pdt-app.js?v=20261209d",
