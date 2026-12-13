@@ -149,11 +149,11 @@
     window.addEventListener('scroll', upd, { passive: true }); upd();
   }
 
-  /* ---------- Sommaires : 3 premières entrées + « Voir plus » ---------- */
+  /* ---------- Sommaires : sur mobile, au-delà de 6 entrées, 3 premières entrées + « Voir plus » (charte des sommaires) ---------- */
   function sommMore() {
     if (!document.getElementById('somm-more-css')) {
       var st = document.createElement('style'); st.id = 'somm-more-css';
-      st.textContent = '.somm li.somm-hide{display:none}.somm.somm-open li.somm-hide{display:list-item}.somm.somm-more:not(.somm-open) ul,.somm.somm-more:not(.somm-open) .somm-cols{columns:auto}' +
+      st.textContent = '.somm-btn{display:none}@media(max-width:700px){.somm li.somm-hide{display:none}.somm.somm-open li.somm-hide{display:list-item}.somm.somm-more:not(.somm-open) ul,.somm.somm-more:not(.somm-open) .somm-cols{columns:auto}.somm .somm-btn{display:inline-block}}' +
         '.somm-btn{margin:.45rem 0 0;font:inherit;font-size:.82rem;font-weight:600;color:var(--acc);background:none;border:1px solid var(--line,#d5dbe3);border-radius:99px;padding:.25rem .8rem;cursor:pointer}' +
         '.somm-btn:hover{border-color:var(--acc)}@media print{.somm li.somm-hide{display:list-item!important}.somm-btn{display:none!important}}';
       document.head.appendChild(st);
@@ -163,7 +163,7 @@
       var items = Array.prototype.filter.call(s.querySelectorAll('li'), function (li) {
         var p = li.parentElement && li.parentElement.closest('li'); return !(p && s.contains(p));
       });
-      if (items.length <= 3) return;
+      if (items.length <= 6) return;
       s.classList.add('somm-more');
       items.forEach(function (li, i) { if (i >= 3) li.classList.add('somm-hide'); });
       var b = document.createElement('button'); b.type = 'button'; b.className = 'somm-btn';
