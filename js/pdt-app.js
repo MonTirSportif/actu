@@ -16,6 +16,13 @@
     'VI-P': 'Déficients visuels VI-P', 'VI-S': 'Déficients visuels VI-S' };
   var CAT_ORDER = ['S1', 'S2', 'S3', 'D1', 'D2', 'D3', 'JG', 'JF', 'CG', 'CF', 'S', 'D', 'Jeunes', 'P1', 'P2', 'P5', 'R1', 'R2', 'R3', 'R4', 'R5', 'VI-P', 'VI-S', 'VA-S', 'VA-D', 'F5', 'F6', 'F7', 'CLF'];
   var DAYS = uniq(ITEMS.map(function (x) { return x.date + '|' + x.jour; }));
+  /* « Aujourd'hui » et « Demain » : date du jour à Paris (?jour-test=AAAA-MM-JJ pour vérifier l'affichage) */
+  function isoParis(d) { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } }
+  var TEST = (location.search.match(/[?&]jour-test=(\d{4}-\d{2}-\d{2})/) || [])[1];
+  var TODAY = TEST || isoParis(new Date());
+  var TOMO = (function () { var d = new Date(TODAY + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); })();
+  function dayOf(iso) { return DAYS.filter(function (v) { return v.split('|')[0] === iso; })[0] || ''; }
+  var QUICK = [[dayOf(TODAY), 'Aujourd’hui'], [dayOf(TOMO), 'Demain']].filter(function (q) { return q[0]; });
   var DISC = Object.keys(COL).filter(function (d) { return ITEMS.some(function (x) { return x.disc === d; }); });
   var TYPES = ['Match', 'Finale', 'Entraînement', 'Cérémonie', 'Podium'];
   var EPS = uniq(ITEMS.map(function (x) { return x.ep; }).filter(Boolean));
@@ -100,6 +107,12 @@
       return '<button type="button" class="pdt-chip" data-k="' + name + '" data-v="' + esc(v) + '" aria-pressed="false">' + l + '</button>';
     }).join('') + '</div>';
   }
+  function quickChips() {
+    if (!QUICK.length) return '';
+    return '<div class="pdt-grp pdt-qgrp"><span class="pdt-lab">Sur place</span><div class="pdt-chips" role="group" aria-label="Raccourcis">' + QUICK.map(function (q) {
+      return '<button type="button" class="pdt-chip pdt-quick" data-k="j" data-v="' + esc(q[0]) + '" data-quick="1" aria-pressed="false"><b>' + q[1] + '</b> · ' + esc(q[0].split('|')[1]) + '</button>';
+    }).join('') + '</div></div>';
+  }
   root.innerHTML =
     '<div class="pdt-filters"><h3 class="pdt-title">Recherche multicritère</h3>' +
     '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de série, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
@@ -113,6 +126,7 @@
     '<label>Club<select id="pdt-pc"' + (PERS.length ? '' : ' disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir"') + '><option value="">Tous</option>' + CLUBS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
     '<label>Département<select id="pdt-pd"' + (PERS.length ? '' : ' disabled title="Disponible dès la publication des listes de tireurs qualifiés par la FFTir"') + '><option value="">Tous</option>' + DPTS.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
     '</div>' + (PERS.length ? '<div id="pdt-plist" class="pdt-plist" hidden></div>' : '') +
+    quickChips() +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return pic(v, 'pdt-pic') + esc(v); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
@@ -132,6 +146,7 @@
   var $ = function (id) { return document.getElementById(id); };
   root.addEventListener('click', function (e) {
     var b = e.target.closest('.pdt-chip');
+    if (b && b.dataset.quick) { st.j = (st.j.length === 1 && st.j[0] === b.dataset.v) ? [] : [b.dataset.v]; render(); return; }
     if (b) { var k = b.dataset.k, v = b.dataset.v, a = st[k], i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); render(); return; }
     var s = e.target.closest('.pdt-star');
     if (s) { var id = s.dataset.id, j = fav.indexOf(id); if (j >= 0) fav.splice(j, 1); else fav.push(id); save(); render(); return; }
@@ -258,7 +273,7 @@
   /* ---------- affichage ---------- */
   var openD = {};
   function render() {
-    Array.prototype.forEach.call(root.querySelectorAll('.pdt-chip'), function (b) { b.setAttribute('aria-pressed', st[b.dataset.k].indexOf(b.dataset.v) >= 0 ? 'true' : 'false'); });
+    Array.prototype.forEach.call(root.querySelectorAll('.pdt-chip'), function (b) { b.setAttribute('aria-pressed', (b.dataset.quick ? st.j.length === 1 && st.j[0] === b.dataset.v : st[b.dataset.k].indexOf(b.dataset.v) >= 0) ? 'true' : 'false'); });
     $('pdt-c').value = st.c; $('pdt-e').value = st.e; $('pdt-l').value = st.l; if ($('pdt-q').value !== st.q) $('pdt-q').value = st.q;
     var nf = favItems().length, np = favP.length;
     $('pdt-f').setAttribute('aria-pressed', st.f ? 'true' : 'false'); $('pdt-fn').textContent = nf ? '(' + nf + ')' : '';
@@ -469,6 +484,10 @@
     fav = load(); favP = loadP(); render();
   });
   document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') envoyer(); });
+
+  /* lien interne vers une recherche (bandeau « Aujourd'hui » en haut de page…) */
+  window.addEventListener('hashchange', function () { if (fromHash()) { render(); var s = document.getElementById('plan-de-tir'); if (s) s.scrollIntoView(); } });
+  window.PDT_JOUR = function (iso) { return dayOf(iso); };
 
   var fromLink = fromHash();
   render();
