@@ -1,6 +1,7 @@
 /* MonTirSportif – 49e CdF 10/18 m : bandeau des échéances (J-xx, séries du jour) et bloc Résultats selon la date.
    Tout se calcule dans le navigateur, à l'heure de Paris. ?jour-test=AAAA-MM-JJ permet de vérifier un autre jour. */
 (function () {
+  var PDTP = document.getElementById('pdt-app') ? '' : '49e-cdf-plan-de-tir.html';
   /* Résultats par discipline : coller l'adresse de la page FFTir dès sa publication (laisser vide sinon). */
   var RESULTATS = [
     ['Carabine 10 m', ''],
@@ -40,11 +41,11 @@
     } else if (T < CONTROLE) {
       big = 'J-' + j;
       txt = '<b>Le championnat commence le ' + long(DEBUT) + '.</b> Contrôle des équipements dès le ' + long(CONTROLE) + ', de 17 h à 18 h 30.';
-      lien = '<a href="#plan-de-tir">Préparer mes séries →</a>';
+      lien = '<a href="' + PDTP + '#plan-de-tir">Préparer mes séries →</a>';
     } else if (T === CONTROLE) {
       big = 'Demain';
       txt = '<b>Le championnat commence demain.</b> Contrôle des équipements aujourd’hui de 17 h à 18 h 30 ; cérémonie d’ouverture demain à 19 h 30.';
-      lien = '<a href="#plan-de-tir">Les séries de demain →</a>';
+      lien = '<a href="' + PDTP + '#plan-de-tir">Les séries de demain →</a>';
     } else if (T <= FIN) {
       var n = jours(DEBUT, T) + 1, D = window.PDT_CDF10 ? window.PDT_CDF10.items : [];
       var it = D.filter(function (x) { return x.date === T; });
@@ -54,7 +55,7 @@
         (fin ? ' dont ' + fin + ' finale' + (fin > 1 ? 's' : '') : '') + '.' +
         (T === FIN ? ' Cérémonie de clôture vers 18 h 40.' : '');
       var v = window.PDT_JOUR ? window.PDT_JOUR(T) : '';
-      lien = v ? '<a href="#pdt?j=' + encodeURIComponent(v) + '">Le programme du jour →</a>' : '<a href="#plan-de-tir">Le plan de tir →</a>';
+      lien = v ? '<a href="' + PDTP + '#pdt?j=' + encodeURIComponent(v) + '">Le programme du jour →</a>' : '<a href="' + PDTP + '#plan-de-tir">Le plan de tir →</a>';
     } else {
       big = 'Terminé';
       txt = '<b>Le 49<sup>e</sup> Championnat de France 10/18 m est terminé.</b> Retrouvez les résultats complets.';
