@@ -129,6 +129,7 @@
     quickChips() +
     '<div class="pdt-grp"><span class="pdt-lab">Jour</span>' + chips('j', DAYS, function (v) { return esc(v.split('|')[1]); }) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Discipline</span>' + chips('d', DISC, function (v) { return pic(v, 'pdt-pic') + esc(v); }) + '</div>' +
+    (EPS.indexOf("Championnat d'Europe") >= 0 ? '<div class="pdt-grp pdt-eugrp"><span class="pdt-lab">À voir aussi</span><div class="pdt-chips"><button type="button" class="pdt-btn pdt-eu" id="pdt-eu" aria-pressed="false" title="Afficher uniquement les créneaux du Championnat d’Europe d’arbalète field">🇪🇺 Championnat d’Europe d’arbalète</button></div></div>' : '') +
     '<div class="pdt-grp"><span class="pdt-lab">Type</span>' + chips('t', TYPES) + '</div>' +
     '<div class="pdt-grp"><span class="pdt-lab">Moment</span>' + chips('h', SLOTS.map(function (s) { return s[0]; }), function (v, i) { return SLOTS[i][1]; }) + '</div>' +
     '<div class="pdt-sel">' +
@@ -169,6 +170,13 @@
   $('pdt-e').addEventListener('change', function () { st.e = this.value; render(); });
   $('pdt-l').addEventListener('change', function () { st.l = this.value; render(); });
   $('pdt-f').addEventListener('click', function () { st.f = !st.f; render(); });
+  if ($('pdt-eu')) $('pdt-eu').addEventListener('click', function () {
+    var EU = "Championnat d'Europe", D = 'Arbalète field 18 m';
+    if (st.e === EU) { st.e = ''; st.d = st.d.filter(function (v) { return v !== D; }); }
+    else { st.e = EU; st.d = [D]; st.f = false; }
+    render();
+    var r = $('pdt-res'); if (st.e && r && r.scrollIntoView) r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   $('pdt-reset').addEventListener('click', function () { st = { q: '', p: '', pc: '', pd: '', j: [], d: [], t: [], e: '', c: '', l: '', h: [], f: false }; shared = null; sharedP = null; render(); });
   function favItems() { var pi = persItems(favPers()); return ITEMS.filter(function (x) { return fav.indexOf(x.id) >= 0 || pi.indexOf(x) >= 0; }); }
   function favLink() {
@@ -274,6 +282,7 @@
   var openD = {};
   function render() {
     Array.prototype.forEach.call(root.querySelectorAll('.pdt-chip'), function (b) { b.setAttribute('aria-pressed', (b.dataset.quick ? st.j.length === 1 && st.j[0] === b.dataset.v : st[b.dataset.k].indexOf(b.dataset.v) >= 0) ? 'true' : 'false'); });
+    if ($('pdt-eu')) $('pdt-eu').setAttribute('aria-pressed', st.e === "Championnat d'Europe" ? 'true' : 'false');
     $('pdt-c').value = st.c; $('pdt-e').value = st.e; $('pdt-l').value = st.l; if ($('pdt-q').value !== st.q) $('pdt-q').value = st.q;
     var nf = favItems().length, np = favP.length;
     $('pdt-f').setAttribute('aria-pressed', st.f ? 'true' : 'false'); $('pdt-fn').textContent = nf ? '(' + nf + ')' : '';
