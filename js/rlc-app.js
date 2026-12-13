@@ -19,6 +19,13 @@
   box.innerHTML =
     '<div class="rlc-band">' + [[T.tireursReg, 'tireurs aux régionaux'], [T.tireursCdf, 'tireurs au CDF'], [T.tirsReg, 'tirs aux régionaux'], [T.tirsCdf, 'tirs au CDF'], [T.clubsReg, 'clubs aux régionaux'], [T.clubsCdf, 'clubs au CDF'], [T.rlc, 'Ras le Cut']].map(function (x) { return '<div><b>' + nb(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
     '<p class="rlc-top"><b>Les plus sélectifs :</b> ' + top.map(function (x) { return esc(x.e.d) + ' ' + esc(CATN[x.r.c] || x.r.n) + ' (' + nb(x.r.pct, 1) + ' % qualifiés sur ' + nb(x.r.nt) + ' tireurs, Ras le Cut ' + nb(x.r.rlc, x.dec) + ')'; }).join(' · ') + '.</p>' +
+    '<details class="rlc-mde"><summary>Mode d’emploi</summary><ol>' +
+      '<li><b>Choisissez votre discipline et votre catégorie</b> avec les boutons (plusieurs choix possibles), ou tapez un mot dans la recherche : « pistolet », « S2 », « dames », « SH1 »…</li>' +
+      '<li><b>Entrez votre score des régionaux</b> dans « Mon score ». Chaque fiche affiche alors : <span class="rlc-v ok" style="display:inline">✓ qualifié d’office</span> si vous atteignez le Ras le Cut, <span class="rlc-v rep" style="display:inline">≈ repêché</span> si vous êtes au-dessus du dernier repêché, ou <span class="rlc-v ko" style="display:inline">✗</span> avec les points qui manquaient. Les scores au dixième (carabine) se tapent avec une virgule ou un point.</li>' +
+      '<li><b>Lisez la fiche</b> : le Ras le Cut en grand, la barre du pourcentage de qualifiés, l’écart des scores aux régionaux, le dernier repêché et les scores réalisés au CDF.</li>' +
+      '<li><b>Changez le tri</b> pour comparer : les Ras le Cut les plus hauts, les catégories les plus sélectives ou celles qui avaient le plus de tireurs.</li>' +
+      '<li><b>« Tout effacer »</b> remet la liste complète ; sans filtre, les épreuves sont repliées : touchez-en une pour l’ouvrir.</li></ol>' +
+      '<p>Ce sont les chiffres de <b>Besançon 2026</b> : ils donnent un ordre de grandeur pour Châlons 2027, pas une garantie. Le Ras le Cut change chaque année avec le nombre d’inscrits, le quota et le niveau.</p></details>' +
     '<div class="rlc-f">' +
       '<div class="rlc-row"><input id="rlc-q" type="search" placeholder="Rechercher : pistolet, S2, dames, SH1…" aria-label="Rechercher une épreuve ou une catégorie" autocomplete="off">' +
       '<label class="rlc-sc">Mon score <input id="rlc-score" type="number" inputmode="decimal" step="0.1" min="0" placeholder="ex. 545"></label></div><p class="rlc-aide">Entrez votre score aux régionaux : chaque épreuve dont l’échelle de points correspond indique si vous auriez été qualifié.</p>' +
@@ -26,6 +33,7 @@
       '<div class="rlc-grp"><span class="rlc-lab">Catégorie</span>' + chips('rlc-cat', CAT, S.cat) + '</div>' +
       '<div class="rlc-row rlc-acts"><span id="rlc-n"></span><span class="rlc-sp"></span><label class="rlc-tri">Trier <select id="rlc-tri"><option value="epreuve">par épreuve</option><option value="rlc">Ras le Cut, du plus haut</option><option value="pct">les plus sélectifs d’abord</option><option value="nt">le plus de tireurs</option></select></label><button type="button" class="rlc-chip" id="rlc-raz">Tout effacer</button></div>' +
     '</div><div id="rlc-res"></div>' +
+    '<div id="rlc-stats" class="rlc-stats"></div>' +
     '<details class="rlc-lex"><summary>Comment lire ces chiffres ?</summary><ul>' +
       '<li><b>Ras le Cut</b> : le score du dernier tireur retenu après les régionaux, en application du quota. En dessous, on n’était pas qualifié d’office.</li>' +
       '<li><b>Quota</b> : le nombre de places au CDF fixé par la FFTir ; <b>quota suite régionaux</b> : les places réellement attribuées après les régionaux.</li>' +
@@ -83,5 +91,40 @@
   $('rlc-fam').addEventListener('click', function (e) { var b = e.target.closest('.rlc-chip'); if (b) { S.fam[b.dataset.v] = !S.fam[b.dataset.v]; rendre(); } });
   $('rlc-cat').addEventListener('click', function (e) { var b = e.target.closest('.rlc-chip'); if (b) { S.cat[b.dataset.v] = !S.cat[b.dataset.v]; rendre(); } });
   $('rlc-raz').addEventListener('click', function () { S = { q: '', fam: {}, cat: {}, tri: 'epreuve', score: '' }; $('rlc-q').value = ''; $('rlc-score').value = ''; $('rlc-tri').value = 'epreuve'; rendre(); });
+  /* ---------- Commentaires et statistiques ---------- */
+  function barres(titre, items, max, unite, dec) {
+    var h = 24 * items.length + 8, w = 480, g = '';
+    items.forEach(function (x, i) {
+      var y = 4 + i * 24, lw = Math.max(2, (w - 240) * x[1] / max);
+      g += '<text x="0" y="' + (y + 15) + '" font-size="13" fill="currentColor">' + esc(x[0]) + '</text><rect x="165" y="' + (y + 4) + '" width="' + lw + '" height="14" rx="3" fill="' + (x[2] || 'var(--acc)') + '"/><text x="' + (171 + lw) + '" y="' + (y + 15) + '" font-size="13" font-weight="700" fill="currentColor">' + nb(x[1], dec) + unite + '</text>';
+    });
+    return '<figure class="rlc-fig"><figcaption>' + esc(titre) + '</figcaption><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(titre) + '">' + g + '</svg></figure>';
+  }
+  function stats() {
+    var V = R.epreuves.filter(function (e) { return e.f !== 'para'; });
+    var pa = R.epreuves.filter(function (e) { return e.f === 'para'; });
+    var paT = pa.reduce(function (a, e) { return a + e.tot[0]; }, 0), paQ = pa.reduce(function (a, e) { return a + e.rows.reduce(function (b, r) { return b + r.qr; }, 0); }, 0);
+    var rep = R.epreuves.reduce(function (a, e) { return a + e.tot[2]; }, 0);
+    var places = L.reduce(function (a, x) { return a + x.r.qr; }, 0), pres = L.reduce(function (a, x) { return a + x.r.ncdf; }, 0);
+    var depasse = L.filter(function (x) { return x.r.mxc > x.r.mx; }).length, sousCut = L.filter(function (x) { return x.r.mnc < x.r.rlc; }).length;
+    function ep(n) { return R.epreuves.filter(function (e) { return e.d === n; })[0]; }
+    function ecart(e) { var g = e.rows.map(function (r) { return r.rlc - r.sr; }); return g.reduce(function (a, b) { return a + b; }, 0) / g.length; }
+    var p10 = ep('Pistolet 10 m'), c10 = ep('Carabine 10 m');
+    var h = '<h4 class="rlc-st-t">Commentaires et statistiques</h4>';
+    h += barres('Part de tireurs qualifiés, par épreuve (régionaux → CDF)', V.map(function (e) { return [e.d.replace('Cible mobile', 'C. mobile'), e.tot[1]]; }).concat([['Para-tir (11 épreuves)', Math.round(1000 * paQ / paT) / 10, '#3d8f2a']]).sort(function (a, b) { return a[1] - b[1]; }), 100, ' %', true);
+    h += '<div class="rlc-com">';
+    h += '<p><b>Le pistolet 10 m est le plus dur à atteindre.</b> Seulement ' + nb(p10.tot[1], 1) + ' % des ' + nb(p10.tot[0]) + ' tireurs des régionaux sont allés au CDF, et moins d’un sur dix chez les Seniors 2 et 3. Il fallait 555 en Seniors 1, 547 en Seniors 2, 540 en Dames 1 : à ce niveau, chaque point compte.</p>';
+    h += '<p><b>La carabine 10 m suit</b> avec ' + nb(c10.tot[1], 1) + ' % de qualifiés et des Ras le Cut au-dessus de 600 en Seniors 1 et Dames 1. Chez les jeunes et en première catégorie, les filles avaient un Ras le Cut <b>plus haut</b> que les garçons : 594,8 contre 581,6 en cadets, 590,2 contre 580,1 en juniors, 603,7 contre 602,1 en Seniors/Dames 1.</p>';
+    h += '<p><b>Le repêchage joue sur peu de points.</b> ' + nb(rep) + ' tireurs ont été repêchés après les désistements. Au pistolet 10 m, le dernier repêché n’avait en moyenne que ' + nb(Math.round(ecart(p10) * 10) / 10, 1) + ' points de moins que le Ras le Cut (' + nb(Math.round(ecart(c10) * 10) / 10, 1) + ' à la carabine). Moralité : à un ou deux points sous le cut, restez joignable, une place peut se libérer.</p>';
+    h += '<p><b>Le CDF n’est pas une répétition des régionaux.</b> Dans ' + sousCut + ' catégories sur ' + L.length + ', le dernier du CDF a tiré <b>moins que le Ras le Cut</b> : un bon score aux régionaux ne garantit pas le même au championnat. À l’inverse, dans ' + depasse + ' catégories, le meilleur score du CDF a dépassé le meilleur des régionaux.</p>';
+    h += '<p><b>Dans les petites épreuves, presque tout le monde passe.</b> Cible mobile, arbalète match junior et une grande partie du para-tir ont qualifié 100 % des tireurs (' + nb(Math.round(1000 * paQ / paT) / 10, 1) + ' % pour l’ensemble du para-tir). Tirer les régionaux suffit souvent pour y aller.</p>';
+    h += '<p><b>Presque toutes les places ont servi :</b> ' + nb(pres) + ' tireurs présents au CDF pour ' + nb(places) + ' places attribuées après les régionaux (' + Math.round(100 * pres / places) + ' %).</p>';
+    h += '</div>';
+    h += barres('Pistolet 10 m : le Ras le Cut par catégorie', p10.rows.filter(function (r) { return r.c !== 'D3'; }).map(function (r) { return [CATN[r.c], r.rlc]; }).sort(function (a, b) { return b[1] - a[1]; }), 580, '', false);
+    h += barres('Carabine 10 m : le Ras le Cut par catégorie', c10.rows.filter(function (r) { return r.c !== 'D3'; }).map(function (r) { return [CATN[r.c], r.rlc, '#12938a']; }).sort(function (a, b) { return b[1] - a[1]; }), 630, '', true);
+    h += '<p class="rlc-aide">Dames 3 n’apparaissent pas dans ces deux graphiques : elles tirent 40 plombs, leurs scores ne se comparent pas aux autres catégories.</p>';
+    $('rlc-stats').innerHTML = h;
+  }
+  stats();
   rendre();
 })();
