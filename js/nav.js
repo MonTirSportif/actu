@@ -153,7 +153,7 @@
   function sommMore() {
     if (!document.getElementById('somm-more-css')) {
       var st = document.createElement('style'); st.id = 'somm-more-css';
-      st.textContent = '.somm-btn{display:none}@media(max-width:700px){.somm li.somm-hide{display:none}.somm.somm-open li.somm-hide{display:list-item}.somm.somm-more:not(.somm-open) ul,.somm.somm-more:not(.somm-open) .somm-cols{columns:auto}.somm .somm-btn{display:inline-block}}' +
+      st.textContent = '.somm.somm-1col ul,.somm.somm-1col .somm-cols{columns:auto}.somm-btn{display:none}@media(max-width:700px){.somm li.somm-hide{display:none}.somm.somm-open li.somm-hide{display:list-item}.somm.somm-more:not(.somm-open) ul,.somm.somm-more:not(.somm-open) .somm-cols{columns:auto}.somm .somm-btn{display:inline-block}}' +
         '.somm-btn{margin:.45rem 0 0;font:inherit;font-size:.82rem;font-weight:600;color:var(--acc);background:none;border:1px solid var(--line,#d5dbe3);border-radius:99px;padding:.25rem .8rem;cursor:pointer}' +
         '.somm-btn:hover{border-color:var(--acc)}@media print{.somm li.somm-hide{display:list-item!important}.somm-btn{display:none!important}}';
       document.head.appendChild(st);
@@ -163,6 +163,7 @@
       var items = Array.prototype.filter.call(s.querySelectorAll('li'), function (li) {
         var p = li.parentElement && li.parentElement.closest('li'); return !(p && s.contains(p));
       });
+      if (items.length <= 8) s.classList.add('somm-1col'); /* 2 colonnes seulement au-delà de 8 entrées */
       if (items.length <= 6) return;
       s.classList.add('somm-more');
       items.forEach(function (li, i) { if (i >= 3) li.classList.add('somm-hide'); });
