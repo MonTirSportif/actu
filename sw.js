@@ -1,10 +1,12 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-13-series-compte';
+var VERSION = 'mts-actu-2026-12-13-qui-tire-quand';
 var PRECACHE = [
   "./",
   "img/icones.svg",
   "49e-cdf-10-18m-chalons.html",
+  "qui-tire-quand.html",
+  "img/schemas/creneau.svg",
   "cdf-ecoles-de-tir-2026-beziers.html",
   "a-propos.html",
   "c-est-nouveau.html",
@@ -26,7 +28,7 @@ var PRECACHE = [
   "img/logo.webp",
   "img/picto-actu.webp",
   "js/listen.js",
-  "js/nav.js?v=20261212arb",
+  "js/nav.js?v=20261213q",
   "js/pdt-app.js?v=20261213a",
   "js/pdt-cdf10-2027.js?v=20261130",
   "js/search.js?v=20261212arb",
