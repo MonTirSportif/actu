@@ -37,7 +37,7 @@
   var TK = 'mts-pdt-cdf10-2027-tireurs';
   var favP = loadP();
   function loadP() { try { return JSON.parse(localStorage.getItem(TK) || '[]').filter(function (k) { return PK[k]; }); } catch (e) { return []; } }
-  function saveP() { try { localStorage.setItem(TK, JSON.stringify(favP)); } catch (e) {} }
+  function saveP() { try { localStorage.setItem(TK, JSON.stringify(favP)); } catch (e) {} marquer(); }
   function persItems(list) { var o = []; list.forEach(function (pp) { pp.ins.forEach(function (t) { if (t.item && o.indexOf(t.item) < 0) o.push(t.item); }); }); return o; }
   function favPers() { return favP.map(function (k) { return PK[k]; }).filter(Boolean); }
   function pActive() { return norm(st.p).length >= 2 || !!st.pc || !!st.pd; }
@@ -67,7 +67,7 @@
   var INSTALL = 25; /* minutes d'installation, préparation et essais avant le 1er coup de match */
   function inst(x) { if (x.type !== 'Match') return ''; var m = mins(x.debut) - INSTALL; return ('0' + Math.floor(m / 60)).slice(-2) + 'h' + ('0' + m % 60).slice(-2); }
   function load() { try { return JSON.parse(localStorage.getItem(FK) || '[]'); } catch (e) { return []; } }
-  function save() { try { localStorage.setItem(FK, JSON.stringify(fav)); } catch (e) {} }
+  function save() { try { localStorage.setItem(FK, JSON.stringify(fav)); } catch (e) {} marquer(); }
   function catLabel(c) { return CAT[c] ? c + ' – ' + CAT[c] : c; }
 
   /* ---------- interface ---------- */
@@ -105,7 +105,7 @@
     '<div class="pdt-row"><input type="search" id="pdt-q" placeholder="N° de série, catégorie (S1, JF…), finale…" aria-label="Rechercher dans le plan de tir">' +
     '<button type="button" class="pdt-fav-toggle" id="pdt-f" aria-pressed="false">★ Mes séries <span id="pdt-fn"></span></button></div>' +
     '<div class="pdt-row pdt-favbar" id="pdt-favbar" hidden><span>★ <b id="pdt-fn2"></b></span><span class="pdt-sp"></span>' +
-    shareBox('fav', 'Partager mes séries') + '</div>' +
+    shareBox('fav', 'Partager mes séries') + '<small class="pdt-sync" id="pdt-sync" aria-live="polite"></small></div>' +
     '<div class="pdt-shared" id="pdt-shared" hidden></div>' +
     '<div class="pdt-grp pdt-tgrp"><span class="pdt-lab">Tireurs qualifiés</span>' + (PERS.length ? '' : '<small class="pdt-soon">listes à venir</small>') + '</div>' +
     '<div class="pdt-sel pdt-tsel">' +
@@ -262,7 +262,7 @@
     $('pdt-c').value = st.c; $('pdt-e').value = st.e; $('pdt-l').value = st.l; if ($('pdt-q').value !== st.q) $('pdt-q').value = st.q;
     var nf = favItems().length, np = favP.length;
     $('pdt-f').setAttribute('aria-pressed', st.f ? 'true' : 'false'); $('pdt-fn').textContent = nf ? '(' + nf + ')' : '';
-    $('pdt-favbar').hidden = !nf && !np; $('pdt-fn2').textContent = nf + (nf > 1 ? ' séries' : ' série') + (np ? ' · ' + np + (np > 1 ? ' tireurs suivis' : ' tireur suivi') : '') + ' dans Mes séries';
+    $('pdt-favbar').hidden = !nf && !np; $('pdt-fn2').textContent = nf + (nf > 1 ? ' séries' : ' série') + (np ? ' · ' + np + (np > 1 ? ' tireurs suivis' : ' tireur suivi') : '') + ' dans Mes séries'; ligneSync();
     if (PERS.length) { if ($('pdt-p').value !== st.p) $('pdt-p').value = st.p; $('pdt-pc').value = st.pc; $('pdt-pd').value = st.pd; renderPers(); }
     $('pdt-shared').hidden = !shared && !sharedP;
     if (shared || sharedP) $('pdt-shared').innerHTML = '<b>Séries partagées avec vous (' + sharedItems().length + ')' + (sharedP ? ' · ' + sharedP.map(function (pp) { return esc(pp.nom); }).join(', ') : '') + '</b><span class="pdt-sp"></span><button type="button" class="pdt-btn" id="pdt-sh-add">★ Les ajouter à mes séries</button>' + shareBox('sh', 'Partager') + '<button type="button" class="pdt-btn" id="pdt-sh-close">Voir tout le plan</button>';
@@ -408,7 +408,70 @@
     dl(L.join('\r\n'), name + '.ics', 'text/calendar;charset=utf-8');
   }
 
+  /* ---------- Mes séries : sur cet appareil et dans le compte MonTirSportif ----------
+     Toujours gardées dans ce navigateur (localStorage). Un cadre invisible du guide (donnees-pont.html)
+     les enregistre aussi dans le compte MonTirSportif quand on y est connecté (connexion dans Mon espace du guide).
+     La version la plus récente gagne ; la première fois, les séries de l'appareil et du compte sont réunies. */
+  var MK = FK + '-maj', CLE = 'actu:pdt-cdf10-2027', GUIDE = 'https://guide.montirsportif.com';
+  var sync = { etat: '', email: '' }, pont = null, pret = false, nReq = 0, tSync = 0;
+  function majLoc() { try { return localStorage.getItem(MK) || ''; } catch (e) { return ''; } }
+  function marquer(apres) { var t = Math.max(Date.now(), (Date.parse(apres || majLoc()) || 0) + 1); try { localStorage.setItem(MK, new Date(t).toISOString()); } catch (e) {} pousser(); }
+  function pousser() { clearTimeout(tSync); tSync = setTimeout(envoyer, 400); }
+  function envoyer() {
+    if (!pret || !pont || !pont.contentWindow) return;
+    try { pont.contentWindow.postMessage({ mts: 'don', op: 'sync', id: ++nReq, cle: CLE, v: { s: fav, t: favP }, maj: majLoc() }, GUIDE); } catch (e) {}
+  }
+  function ecrireLoc(s, t, m) {
+    fav = s; favP = t.filter(function (k) { return PK[k]; });
+    try { localStorage.setItem(FK, JSON.stringify(fav)); localStorage.setItem(TK, JSON.stringify(t)); if (m) localStorage.setItem(MK, m); } catch (e) {}
+  }
+  function ligneSync() {
+    var el = $('pdt-sync'); if (!el) return;
+    var h = 'Enregistrées sur cet appareil.';
+    if (sync.etat === 'ok') h = '☁ Enregistrées sur cet appareil et dans votre compte MonTirSportif' + (sync.email ? ' (' + esc(sync.email) + ')' : '') + '.';
+    else if (sync.etat === 'off' || sync.etat === 'err') h = 'Enregistrées sur cet appareil. L’enregistrement dans votre compte MonTirSportif n’est pas disponible pour le moment.';
+    else if (sync.etat === 'local') h = 'Enregistrées sur cet appareil. <a href="' + GUIDE + '/mon-espace.html#me-compte" target="_blank" rel="noopener">Connectez-vous à votre compte MonTirSportif ↗</a> pour les retrouver sur tous vos appareils.';
+    if (el.innerHTML !== h) el.innerHTML = h;
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (e.origin !== GUIDE || !pont || e.source !== pont.contentWindow || !d || d.mts !== 'don') return;
+    if (d.op === 'pret') { pret = true; envoyer(); return; }
+    if (d.op !== 'rep' || d.cle !== CLE) return;
+    sync.etat = d.etat || ''; sync.email = d.email || '';
+    var v = d.v, m = d.maj || '', loc = majLoc(), change = false;
+    if (v && typeof v === 'object' && Array.isArray(v.s) && Array.isArray(v.t || []) && m && m !== loc) {
+      var rs = v.s.filter(function (x) { return typeof x === 'string'; }), rt = (v.t || []).filter(function (x) { return typeof x === 'string'; });
+      if (!loc) {
+        /* première synchronisation de cet appareil : on réunit ses séries et celles du compte */
+        var us = rs.slice(), ut = rt.slice();
+        fav.forEach(function (x) { if (us.indexOf(x) < 0) us.push(x); });
+        favP.forEach(function (x) { if (ut.indexOf(x) < 0) ut.push(x); });
+        var plus = us.length > rs.length || ut.length > rt.length;
+        ecrireLoc(us, ut, plus ? '' : m); if (plus) marquer(m);
+        change = true;
+      } else if (m > loc) { ecrireLoc(rs, rt, m); change = true; }
+    } else if (!loc && m && (fav.length || favP.length)) {
+      /* séries d'avant cette version : on les date pour les envoyer au compte */
+      marquer();
+    }
+    if (change) render(); else ligneSync();
+  });
+  function ouvrirPont() {
+    pont = document.createElement('iframe');
+    pont.src = GUIDE + '/donnees-pont.html'; pont.title = 'Mes séries MonTirSportif'; pont.setAttribute('aria-hidden', 'true'); pont.tabIndex = -1;
+    pont.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden';
+    document.body.appendChild(pont);
+  }
+  /* autre onglet de ce navigateur, retour sur la page (connexion faite entre-temps…) */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== FK && e.key !== TK) return;
+    fav = load(); favP = loadP(); render();
+  });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') envoyer(); });
+
   var fromLink = fromHash();
   render();
+  ouvrirPont();
   if (fromLink) setTimeout(function () { var s = document.getElementById('plan-de-tir'); if (s) s.scrollIntoView(); }, 50);
 })();
