@@ -16,9 +16,18 @@
   function chips(id, list, sel) { return '<div class="rlc-chips" id="' + id + '">' + list.map(function (x) { return '<button type="button" class="rlc-chip" data-v="' + x[0] + '" aria-pressed="' + !!sel[x[0]] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
   /* les plus sélectifs (au moins 100 tireurs aux régionaux) */
   var top = L.filter(function (x) { return x.r.nt >= 100; }).sort(function (a, b) { return a.r.pct - b.r.pct; }).slice(0, 3);
+  var ZC = document.getElementById('rlc-chiffres');
+  function pc(a, b) { return Math.round(100 * b / a) + ' %'; }
+  var chiffres = ZC ? '<div class="rlc-flow"><div class="rlc-fh"><span>.</span><span>Régionaux</span><i>→</i><span>CDF</span><span>retenus</span></div>' +
+      [['Tireurs', T.tireursReg, T.tireursCdf], ['Tirs', T.tirsReg, T.tirsCdf], ['Clubs', T.clubsReg, T.clubsCdf]].map(function (x) {
+        return '<div class="rlc-fl"><span class="rlc-fl-l">' + x[0] + '</span><b>' + nb(x[1]) + '</b><span class="rlc-fl-a" aria-hidden="true">→</span><b class="cdf">' + nb(x[2]) + '</b><span class="rlc-fl-p">' + pc(x[1], x[2]) + '</span></div>'; }).join('') + '</div>' +
+      '<div class="rlc-big"><b>' + nb(T.rlc) + '</b><span>Ras le Cut, épreuve par épreuve et catégorie par catégorie : le score du dernier tireur qualifié d’office après les régionaux.</span></div>' +
+      '<h3 class="rlc-h3">Les plus sélectifs</h3><ol class="rlc-sel">' + top.map(function (x, i) { return '<li data-n="' + (i + 1) + '"><b>' + esc(x.e.d) + ' ' + esc(CATN[x.r.c] || x.r.n) + '</b><span>' + nb(x.r.pct, 1) + ' % qualifiés sur ' + nb(x.r.nt) + ' tireurs</span><em>Ras le Cut ' + nb(x.r.rlc, x.dec) + '</em></li>'; }).join('') + '</ol>'
+    : '';
+  if (ZC) ZC.innerHTML = chiffres;
   box.innerHTML =
-    '<div class="rlc-band">' + [[T.tireursReg, 'tireurs aux régionaux'], [T.tireursCdf, 'tireurs au CDF'], [T.tirsReg, 'tirs aux régionaux'], [T.tirsCdf, 'tirs au CDF'], [T.clubsReg, 'clubs aux régionaux'], [T.clubsCdf, 'clubs au CDF'], [T.rlc, 'Ras le Cut']].map(function (x) { return '<div><b>' + nb(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
-    '<p class="rlc-top"><b>Les plus sélectifs :</b> ' + top.map(function (x) { return esc(x.e.d) + ' ' + esc(CATN[x.r.c] || x.r.n) + ' (' + nb(x.r.pct, 1) + ' % qualifiés sur ' + nb(x.r.nt) + ' tireurs, Ras le Cut ' + nb(x.r.rlc, x.dec) + ')'; }).join(' · ') + '.</p>' +
+    (ZC ? '' : '<div class="rlc-band">' + [[T.tireursReg, 'tireurs aux régionaux'], [T.tireursCdf, 'tireurs au CDF'], [T.tirsReg, 'tirs aux régionaux'], [T.tirsCdf, 'tirs au CDF'], [T.clubsReg, 'clubs aux régionaux'], [T.clubsCdf, 'clubs au CDF'], [T.rlc, 'Ras le Cut']].map(function (x) { return '<div><b>' + nb(x[0]) + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div>' +
+    '<p class="rlc-top"><b>Les plus sélectifs :</b> ' + top.map(function (x) { return esc(x.e.d) + ' ' + esc(CATN[x.r.c] || x.r.n) + ' (' + nb(x.r.pct, 1) + ' % qualifiés sur ' + nb(x.r.nt) + ' tireurs, Ras le Cut ' + nb(x.r.rlc, x.dec) + ')'; }).join(' · ') + '.</p>') +
     '<details class="rlc-mde"><summary>Mode d’emploi</summary><ol>' +
       '<li><b>Choisissez votre discipline et votre catégorie</b> avec les boutons (plusieurs choix possibles), ou tapez un mot dans la recherche : « pistolet », « S2 », « dames », « SH1 »…</li>' +
       '<li><b>Entrez votre score des régionaux</b> dans « Mon score ». Chaque fiche affiche alors : <span class="rlc-v ok" style="display:inline">✓ qualifié d’office</span> si vous atteignez le Ras le Cut, <span class="rlc-v rep" style="display:inline">≈ repêché</span> si vous êtes au-dessus du dernier repêché, ou <span class="rlc-v ko" style="display:inline">✗</span> avec les points qui manquaient. Les scores au dixième (carabine) se tapent avec une virgule ou un point.</li>' +
@@ -33,8 +42,9 @@
       '<div class="rlc-grp"><span class="rlc-lab">Catégorie</span>' + chips('rlc-cat', CAT, S.cat) + '</div>' +
       '<div class="rlc-row rlc-acts"><span id="rlc-n"></span><span class="rlc-sp"></span><label class="rlc-tri">Trier <select id="rlc-tri"><option value="epreuve">par épreuve</option><option value="rlc">Ras le Cut, du plus haut</option><option value="pct">les plus sélectifs d’abord</option><option value="nt">le plus de tireurs</option></select></label><button type="button" class="rlc-chip" id="rlc-raz">Tout effacer</button></div>' +
     '</div><div id="rlc-res"></div>' +
-    '<div id="rlc-stats" class="rlc-stats"></div>' +
-    '<details class="rlc-lex"><summary>Comment lire ces chiffres ?</summary><ul>' +
+    (ZC ? '' : '<div id="rlc-stats" class="rlc-stats"></div>') +
+    '';
+  var LEXH = '<details class="rlc-lex"><summary>Comment lire ces chiffres ?</summary><ul>' +
       '<li><b>Ras le Cut</b> : le score du dernier tireur retenu après les régionaux, en application du quota. En dessous, on n’était pas qualifié d’office.</li>' +
       '<li><b>Quota</b> : le nombre de places au CDF fixé par la FFTir ; <b>quota suite régionaux</b> : les places réellement attribuées après les régionaux.</li>' +
       '<li><b>% qualifiés</b> : la part des tireurs des régionaux qui ont été retenus. Plus il est bas, plus la sélection était dure.</li>' +
@@ -42,6 +52,7 @@
       '<li><b>Au CDF</b> : le nombre de tireurs présents et les scores maxi et mini réalisés au championnat.</li>' +
       '<li>Les points maxi et mini des régionaux sont ceux de toute la France, toutes ligues confondues.</li></ul>' +
       '<p>Document à caractère informatif, du ' + new Date(R.date + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' : les résultats officiels sont sur <a href="https://www.fftir.org/" target="_blank" rel="noopener">fftir.org</a>. © Daniel Guillot et Pascal Pietrantoni, logiciel Générateur de RasLeCut.</p></details>';
+  if (ZC && document.getElementById('rlc-lexique')) document.getElementById('rlc-lexique').innerHTML = LEXH; else box.insertAdjacentHTML('beforeend', LEXH);
   var $ = function (i) { return document.getElementById(i); };
 
   function verdict(x, s) {
@@ -93,10 +104,10 @@
   $('rlc-raz').addEventListener('click', function () { S = { q: '', fam: {}, cat: {}, tri: 'epreuve', score: '' }; $('rlc-q').value = ''; $('rlc-score').value = ''; $('rlc-tri').value = 'epreuve'; rendre(); });
   /* ---------- Commentaires et statistiques ---------- */
   function barres(titre, items, max, unite, dec) {
-    var h = 24 * items.length + 8, w = 480, g = '';
+    var h = 28 * items.length + 8, w = 380, g = '';
     items.forEach(function (x, i) {
-      var y = 4 + i * 24, lw = Math.max(2, (w - 240) * x[1] / max);
-      g += '<text x="0" y="' + (y + 15) + '" font-size="13" fill="currentColor">' + esc(x[0]) + '</text><rect x="165" y="' + (y + 4) + '" width="' + lw + '" height="14" rx="3" fill="' + (x[2] || 'var(--acc)') + '"/><text x="' + (171 + lw) + '" y="' + (y + 15) + '" font-size="13" font-weight="700" fill="currentColor">' + nb(x[1], dec) + unite + '</text>';
+      var y = 4 + i * 28, lw = Math.max(2, (w - 240) * x[1] / max);
+      g += '<text x="0" y="' + (y + 17) + '" font-size="15" fill="currentColor">' + esc(x[0]) + '</text><rect x="172" y="' + (y + 5) + '" width="' + lw + '" height="16" rx="3" fill="' + (x[2] || 'var(--acc)') + '"/><text x="' + (171 + lw) + '" y="' + (y + 15) + '" font-size="13" font-weight="700" fill="currentColor">' + nb(x[1], dec) + unite + '</text>';
     });
     return '<figure class="rlc-fig"><figcaption>' + esc(titre) + '</figcaption><svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + esc(titre) + '">' + g + '</svg></figure>';
   }
@@ -110,7 +121,7 @@
     function ep(n) { return R.epreuves.filter(function (e) { return e.d === n; })[0]; }
     function ecart(e) { var g = e.rows.map(function (r) { return r.rlc - r.sr; }); return g.reduce(function (a, b) { return a + b; }, 0) / g.length; }
     var p10 = ep('Pistolet 10 m'), c10 = ep('Carabine 10 m');
-    var h = '<h4 class="rlc-st-t">Commentaires et statistiques</h4>';
+    var h = document.getElementById('rlc-chiffres') ? '' : '<h4 class="rlc-st-t">Commentaires et statistiques</h4>';
     h += barres('Part de tireurs qualifiés, par épreuve (régionaux → CDF)', V.map(function (e) { return [e.d.replace('Cible mobile', 'C. mobile'), e.tot[1]]; }).concat([['Para-tir (11 épreuves)', Math.round(1000 * paQ / paT) / 10, '#3d8f2a']]).sort(function (a, b) { return a[1] - b[1]; }), 100, ' %', true);
     h += '<div class="rlc-com">';
     h += '<p><b>Le pistolet 10 m est le plus dur à atteindre.</b> Seulement ' + nb(p10.tot[1], 1) + ' % des ' + nb(p10.tot[0]) + ' tireurs des régionaux sont allés au CDF, et moins d’un sur dix chez les Seniors 2 et 3. Il fallait 555 en Seniors 1, 547 en Seniors 2, 540 en Dames 1 : à ce niveau, chaque point compte.</p>';
