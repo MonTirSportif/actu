@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-13-marges-qcm';
+var VERSION = 'mts-actu-2026-12-14-cdfc-narbonne';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -9,6 +9,8 @@ var PRECACHE = [
   "49e-cdf-plan-de-tir.html",
   "qui-tire-quand.html",
   "img/schemas/creneau.svg",
+  "22e-cdf-clubs-10m-narbonne.html",
+  "img/schemas/chemin-cdfc.svg",
   "cdf-ecoles-de-tir-2026-beziers.html",
   "a-propos.html",
   "c-est-nouveau.html",

@@ -25,6 +25,7 @@
     '49e-cdf-ras-le-cut.html': ['Ras le cut', '49e-cdf-10-18m-chalons.html'],
     '49e-cdf-plan-de-tir.html': ['Le plan de tir', '49e-cdf-10-18m-chalons.html'],
     'qui-tire-quand.html': ['Qui tire quand ? Mode d’emploi', '49e-cdf-plan-de-tir.html'],
+    '22e-cdf-clubs-10m-narbonne.html': ['22e Championnat de France des clubs 10 m', 'calendrier-fftir-2026-2027.html'],
     'cdf-ecoles-de-tir-2026-beziers.html': ['CdF écoles de tir 2026, Béziers', 'index.html'],
     'c-est-nouveau.html': ["C'est nouveau", 'index.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
