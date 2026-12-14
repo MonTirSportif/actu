@@ -27,6 +27,7 @@
     'qui-tire-quand.html': ['Qui tire quand ? Mode d’emploi', '49e-cdf-plan-de-tir.html'],
     '22e-cdf-clubs-10m-narbonne.html': ['22e Championnat de France des clubs 10 m', 'calendrier-fftir-2026-2027.html'],
     '41e-cdf-ecoles-de-tir-2027-cnts.html': ['41e Championnat de France des écoles de tir', 'calendrier-fftir-2026-2027.html'],
+    '41e-cdf-edt-ras-le-cut.html': ['Ras le cut', '41e-cdf-ecoles-de-tir-2027-cnts.html'],
     'cdf-ecoles-de-tir-2026-beziers.html': ['CdF écoles de tir 2026, Béziers', 'index.html'],
     'c-est-nouveau.html': ["C'est nouveau", 'index.html'],
     'plan-du-site.html': ['Plan du site', 'index.html'],
