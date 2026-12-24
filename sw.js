@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-24-mlaic';
+var VERSION = 'mts-actu-2026-12-24-pdtv4';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -35,9 +35,9 @@ var PRECACHE = [
   "img/picto-actu.webp",
   "js/listen.js",
   "js/nav.js?v=20261224mlaic",
-  "js/pdt-app.js?v=20261213e",
+  "js/pdt-app.js?v=20261224v4",
   "js/cdf-jalons.js?v=20261213sp",
-  "js/pdt-cdf10-2027.js?v=20261130",
+  "js/pdt-cdf10-2027.js?v=20261224v4",
   "js/search.js?v=20261212arbq14",
   "js/share.js?v=20261201bq14",
   "manifest.webmanifest"

@@ -2,7 +2,8 @@
 (function () {
   var root = document.getElementById('pdt-app');
   if (!root || !window.PDT_CDF10) return;
-  var D = window.PDT_CDF10, ITEMS = D.items.map(function (x, i) { x.id = x.date + '-' + x.debut + '-' + (x.n || '') + '-' + i; return x; });
+  /* nid : ancien numéro d'une série renumérotée par la FFTir, gardé dans l'identifiant pour ne pas perdre les « Mes séries » déjà enregistrées */
+  var D = window.PDT_CDF10, ITEMS = D.items.map(function (x, i) { x.id = x.date + '-' + x.debut + '-' + (x.nid || x.n || '') + '-' + i; return x; });
   var COL = { 'Pistolet 10 m': '#e0601f', 'Pistolet vitesse 10 m': '#12938a', 'Pistolet standard 10 m': '#2c6fb7', 'Carabine 10 m': '#3d8f2a',
     'Arbalète field 18 m': '#b0389a', 'Arbalète match 10 m': '#7656d6', 'Cible mobile 10 m': '#8a5f00', 'Cérémonie': '#5a6676' };
   /* pictogrammes FFTir des disciplines (pastille de couleur pour les cérémonies) */
