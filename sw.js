@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-25-agenda';
+var VERSION = 'mts-actu-2026-12-25-vues';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -33,8 +33,11 @@ var PRECACHE = [
   "img/logo-fftir.webp",
   "img/logo.webp",
   "img/picto-actu.webp",
-  "js/calendrier-data.js?v=5423d10d",
-  "js/calendrier.js?v=d0ac5fe3",
+  "js/calendrier-data.js",
+  "js/calendrier.js",
+  "js/calendrier-vues.js",
+  "js/calendrier-cartes.js",
+  "css/calendrier.css?v=1",
   "js/listen.js",
   "js/nav.js?v=20261224mlaic",
   "js/pdt-app.js?v=20261224v4",
@@ -82,7 +85,7 @@ self.addEventListener('fetch', function (e) {
   }
 
   /* Fichiers (CSS, JS, images, polices) : la copie enregistrée tout de suite, mise à jour en arrière-plan */
-  if (/\.(pdf|mp4)$/i.test(url.pathname)) return; /* gros documents : pas enregistrés */
+  if (/\.(pdf|mp4|ics)$/i.test(url.pathname)) return; /* gros documents et agendas : pas enregistrés */
   /* Une adresse exacte déjà enregistrée sert tout de suite. Une nouvelle adresse (ex. site.css?v=nouvelle)
      passe par le réseau : changer le ?v= d'un fichier le met donc à jour immédiatement. */
   e.respondWith(caches.match(req).then(function (cached) {

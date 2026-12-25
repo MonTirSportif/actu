@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : bench rest
+NAME:Tir sportif : bench rest
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-bench-rest-rimfire@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270527
+DTEND;VALUE=DATE:20270531
+SUMMARY:11e championnat de France bench rest rimfire
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Bench rest.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /11e-cdf-rimfire
+URL:https://www.fftir.org/competitions/11e-cdf-rimfire
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-bench-rest-gros-calibre@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270621
+SUMMARY:44e championnat de France bench rest gros calibre
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Bench rest.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /44e-cdf-bench-rest
+URL:https://www.fftir.org/competitions/44e-cdf-bench-rest
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

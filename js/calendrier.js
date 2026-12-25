@@ -27,8 +27,8 @@
   }
 
   /* ---------- agenda ---------- */
-  var rows = document.querySelectorAll('#cal tr[data-d], #autres tr[data-d]');
-  if (!rows.length) return;
+  var rows = document.querySelectorAll('#cal tr[data-d]');
+  if (!rows.length && !document.getElementById('cv-barre')) return;
   function info(r) {
     var t = r.querySelector('th').textContent.trim(), lieu = '';
     if (r.closest('#cal')) {
@@ -46,7 +46,7 @@
       var o = '', c = 0; Array.from(l).forEach(function (h) { var k = new Blob([h]).size; if (c + k > 74) { o += '\r\n '; c = 1; } o += h; c += k; }); return o;
     };
     var s = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MonTirSportif//Calendrier//FR', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
-      'UID:' + x.a + '-' + x.t.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase() + '@montirsportif.com',
+      'UID:' + (x.id || x.a + '-' + x.t.normalize('NFD').replace(/[^A-Za-z0-9]+/g, '-').toLowerCase()) + '@actu.montirsportif.com',
       'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + x.a, 'DTEND;VALUE=DATE:' + x.b,
       'SUMMARY:' + e(x.t)].concat(x.lieu ? ['LOCATION:' + e(x.lieu)] : [], ['DESCRIPTION:' + e(x.desc), 'TRANSP:TRANSPARENT', 'END:VEVENT', 'END:VCALENDAR', '']);
     return s.map(fold).join('\r\n');
@@ -56,18 +56,21 @@
   pop.innerHTML = '<a target="_blank" rel="noopener"><b>Google Agenda</b><small>ouvre l’agenda en ligne</small></a><button type="button"><b>Fichier .ics</b><small>iPhone, Apple, Outlook…</small></button>';
   document.body.appendChild(pop);
   function close(back) { if (!btn) return; btn.setAttribute('aria-expanded', 'false'); pop.hidden = true; if (back) btn.focus(); btn = null; }
+  function google(x) { return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.t) + '&dates=' + x.a + '/' + x.b + '&details=' + encodeURIComponent(x.desc) + '&location=' + encodeURIComponent(x.lieu); }
+  function fichier(x) {
+    var u = URL.createObjectURL(new Blob([ics(x)], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+    a.href = u; a.download = 'montirsportif-' + x.a + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+  }
   function open(b, x) {
     close(); btn = b; b.setAttribute('aria-expanded', 'true'); pop.hidden = false;
-    pop.firstChild.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(x.t) + '&dates=' + x.a + '/' + x.b + '&details=' + encodeURIComponent(x.desc) + '&location=' + encodeURIComponent(x.lieu);
-    pop.lastChild.onclick = function () {
-      var u = URL.createObjectURL(new Blob([ics(x)], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
-      a.href = u; a.download = 'montirsportif-' + x.a + '.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); close(true);
-    };
+    pop.firstChild.href = google(x);
+    pop.lastChild.onclick = function () { fichier(x); close(true); };
     var c = b.getBoundingClientRect(), w = document.documentElement.clientWidth;
     pop.style.left = Math.max(8, Math.min(c.left, w - pop.offsetWidth - 8)) + scrollX + 'px';
     pop.style.top = c.bottom + 4 + scrollY + 'px';
     pop.firstChild.focus({ preventScroll: true });
   }
+  window.MTS_AG = { menu: function (b, x) { if (btn === b) close(); else open(b, x); }, google: google, fichier: fichier }; /* pour js/calendrier-vues.js */
   rows.forEach(function (r) {
     var b = document.createElement('button'), x = info(r);
     b.type = 'button'; b.className = 'ag-btn'; b.textContent = '📅'; b.title = 'Ajouter à mon agenda';

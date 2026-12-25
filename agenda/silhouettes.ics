@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : silhouettes métalliques
+NAME:Tir sportif : silhouettes métalliques
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cde-silhouettes-metalliques-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270717
+SUMMARY:Championnat d’Europe silhouettes métalliques
+LOCATION:Gideå (Suède)
+DESCRIPTION:International. Silhouettes métalliques.\nDates prévisionnell
+ es\, à vérifier avant de vous déplacer : https://www.fftir.org/competi
+ tions/cde-silhouettes-metalliques-2027
+URL:https://www.fftir.org/competitions/cde-silhouettes-metalliques-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-silhouettes@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270808
+SUMMARY:44e championnat de France silhouettes métalliques
+LOCATION:Volmerange-les-Mines
+DESCRIPTION:Championnat de France. Silhouettes métalliques.\nDates prévi
+ sionnelles\, à vérifier avant de vous déplacer : https://www.fftir.org
+ /competitions/44e-cdf-silhouettes-metalliques
+URL:https://www.fftir.org/competitions/44e-cdf-silhouettes-metalliques
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

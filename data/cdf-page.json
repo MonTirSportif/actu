@@ -1,0 +1,128 @@
+{
+ "cdf-10-18-m": {
+  "d": "2027-02-08",
+  "f": "2027-02-13",
+  "lieu": "Châlons-en-Champagne (CHA)",
+  "vu": ""
+ },
+ "cdf-clubs-10-m": {
+  "d": "2027-03-13",
+  "f": "2027-03-14",
+  "lieu": "Narbonne (L-R)",
+  "vu": ""
+ },
+ "cdf-ffsu-unss": {
+  "d": "2027-03-22",
+  "f": "2027-03-26",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-ecoles-de-tir": {
+  "d": "2027-05-06",
+  "f": "2027-05-09",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-bench-rest-rimfire": {
+  "d": "2027-05-27",
+  "f": "2027-05-30",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-arbalete-field": {
+  "d": "2027-06-04",
+  "f": "2027-06-06",
+  "lieu": "Bischwiller (ALS)",
+  "vu": ""
+ },
+ "cdf-clubs-fosse": {
+  "d": "2027-06-12",
+  "f": "2027-06-13",
+  "lieu": "Thonon-les-Bains (D-S)",
+  "vu": ""
+ },
+ "cdf-armes-anciennes": {
+  "d": "2027-06-09",
+  "f": "2027-06-13",
+  "lieu": "Volmerange-les-Mines (LOR)",
+  "vu": ""
+ },
+ "cdf-bench-rest-gros-calibre": {
+  "d": "2027-06-15",
+  "f": "2027-06-20",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-tar": {
+  "d": "2027-06-25",
+  "f": "2027-06-27",
+  "lieu": "Vitrolles",
+  "vu": ""
+ },
+ "cdf-arbalete-30-m": {
+  "d": "2027-06-25",
+  "f": "2027-06-27",
+  "lieu": "Strasbourg (ALS)",
+  "vu": ""
+ },
+ "cdf-25-50-m": {
+  "d": "2027-07-21",
+  "f": "2027-07-28",
+  "lieu": "Moulins (AUV)",
+  "vu": ""
+ },
+ "cdf-clubs-25-50-m": {
+  "d": "2027-07-25",
+  "f": "2027-07-25",
+  "lieu": "Moulins (AUV)",
+  "vu": ""
+ },
+ "cdf-silhouettes": {
+  "d": "2027-08-01",
+  "f": "2027-08-07",
+  "lieu": "Volmerange-les-Mines (LOR)",
+  "vu": ""
+ },
+ "cdf-300-m": {
+  "d": "2027-09-16",
+  "f": "2027-09-19",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-skeet": {
+  "d": "2027-08-27",
+  "f": "2027-08-29",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-fosse": {
+  "d": "2027-09-10",
+  "f": "2027-09-12",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-cible-mobile-50-m": {
+  "d": "2027-06-17",
+  "f": "2027-06-20",
+  "lieu": "Lingolsheim (ALS)",
+  "vu": ""
+ },
+ "cdf-clubs-skeet": {
+  "d": "2027-09-17",
+  "f": "2027-09-19",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-tsv-poing": {
+  "d": "2027-07-28",
+  "f": "2027-07-31",
+  "lieu": "CNTS (CEN)",
+  "vu": ""
+ },
+ "cdf-tsv-epaule": {
+  "d": "2027-09-10",
+  "f": "2027-09-12",
+  "lieu": "",
+  "vu": ""
+ }
+}

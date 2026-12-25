@@ -144,6 +144,8 @@ def main():
         x = lieu_fiche(k) if lundi or k not in vieux or not vieux[k]['lieu'] else None; time.sleep(1 if x else 0)
         cdf[k]['lieu'] = f'{x[0]} ({x[1]})' if x and x[0] else vieux.get(k, {}).get('lieu', '')
         if x and x[0]: situer(x[0], x[1], lieux)
+    for l in {e['lieu'] for e in [*neuf.values(), *cdf.values()] if e['lieu'] and '/' not in e['lieu']}:
+        situer(*re.fullmatch(r'(.*) \((.*)\)', l).groups(), lieux)  # villes encore sans coordonnées
     ecrire(F_LIEUX, dict(sorted(lieux.items())))
     if ref is None or '--valider-cdf' in sys.argv: ecrire(F_CDF, {'valide_le': JOUR, 'pdf': pdf, 'cdf': cdf}); ecarts = []
     else:

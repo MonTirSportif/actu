@@ -1,0 +1,359 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : plateau
+NAME:Tir sportif : plateau
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:12e-karu-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:12e KaruSkeet
+LOCATION:Baie-Mahault (Guadeloupe)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/12e-karu-sk
+ eet
+URL:https://www.fftir.org/competitions/12e-karu-skeet
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-plateau-tanger-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270321
+SUMMARY:Coupe du monde ISSF plateau – Acapulco
+LOCATION:Acapulco (Mexique)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cm-issf-pla
+ teau-tanger-2027
+URL:https://www.fftir.org/competitions/cm-issf-plateau-tanger-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gp-issf-plateau-izmir-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270410
+SUMMARY:Grand Prix ISSF plateau – Izmir
+LOCATION:Izmir (Turquie)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/gp-issf-pla
+ teau-izmir-2027
+URL:https://www.fftir.org/competitions/gp-issf-plateau-izmir-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluation-nationale-n1-plateau-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270412
+SUMMARY:Évaluations nationales plateau n° 1
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluation-nationale-n1-plateau-2027
+URL:https://www.fftir.org/competitions/evaluation-nationale-n1-plateau-202
+ 7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-juniors-plateau-athenes-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270419
+SUMMARY:Coupe du monde ISSF juniors plateau – Athènes
+LOCATION:Athènes (Grèce)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cm-issf-jun
+ iors-plateau-athenes-2027
+URL:https://www.fftir.org/competitions/cm-issf-juniors-plateau-athenes-202
+ 7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-et-plateau-new-delhi-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270501
+SUMMARY:Coupe du monde ISSF cible et plateau – New Delhi
+LOCATION:New Delhi (Inde)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/cm-issf-cible-et-plateau-new-delhi-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-et-plateau-new-delhi-
+ 2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdm-issf-juniors-plateau-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270517
+SUMMARY:Championnat du monde ISSF juniors plateau
+LOCATION:Larnaca (Chypre)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cdm-issf-ju
+ niors-plateau-2027
+URL:https://www.fftir.org/competitions/cdm-issf-juniors-plateau-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-plateau-n2-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270524
+SUMMARY:Évaluations nationales plateau n° 2
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluations-nationales-plateau-n2-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-plateau-n2-2
+ 027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-plateau-lonato-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270603
+DTEND;VALUE=DATE:20270614
+SUMMARY:Coupe du monde ISSF plateau – Lonato
+LOCATION:Lonato (Italie)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cm-issf-pla
+ teau-lonato-2027
+URL:https://www.fftir.org/competitions/cm-issf-plateau-lonato-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-fosse@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:20e championnat de France des clubs fosse olympique
+LOCATION:Thonon-les-Bains
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/20e
+ -cdf-clubs-fosse-olympique
+URL:https://www.fftir.org/competitions/20e-cdf-clubs-fosse-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:iv-jeux-europeens@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270628
+SUMMARY:IVes Jeux européens
+LOCATION:Istanbul (Turquie)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/iv-jeux-europeens
+URL:https://www.fftir.org/competitions/iv-jeux-europeens
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-et-plateau-juniors-suhl-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270628
+SUMMARY:Coupe du monde ISSF juniors cible et plateau – Suhl
+LOCATION:Suhl (Allemagne)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/cm-issf-cible-et-plateau-juniors-suhl-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-et-plateau-juniors-su
+ hl-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cde-esc-plateau-u18-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270702
+SUMMARY:Championnat d’Europe ESC plateau U18
+LOCATION:Brno (Tchéquie)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cde-esc-pla
+ teau-u18-2027
+URL:https://www.fftir.org/competitions/cde-esc-plateau-u18-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e-grand-prix-de-france-beretta-fob-skeet-olympique@actu.montirsportif
+ .com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270719
+SUMMARY:5e Grand Prix de France Beretta-FOB – skeet olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/5e-grand-pr
+ ix-de-france-beretta-fob-skeet-olympique
+URL:https://www.fftir.org/competitions/5e-grand-prix-de-france-beretta-fob
+ -skeet-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-skeet-olympique-n3-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270719
+SUMMARY:Évaluations nationales skeet olympique n° 3
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/eva
+ luations-nationales-skeet-olympique-n3-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-skeet-olympi
+ que-n3-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e-grand-prix-de-france-beretta-fob-fosse-olympique@actu.montirsportif
+ .com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270726
+SUMMARY:5e Grand Prix de France Beretta-FOB – fosse olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/5e-grand-pr
+ ix-de-france-beretta-fob-fosse-olympique
+URL:https://www.fftir.org/competitions/5e-grand-prix-de-france-beretta-fob
+ -fosse-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-fosse-olympique-n3-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270726
+SUMMARY:Évaluations nationales fosse olympique n° 3
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/eva
+ luations-nationales-fosse-olympique-n3-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-fosse-olympi
+ que-n3-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:Championnat de France skeet olympique et écoles de tir plateau
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau\, Écoles de tir.\nDates prévi
+ sionnelles\, à vérifier avant de vous déplacer : https://www.fftir.org
+ /competitions/cdf-skeet-olympique-ecole-de-tir-plateau-2027
+URL:https://www.fftir.org/competitions/cdf-skeet-olympique-ecole-de-tir-pl
+ ateau-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-plateau-hangzhou-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270913
+SUMMARY:Coupe du monde ISSF plateau – Hangzhou
+LOCATION:Hangzhou (Chine)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cm-issf-pla
+ teau-hangzhou-2027
+URL:https://www.fftir.org/competitions/cm-issf-plateau-hangzhou-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-fosse@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Championnat de France fosse olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/cdf
+ -fosse-olympique-2027
+URL:https://www.fftir.org/competitions/cdf-fosse-olympique-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:20e championnat de France des clubs skeet olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/20e
+ -cdf-clubs-skeet-olympique
+URL:https://www.fftir.org/competitions/20e-cdf-clubs-skeet-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdm-issf-plateau-le-caire-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20271003
+SUMMARY:Championnat du monde ISSF plateau – Le Caire
+LOCATION:Le Caire (Égypte)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cdm-issf-pl
+ ateau-le-caire-2027
+URL:https://www.fftir.org/competitions/cdm-issf-plateau-le-caire-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cde-esc-plateau-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271024
+SUMMARY:Championnat d’Europe ESC plateau
+LOCATION:Osijek (Croatie)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/cde-esc-pla
+ teau-2027
+URL:https://www.fftir.org/competitions/cde-esc-plateau-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:finale-cm-issf-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271116
+SUMMARY:Finale de la Coupe du monde ISSF
+LOCATION:Daegu (Corée du Sud)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/finale-cm-issf-2027
+URL:https://www.fftir.org/competitions/finale-cm-issf-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

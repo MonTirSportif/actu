@@ -1,0 +1,67 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : cible mobile
+NAME:Tir sportif : cible mobile
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:swedish-cup-cible-mobile-2026@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270106
+SUMMARY:Swedish Cup cible mobile
+LOCATION:Sävsjö (Suède)
+DESCRIPTION:International. Cible mobile.\nDates prévisionnelles\, à vér
+ ifier avant de vous déplacer : https://www.fftir.org/competitions/swedis
+ h-cup-cible-mobile-2026
+URL:https://www.fftir.org/competitions/swedish-cup-cible-mobile-2026
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-10-18-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270214
+SUMMARY:49e championnat de France 10/18 m
+LOCATION:Châlons-en-Champagne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Cible mobile\, Pa
+ ra-tir\, Arbalète.\nDates prévisionnelles\, à vérifier avant de vous 
+ déplacer : https://www.fftir.org/competitions/49e-cdf-10-18-m
+URL:https://www.fftir.org/competitions/49e-cdf-10-18-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-cible-mobile-50-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270621
+SUMMARY:Championnat de France cible mobile 50 m
+LOCATION:Lingolsheim
+DESCRIPTION:Championnat de France. Cible mobile.\nDates prévisionnelles\,
+  à vérifier avant de vous déplacer : https://www.fftir.org/competition
+ s/cdf-cible-mobile-50-m-2027
+URL:https://www.fftir.org/competitions/cdf-cible-mobile-50-m-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdm-issf-cible-daegu-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271110
+SUMMARY:Championnat du monde ISSF cible – Daegu
+LOCATION:Daegu (Corée du Sud)
+DESCRIPTION:International. Carabine\, Cible mobile\, Pistolet.\nDates pré
+ visionnelles\, à vérifier avant de vous déplacer : https://www.fftir.o
+ rg/competitions/cdm-issf-cible-daegu-2027
+URL:https://www.fftir.org/competitions/cdm-issf-cible-daegu-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

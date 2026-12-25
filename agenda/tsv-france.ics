@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : tir sportif de vitesse (TSV)\, en France
+NAME:Tir sportif : tir sportif de vitesse (TSV)\, en France
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-tsv-poing@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270728
+DTEND;VALUE=DATE:20270801
+SUMMARY:Championnat de France de tir sportif de vitesse\, armes de poing
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Tir sportif de vitesse (TSV).\nDates pr
+ évisionnelles\, à vérifier avant de vous déplacer : https://www.fftir
+ .org/competitions/cdf-tsv-handgun-2027
+URL:https://www.fftir.org/competitions/cdf-tsv-handgun-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-tsv-epaule@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Championnat de France de tir sportif de vitesse\, armes d’épaul
+ e
+DESCRIPTION:Championnat de France. Tir sportif de vitesse (TSV).\nDates pr
+ évisionnelles\, à vérifier avant de vous déplacer : https://www.fftir
+ .org/competitions/cdf-tsv-shotgun-2027
+URL:https://www.fftir.org/competitions/cdf-tsv-shotgun-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

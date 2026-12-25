@@ -1,0 +1,364 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : carabine
+NAME:Tir sportif : carabine
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cn-issf-26-27-harthouse-haguenau@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270111
+SUMMARY:Circuit national ISSF – Harthouse-Haguenau
+LOCATION:Harthouse-Haguenau
+DESCRIPTION:Circuit national. Carabine\, Pistolet.\nDates prévisionnelles
+ \, à vérifier avant de vous déplacer : https://www.fftir.org/competiti
+ ons/cn-issf-26-27-harthouse-haguenau
+URL:https://www.fftir.org/competitions/cn-issf-26-27-harthouse-haguenau
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:gp-issf-10-m-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270112
+DTEND;VALUE=DATE:20270118
+SUMMARY:Grand Prix ISSF 10 m
+LOCATION:Ruše (Slovénie)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /gp-issf-10-m-2027
+URL:https://www.fftir.org/competitions/gp-issf-10-m-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:1er-open-u16-u18-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270117
+SUMMARY:1er Open U16-U18
+LOCATION:Fleury-les-Aubrais
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /1er-open-u16-u18-2027
+URL:https://www.fftir.org/competitions/1er-open-u16-u18-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-issf-26-27-ast-creil@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Circuit national ISSF – AST Creil
+LOCATION:Creil
+DESCRIPTION:Circuit national. Carabine\, Pistolet.\nDates prévisionnelles
+ \, à vérifier avant de vous déplacer : https://www.fftir.org/competiti
+ ons/cn-issf-26-27-ast-creil
+URL:https://www.fftir.org/competitions/cn-issf-26-27-ast-creil
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-issf-26-27-fta-bully-les-mines@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270117
+DTEND;VALUE=DATE:20270118
+SUMMARY:Circuit national ISSF – FTA Bully-les-Mines
+LOCATION:Bully-les-Mines
+DESCRIPTION:Circuit national. Carabine\, Pistolet.\nDates prévisionnelles
+ \, à vérifier avant de vous déplacer : https://www.fftir.org/competiti
+ ons/cn-issf-26-27-fta-bully-les-mines
+URL:https://www.fftir.org/competitions/cn-issf-26-27-fta-bully-les-mines
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hn-cup-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270201
+SUMMARY:H&N Cup
+LOCATION:Munich (Allemagne)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /hn-cup-2027
+URL:https://www.fftir.org/competitions/hn-cup-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cde-esc-10-m-u16-u18-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270215
+SUMMARY:Championnat d’Europe ESC 10 m U16-U18
+LOCATION:Varsovie (Pologne)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cde-esc-10-m-u16-u18-2027
+URL:https://www.fftir.org/competitions/cde-esc-10-m-u16-u18-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-10-18-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270214
+SUMMARY:49e championnat de France 10/18 m
+LOCATION:Châlons-en-Champagne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Cible mobile\, Pa
+ ra-tir\, Arbalète.\nDates prévisionnelles\, à vérifier avant de vous 
+ déplacer : https://www.fftir.org/competitions/49e-cdf-10-18-m
+URL:https://www.fftir.org/competitions/49e-cdf-10-18-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cde-esc-10-m-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270321
+SUMMARY:Championnat d’Europe ESC 10 m
+LOCATION:Grenade (Espagne)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cde-esc-10-m-2027
+URL:https://www.fftir.org/competitions/cde-esc-10-m-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-10-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:22e championnat de France des clubs 10 m
+LOCATION:Narbonne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Écoles de tir.\n
+ Dates prévisionnelles\, à vérifier avant de vous déplacer : https://w
+ ww.fftir.org/competitions/22e-cdf-clubs-10-m
+URL:https://www.fftir.org/competitions/22e-cdf-clubs-10-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-issf-26-27-tir-sportif-beaulieu-emblavez@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Circuit national ISSF – Tir Sportif Beaulieu Emblavez
+LOCATION:Beaulieu
+DESCRIPTION:Circuit national. Arbalète\, Carabine\, Pistolet.\nDates pré
+ visionnelles\, à vérifier avant de vous déplacer : https://www.fftir.o
+ rg/competitions/cn-issf-26-27-tir-sportif-beaulieu-emblavez
+URL:https://www.fftir.org/competitions/cn-issf-26-27-tir-sportif-beaulieu-
+ emblavez
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-ffsu-unss@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270327
+SUMMARY:10e championnat de France FFSU / UNSS
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Carabine\, Pistolet.\nDates prévisionn
+ elles\, à vérifier avant de vous déplacer : https://www.fftir.org/comp
+ etitions/10e-cdf-unss-ffsu
+URL:https://www.fftir.org/competitions/10e-cdf-unss-ffsu
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-et-plateau-new-delhi-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270501
+SUMMARY:Coupe du monde ISSF cible et plateau – New Delhi
+LOCATION:New Delhi (Inde)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/cm-issf-cible-et-plateau-new-delhi-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-et-plateau-new-delhi-
+ 2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-munich-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270530
+SUMMARY:Coupe du monde ISSF cible – Munich
+LOCATION:Munich (Allemagne)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cm-issf-cible-munich-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-munich-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:iv-jeux-europeens@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270628
+SUMMARY:IVes Jeux européens
+LOCATION:Istanbul (Turquie)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/iv-jeux-europeens
+URL:https://www.fftir.org/competitions/iv-jeux-europeens
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-et-plateau-juniors-suhl-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270628
+SUMMARY:Coupe du monde ISSF juniors cible et plateau – Suhl
+LOCATION:Suhl (Allemagne)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/cm-issf-cible-et-plateau-juniors-suhl-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-et-plateau-juniors-su
+ hl-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-bakou-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270724
+SUMMARY:Coupe du monde ISSF cible – Bakou
+LOCATION:Bakou (Azerbaïdjan)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cm-issf-cible-bakou-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-bakou-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-25-50-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270729
+SUMMARY:48e championnat de France 25/50 m
+LOCATION:Moulins
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Para-tir.\nDates 
+ prévisionnelles\, à vérifier avant de vous déplacer : https://www.fft
+ ir.org/competitions/48e-cdf-25-50-m
+URL:https://www.fftir.org/competitions/48e-cdf-25-50-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-25-50-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270725
+DTEND;VALUE=DATE:20270726
+SUMMARY:Championnat de France des clubs 25-50 m
+LOCATION:Moulins
+DESCRIPTION:Championnat de France. Carabine\, Pistolet.\nDates prévisionn
+ elles\, à vérifier avant de vous déplacer : https://actu.montirsportif
+ .com/calendrier-fftir-2026-2027.html
+URL:https://actu.montirsportif.com/calendrier-fftir-2026-2027.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cde-esc-25-50-300-m-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270909
+DTEND;VALUE=DATE:20270926
+SUMMARY:Championnat d’Europe ESC 25 / 50 / 300 m
+LOCATION:Bakou (Azerbaïdjan)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cde-esc-25-50-300-m-2027
+URL:https://www.fftir.org/competitions/cde-esc-25-50-300-m-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-300-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270920
+SUMMARY:48e championnat de France 300 m / ISR
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Carabine.\nDates prévisionnelles\, à 
+ vérifier avant de vous déplacer : https://www.fftir.org/competitions/48
+ e-cdf-300-m-isr
+URL:https://www.fftir.org/competitions/48e-cdf-300-m-isr
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cm-issf-cible-rome-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271005
+DTEND;VALUE=DATE:20271015
+SUMMARY:Coupe du monde ISSF cible – Rome
+LOCATION:Rome (Italie)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cm-issf-cible-rome-2027
+URL:https://www.fftir.org/competitions/cm-issf-cible-rome-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdm-issf-cible-daegu-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271110
+SUMMARY:Championnat du monde ISSF cible – Daegu
+LOCATION:Daegu (Corée du Sud)
+DESCRIPTION:International. Carabine\, Cible mobile\, Pistolet.\nDates pré
+ visionnelles\, à vérifier avant de vous déplacer : https://www.fftir.o
+ rg/competitions/cdm-issf-cible-daegu-2027
+URL:https://www.fftir.org/competitions/cdm-issf-cible-daegu-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:finale-cm-issf-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271116
+SUMMARY:Finale de la Coupe du monde ISSF
+LOCATION:Daegu (Corée du Sud)
+DESCRIPTION:International. Carabine\, Pistolet\, Plateau.\nDates prévisio
+ nnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/co
+ mpetitions/finale-cm-issf-2027
+URL:https://www.fftir.org/competitions/finale-cm-issf-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdm-issf-juniors-cible-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271130
+SUMMARY:Championnat du monde ISSF juniors cible
+LOCATION:Zigong (Chine)
+DESCRIPTION:International. Carabine\, Pistolet.\nDates prévisionnelles\, 
+ à vérifier avant de vous déplacer : https://www.fftir.org/competitions
+ /cdm-issf-juniors-cible-2027
+URL:https://www.fftir.org/competitions/cdm-issf-juniors-cible-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
