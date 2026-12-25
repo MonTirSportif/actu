@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-24-pdtv4';
+var VERSION = 'mts-actu-2026-12-25-calendrier';
 var PRECACHE = [
   "./",
   "img/icones.svg",
