@@ -1,0 +1,25 @@
+name: Essai accès FFTir
+on:
+  push:
+    branches: [calendrier-vues]
+    paths: ['.github/workflows/essai-fftir.yml']
+permissions:
+  contents: write
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -sS -L --max-time 60 -A "MonTirSportif-calendrier (+https://actu.montirsportif.com/)" -o /tmp/p.html -w '%{http_code} %{size_download}\n' https://www.fftir.org/les-calendriers/ | tee /tmp/code.txt
+          python3 - <<'P'
+          import re
+          s=open('/tmp/p.html',errors='replace').read()
+          i=s.find('events: [')
+          b=re.findall(r'\{title  : .*?class : "[^"]*"\}',s[i:],re.S)
+          ok=[x for x in b if (re.search(r'end : "(\d{4}-\d\d-\d\d)',x) or [0,''])[1]>='2026-12-01']
+          open('essai-fftir.txt','w').write(open('/tmp/code.txt').read()+f'{len(b)} evenements\n'+'\n'.join(ok)+'\n'+'\n'.join(sorted(set(re.findall(r'https://[^"]+\.pdf',s))))+'\n'+('' if b else s[:3000]))
+          P
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add essai-fftir.txt; git commit -m "Essai : relevé FFTir depuis GitHub"; git push
