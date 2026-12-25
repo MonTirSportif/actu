@@ -56,8 +56,15 @@
  "cdf-tar": {
   "d": "2027-06-25",
   "f": "2027-06-27",
-  "lieu": "Vitrolles",
-  "vu": ""
+  "lieu": "Vitrolles (PRO)",
+  "vu": "",
+  "modif": {
+   "le": "2026-12-25",
+   "d": "2027-06-25",
+   "f": "2027-06-27",
+   "lieu": "Vitrolles",
+   "n": 1
+  }
  },
  "cdf-arbalete-30-m": {
   "d": "2027-06-25",

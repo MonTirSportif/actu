@@ -11,6 +11,12 @@
   "lat": 37.976,
   "lon": 23.735
  },
+ "Aussac (P-C)": {
+  "nom": "Aussac",
+  "pays": "fr",
+  "lat": 45.826,
+  "lon": 0.213
+ },
  "Baie-Mahault (GUA)": {
   "nom": "Baie-Mahault",
   "pays": "fr",
@@ -22,6 +28,12 @@
   "pays": "az",
   "lat": 40.376,
   "lon": 49.833
+ },
+ "Beaulieu (AUV)": {
+  "nom": "Beaulieu",
+  "pays": "fr",
+  "lat": 45.445,
+  "lon": 3.285
  },
  "Bischwiller (ALS)": {
   "nom": "Bischwiller",
@@ -220,6 +232,12 @@
   "pays": "pl",
   "lat": 52.233,
   "lon": 21.071
+ },
+ "Vitrolles (PRO)": {
+  "nom": "Vitrolles",
+  "pays": "fr",
+  "lat": 43.459,
+  "lon": 5.248
  },
  "Volmerange-les-Mines (LOR)": {
   "nom": "Volmerange-les-Mines",
