@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-25-calendrier';
+var VERSION = 'mts-actu-2026-12-25-agenda';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -33,6 +33,8 @@ var PRECACHE = [
   "img/logo-fftir.webp",
   "img/logo.webp",
   "img/picto-actu.webp",
+  "js/calendrier-data.js?v=5423d10d",
+  "js/calendrier.js?v=d0ac5fe3",
   "js/listen.js",
   "js/nav.js?v=20261224mlaic",
   "js/pdt-app.js?v=20261224v4",
