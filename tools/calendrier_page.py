@@ -153,8 +153,8 @@ maj = max([r] + [D.date.fromisoformat(m) for m in re.findall(r'"dateModified":"(
 s = re.sub(r'"dateModified":"[\d-]+"', f'"dateModified":"{maj}"', s)
 P.write_text(s)
 f = R / 'sitemap.xml'; f.write_text(re.sub(r'(' + re.escape(P.name) + r'</loc>\s*<lastmod>)[\d-]+', rf'\g<1>{maj}', f.read_text()))
-v = {n: hashlib.md5((R / 'js' / n).read_bytes()).hexdigest()[:8] for n in ('calendrier-data.js', 'calendrier.js', 'calendrier-vues.js', 'calendrier-cartes.js') if (R / 'js' / n).exists()}
-for f in (P, R / 'index.html'):
+v = {n: hashlib.md5((R / 'js' / n).read_bytes()).hexdigest()[:8] for n in ('calendrier-data.js', 'calendrier.js', 'calendrier-vues.js', 'calendrier-cartes.js', 'calendrier-tuto.js') if (R / 'js' / n).exists()}
+for f in (P, R / 'index.html', R / 'mode-d-emploi-calendrier.html'):
     t = f.read_text()
     for n, h in v.items(): t = re.sub(r'js/' + re.escape(n) + r'(\?v=\w*)?(?=")', f'js/{n}?v={h}', t)
     f.write_text(t)

@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-25-vues';
+var VERSION = 'mts-actu-2026-12-25-emploi';
 var PRECACHE = [
   "./",
   "img/icones.svg",
@@ -37,6 +37,8 @@ var PRECACHE = [
   "js/calendrier.js",
   "js/calendrier-vues.js",
   "js/calendrier-cartes.js",
+  "js/calendrier-tuto.js",
+  "mode-d-emploi-calendrier.html",
   "css/calendrier.css?v=1",
   "js/listen.js",
   "js/nav.js?v=20261224mlaic",
