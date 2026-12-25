@@ -1,0 +1,68 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : arbalète\, en France
+NAME:Tir sportif : arbalète\, en France
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-10-18-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270214
+SUMMARY:49e championnat de France 10/18 m
+LOCATION:Châlons-en-Champagne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Cible mobile\, Pa
+ ra-tir\, Arbalète.\nDates prévisionnelles\, à vérifier avant de vous 
+ déplacer : https://www.fftir.org/competitions/49e-cdf-10-18-m
+URL:https://www.fftir.org/competitions/49e-cdf-10-18-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-issf-26-27-tir-sportif-beaulieu-emblavez@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270322
+SUMMARY:Circuit national ISSF – Tir Sportif Beaulieu Emblavez
+LOCATION:Beaulieu
+DESCRIPTION:Circuit national. Arbalète\, Carabine\, Pistolet.\nDates pré
+ visionnelles\, à vérifier avant de vous déplacer : https://www.fftir.o
+ rg/competitions/cn-issf-26-27-tir-sportif-beaulieu-emblavez
+URL:https://www.fftir.org/competitions/cn-issf-26-27-tir-sportif-beaulieu-
+ emblavez
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-arbalete-field@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270607
+SUMMARY:35e championnat de France arbalète field IR 900
+LOCATION:Bischwiller
+DESCRIPTION:Championnat de France. Arbalète.\nDates prévisionnelles\, à
+  vérifier avant de vous déplacer : https://www.fftir.org/competitions/3
+ 5e-cdf-arbalete-field
+URL:https://www.fftir.org/competitions/35e-cdf-arbalete-field
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-arbalete-30-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270628
+SUMMARY:46e championnat de France arbalète match 30 m
+LOCATION:Strasbourg
+DESCRIPTION:Championnat de France. Arbalète.\nDates prévisionnelles\, à
+  vérifier avant de vous déplacer : https://www.fftir.org/competitions/4
+ 6e-cdf-arbalete-match-30-m
+URL:https://www.fftir.org/competitions/46e-cdf-arbalete-match-30-m
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

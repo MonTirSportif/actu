@@ -1,0 +1,174 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : plateau\, en France
+NAME:Tir sportif : plateau\, en France
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:12e-karu-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270308
+SUMMARY:12e KaruSkeet
+LOCATION:Baie-Mahault (Guadeloupe)
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/12e-karu-sk
+ eet
+URL:https://www.fftir.org/competitions/12e-karu-skeet
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluation-nationale-n1-plateau-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270412
+SUMMARY:Évaluations nationales plateau n° 1
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluation-nationale-n1-plateau-2027
+URL:https://www.fftir.org/competitions/evaluation-nationale-n1-plateau-202
+ 7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-plateau-n2-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270524
+SUMMARY:Évaluations nationales plateau n° 2
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluations-nationales-plateau-n2-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-plateau-n2-2
+ 027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-fosse@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270614
+SUMMARY:20e championnat de France des clubs fosse olympique
+LOCATION:Thonon-les-Bains
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/20e
+ -cdf-clubs-fosse-olympique
+URL:https://www.fftir.org/competitions/20e-cdf-clubs-fosse-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e-grand-prix-de-france-beretta-fob-skeet-olympique@actu.montirsportif
+ .com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270719
+SUMMARY:5e Grand Prix de France Beretta-FOB – skeet olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/5e-grand-pr
+ ix-de-france-beretta-fob-skeet-olympique
+URL:https://www.fftir.org/competitions/5e-grand-prix-de-france-beretta-fob
+ -skeet-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-skeet-olympique-n3-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270719
+SUMMARY:Évaluations nationales skeet olympique n° 3
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/eva
+ luations-nationales-skeet-olympique-n3-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-skeet-olympi
+ que-n3-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e-grand-prix-de-france-beretta-fob-fosse-olympique@actu.montirsportif
+ .com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270726
+SUMMARY:5e Grand Prix de France Beretta-FOB – fosse olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:International. Plateau.\nDates prévisionnelles\, à vérifier
+  avant de vous déplacer : https://www.fftir.org/competitions/5e-grand-pr
+ ix-de-france-beretta-fob-fosse-olympique
+URL:https://www.fftir.org/competitions/5e-grand-prix-de-france-beretta-fob
+ -fosse-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-fosse-olympique-n3-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270726
+SUMMARY:Évaluations nationales fosse olympique n° 3
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/eva
+ luations-nationales-fosse-olympique-n3-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-fosse-olympi
+ que-n3-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:Championnat de France skeet olympique et écoles de tir plateau
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau\, Écoles de tir.\nDates prévi
+ sionnelles\, à vérifier avant de vous déplacer : https://www.fftir.org
+ /competitions/cdf-skeet-olympique-ecole-de-tir-plateau-2027
+URL:https://www.fftir.org/competitions/cdf-skeet-olympique-ecole-de-tir-pl
+ ateau-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-fosse@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270913
+SUMMARY:Championnat de France fosse olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/cdf
+ -fosse-olympique-2027
+URL:https://www.fftir.org/competitions/cdf-fosse-olympique-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-clubs-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:20e championnat de France des clubs skeet olympique
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau.\nDates prévisionnelles\, à v
+ érifier avant de vous déplacer : https://www.fftir.org/competitions/20e
+ -cdf-clubs-skeet-olympique
+URL:https://www.fftir.org/competitions/20e-cdf-clubs-skeet-olympique
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

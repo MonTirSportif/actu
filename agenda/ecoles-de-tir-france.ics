@@ -1,0 +1,54 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : écoles de tir\, en France
+NAME:Tir sportif : écoles de tir\, en France
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-clubs-10-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270315
+SUMMARY:22e championnat de France des clubs 10 m
+LOCATION:Narbonne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Écoles de tir.\n
+ Dates prévisionnelles\, à vérifier avant de vous déplacer : https://w
+ ww.fftir.org/competitions/22e-cdf-clubs-10-m
+URL:https://www.fftir.org/competitions/22e-cdf-clubs-10-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-ecoles-de-tir@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:41e championnat de France des écoles de tir
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Écoles de tir\, Para-tir.\nDates prév
+ isionnelles\, à vérifier avant de vous déplacer : https://www.fftir.or
+ g/competitions/41e-cdf-ecoles-de-tir
+URL:https://www.fftir.org/competitions/41e-cdf-ecoles-de-tir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-skeet@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270830
+SUMMARY:Championnat de France skeet olympique et écoles de tir plateau
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Plateau\, Écoles de tir.\nDates prévi
+ sionnelles\, à vérifier avant de vous déplacer : https://www.fftir.org
+ /competitions/cdf-skeet-olympique-ecole-de-tir-plateau-2027
+URL:https://www.fftir.org/competitions/cdf-skeet-olympique-ecole-de-tir-pl
+ ateau-2027
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

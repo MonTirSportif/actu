@@ -1,0 +1,96 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : armes réglementaires (TAR)
+NAME:Tir sportif : armes réglementaires (TAR)
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cn-tar-26-27-vitrolles-sport-tir@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270118
+SUMMARY:Circuit national TAR – Vitrolles Sport Tir
+LOCATION:Vitrolles
+DESCRIPTION:Circuit national. Armes réglementaires (TAR).\nDates prévisi
+ onnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/c
+ ompetitions/cn-tar-26-27-vitrolles-sport-tir
+URL:https://www.fftir.org/competitions/cn-tar-26-27-vitrolles-sport-tir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-tar-26-27-club-de-tir-de-la-valouze@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270315
+SUMMARY:Circuit national TAR – Club de tir de La Valouze
+LOCATION:Pageas
+DESCRIPTION:Circuit national. Armes réglementaires (TAR).\nDates prévisi
+ onnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/c
+ ompetitions/cn-tar-26-27-club-de-tir-de-la-valouze
+URL:https://www.fftir.org/competitions/cn-tar-26-27-club-de-tir-de-la-valo
+ uze
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-tar-26-27-tir-sportif-16@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270322
+SUMMARY:Circuit national TAR – Tir Sportif 16
+LOCATION:Aussac
+DESCRIPTION:Circuit national. Armes réglementaires (TAR).\nDates prévisi
+ onnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/c
+ ompetitions/cn-tar-26-27-tir-sportif-16
+URL:https://www.fftir.org/competitions/cn-tar-26-27-tir-sportif-16
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cn-tar-26-27-a-s-t-la-treignatoise@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270329
+SUMMARY:Circuit national TAR – A.S.T. La Treignatoise
+LOCATION:Treignat
+DESCRIPTION:Circuit national. Armes réglementaires (TAR).\nDates prévisi
+ onnelles\, à vérifier avant de vous déplacer : https://www.fftir.org/c
+ ompetitions/cn-tar-26-27-a-s-t-la-treignatoise
+URL:https://www.fftir.org/competitions/cn-tar-26-27-a-s-t-la-treignatoise
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-tar@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270625
+DTEND;VALUE=DATE:20270628
+SUMMARY:20e championnat de France de tir aux armes réglementaires
+LOCATION:Vitrolles
+DESCRIPTION:Championnat de France. Armes réglementaires (TAR).\nDates pr
+ évisionnelles\, à vérifier avant de vous déplacer : https://www.fftir
+ .org/competitions/20e-cdf-tar
+URL:https://www.fftir.org/competitions/20e-cdf-tar
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:20e-grand-prix-france-tar@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:20e Grand Prix de France TAR
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Compétition nationale. Armes réglementaires (TAR).\nDates pr
+ évisionnelles\, à vérifier avant de vous déplacer : https://www.fftir
+ .org/competitions/20e-grand-prix-france-tar
+URL:https://www.fftir.org/competitions/20e-grand-prix-france-tar
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

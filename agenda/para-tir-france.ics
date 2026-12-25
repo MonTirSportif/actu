@@ -1,0 +1,98 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : para-tir\, en France
+NAME:Tir sportif : para-tir\, en France
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-10-18-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270208
+DTEND;VALUE=DATE:20270214
+SUMMARY:49e championnat de France 10/18 m
+LOCATION:Châlons-en-Champagne
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Cible mobile\, Pa
+ ra-tir\, Arbalète.\nDates prévisionnelles\, à vérifier avant de vous 
+ déplacer : https://www.fftir.org/competitions/49e-cdf-10-18-m
+URL:https://www.fftir.org/competitions/49e-cdf-10-18-m
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluation-nationale-n1-plateau-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270412
+SUMMARY:Évaluations nationales plateau n° 1
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluation-nationale-n1-plateau-2027
+URL:https://www.fftir.org/competitions/evaluation-nationale-n1-plateau-202
+ 7
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-ecoles-de-tir@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270510
+SUMMARY:41e championnat de France des écoles de tir
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Championnat de France. Écoles de tir\, Para-tir.\nDates prév
+ isionnelles\, à vérifier avant de vous déplacer : https://www.fftir.or
+ g/competitions/41e-cdf-ecoles-de-tir
+URL:https://www.fftir.org/competitions/41e-cdf-ecoles-de-tir
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:5e-grand-prix-de-france-beretta-fob-para-trap@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270516
+DTEND;VALUE=DATE:20270519
+SUMMARY:5e Grand Prix de France Beretta-FOB – para-trap
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:International. Para-tir.\nDates prévisionnelles\, à vérifie
+ r avant de vous déplacer : https://www.fftir.org/competitions/5e-grand-p
+ rix-de-france-beretta-fob-para-trap
+URL:https://www.fftir.org/competitions/5e-grand-prix-de-france-beretta-fob
+ -para-trap
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:evaluations-nationales-plateau-n2-2027@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270524
+SUMMARY:Évaluations nationales plateau n° 2
+LOCATION:CNTS\, Châteauroux-Déols
+DESCRIPTION:Évaluation nationale. Para-tir\, Plateau.\nDates prévisionne
+ lles\, à vérifier avant de vous déplacer : https://www.fftir.org/compe
+ titions/evaluations-nationales-plateau-n2-2027
+URL:https://www.fftir.org/competitions/evaluations-nationales-plateau-n2-2
+ 027
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cdf-25-50-m@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270721
+DTEND;VALUE=DATE:20270729
+SUMMARY:48e championnat de France 25/50 m
+LOCATION:Moulins
+DESCRIPTION:Championnat de France. Carabine\, Pistolet\, Para-tir.\nDates 
+ prévisionnelles\, à vérifier avant de vous déplacer : https://www.fft
+ ir.org/competitions/48e-cdf-25-50-m
+URL:https://www.fftir.org/competitions/48e-cdf-25-50-m
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

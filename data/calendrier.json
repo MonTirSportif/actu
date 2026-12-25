@@ -1,0 +1,540 @@
+{
+ "releve": "2026-12-25",
+ "evenements": {
+  "utir-challenge-2021": {
+   "t": "U‘TIR Challenge",
+   "d": "2026-12-02",
+   "f": "2027-06-04",
+   "k": "national",
+   "disc": [
+    "carabine",
+    "para-tir",
+    "pistolet"
+   ],
+   "lieu": "",
+   "vu": ""
+  },
+  "swedish-cup-cible-mobile-2026": {
+   "t": "Swedish Cup cible mobile",
+   "d": "2027-01-02",
+   "f": "2027-01-05",
+   "k": "international",
+   "disc": [
+    "cible-mobile"
+   ],
+   "lieu": "Sävsjö (SWE)",
+   "vu": ""
+  },
+  "cn-issf-26-27-harthouse-haguenau": {
+   "t": "Circuit national ISSF – Harthouse-Haguenau",
+   "d": "2027-01-09",
+   "f": "2027-01-10",
+   "k": "circuit",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Harthouse-Haguenau (ALS)",
+   "vu": ""
+  },
+  "gp-issf-10-m-2027": {
+   "t": "Grand Prix ISSF 10 m",
+   "d": "2027-01-12",
+   "f": "2027-01-17",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Ruše (SLO)",
+   "vu": ""
+  },
+  "1er-open-u16-u18-2027": {
+   "t": "1er Open U16-U18",
+   "d": "2027-01-14",
+   "f": "2027-01-16",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Fleury-les-Aubrais (CEN)",
+   "vu": ""
+  },
+  "cn-issf-26-27-ast-creil": {
+   "t": "Circuit national ISSF – AST Creil",
+   "d": "2027-01-16",
+   "f": "2027-01-17",
+   "k": "circuit",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Creil (PIC)",
+   "vu": ""
+  },
+  "cn-tar-26-27-vitrolles-sport-tir": {
+   "t": "Circuit national TAR – Vitrolles Sport Tir",
+   "d": "2027-01-16",
+   "f": "2027-01-17",
+   "k": "circuit",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "Vitrolles (PRO)",
+   "vu": ""
+  },
+  "cn-issf-26-27-fta-bully-les-mines": {
+   "t": "Circuit national ISSF – FTA Bully-les-Mines",
+   "d": "2027-01-17",
+   "f": "2027-01-17",
+   "k": "circuit",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Bully-les-Mines (NPC)",
+   "vu": ""
+  },
+  "hn-cup-2027": {
+   "t": "H&N Cup",
+   "d": "2027-01-26",
+   "f": "2027-01-31",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Munich (GER)",
+   "vu": ""
+  },
+  "cde-esc-10-m-u16-u18-2027": {
+   "t": "Championnat d’Europe ESC 10 m U16-U18",
+   "d": "2027-02-06",
+   "f": "2027-02-14",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Varsovie (POL)",
+   "vu": ""
+  },
+  "12e-karu-skeet": {
+   "t": "12e KaruSkeet",
+   "d": "2027-03-05",
+   "f": "2027-03-07",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Baie-Mahault (GUA)",
+   "vu": ""
+  },
+  "cde-esc-10-m-2027": {
+   "t": "Championnat d’Europe ESC 10 m",
+   "d": "2027-03-06",
+   "f": "2027-03-20",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Grenade (SPA)",
+   "vu": ""
+  },
+  "cm-issf-plateau-tanger-2027": {
+   "t": "Coupe du monde ISSF plateau – Acapulco",
+   "d": "2027-03-11",
+   "f": "2027-03-20",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Acapulco (MEX)",
+   "vu": ""
+  },
+  "cn-tar-26-27-club-de-tir-de-la-valouze": {
+   "t": "Circuit national TAR – Club de tir de La Valouze",
+   "d": "2027-03-12",
+   "f": "2027-03-14",
+   "k": "circuit",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "Pageas (LIM)",
+   "vu": ""
+  },
+  "cn-issf-26-27-tir-sportif-beaulieu-emblavez": {
+   "t": "Circuit national ISSF – Tir Sportif Beaulieu Emblavez",
+   "d": "2027-03-19",
+   "f": "2027-03-21",
+   "k": "circuit",
+   "disc": [
+    "arbalete-match-et-field",
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Beaulieu (AUV)",
+   "vu": ""
+  },
+  "cn-tar-26-27-tir-sportif-16": {
+   "t": "Circuit national TAR – Tir Sportif 16",
+   "d": "2027-03-20",
+   "f": "2027-03-21",
+   "k": "circuit",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "Aussac (P-C)",
+   "vu": ""
+  },
+  "cn-tar-26-27-a-s-t-la-treignatoise": {
+   "t": "Circuit national TAR – A.S.T. La Treignatoise",
+   "d": "2027-03-26",
+   "f": "2027-03-28",
+   "k": "circuit",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "Treignat (AUV)",
+   "vu": ""
+  },
+  "gp-issf-plateau-izmir-2027": {
+   "t": "Grand Prix ISSF plateau – Izmir",
+   "d": "2027-04-01",
+   "f": "2027-04-09",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Izmir (TUR)",
+   "vu": ""
+  },
+  "evaluation-nationale-n1-plateau-2027": {
+   "t": "Évaluations nationales plateau n° 1",
+   "d": "2027-04-06",
+   "f": "2027-04-11",
+   "k": "evaluation",
+   "disc": [
+    "para-tir",
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "cm-issf-juniors-plateau-athenes-2027": {
+   "t": "Coupe du monde ISSF juniors plateau – Athènes",
+   "d": "2027-04-10",
+   "f": "2027-04-18",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Athènes (GRE)",
+   "vu": ""
+  },
+  "cm-issf-cible-et-plateau-new-delhi-2027": {
+   "t": "Coupe du monde ISSF cible et plateau – New Delhi",
+   "d": "2027-04-21",
+   "f": "2027-04-30",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet",
+    "plateau"
+   ],
+   "lieu": "New Delhi (IND)",
+   "vu": ""
+  },
+  "4e-idecup-2026": {
+   "t": "4e IDECUP",
+   "d": "2027-05-05",
+   "f": "2027-05-09",
+   "k": "international",
+   "disc": [
+    "para-tir"
+   ],
+   "lieu": "Langelsheim (GER)",
+   "vu": ""
+  },
+  "cdm-issf-juniors-plateau-2027": {
+   "t": "Championnat du monde ISSF juniors plateau",
+   "d": "2027-05-07",
+   "f": "2027-05-16",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Larnaca (CHY)",
+   "vu": ""
+  },
+  "5e-grand-prix-de-france-beretta-fob-para-trap": {
+   "t": "5e Grand Prix de France Beretta-FOB – para-trap",
+   "d": "2027-05-16",
+   "f": "2027-05-18",
+   "k": "international",
+   "disc": [
+    "para-tir"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "evaluations-nationales-plateau-n2-2027": {
+   "t": "Évaluations nationales plateau n° 2",
+   "d": "2027-05-18",
+   "f": "2027-05-23",
+   "k": "evaluation",
+   "disc": [
+    "para-tir",
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "cm-issf-cible-munich-2027": {
+   "t": "Coupe du monde ISSF cible – Munich",
+   "d": "2027-05-22",
+   "f": "2027-05-29",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Munich (GER)",
+   "vu": ""
+  },
+  "cm-issf-plateau-lonato-2027": {
+   "t": "Coupe du monde ISSF plateau – Lonato",
+   "d": "2027-06-03",
+   "f": "2027-06-13",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Lonato (ITA)",
+   "vu": ""
+  },
+  "iv-jeux-europeens": {
+   "t": "IVes Jeux européens",
+   "d": "2027-06-16",
+   "f": "2027-06-27",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet",
+    "plateau"
+   ],
+   "lieu": "Istanbul (TUR)",
+   "vu": ""
+  },
+  "cm-issf-cible-et-plateau-juniors-suhl-2027": {
+   "t": "Coupe du monde ISSF juniors cible et plateau – Suhl",
+   "d": "2027-06-19",
+   "f": "2027-06-27",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet",
+    "plateau"
+   ],
+   "lieu": "Suhl (GER)",
+   "vu": ""
+  },
+  "cde-esc-plateau-u18-2027": {
+   "t": "Championnat d’Europe ESC plateau U18",
+   "d": "2027-06-27",
+   "f": "2027-07-01",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Brno (CZE)",
+   "vu": ""
+  },
+  "cde-silhouettes-metalliques-2027": {
+   "t": "Championnat d’Europe silhouettes métalliques",
+   "d": "2027-07-03",
+   "f": "2027-07-16",
+   "k": "international",
+   "disc": [
+    "silhouettes-metalliques"
+   ],
+   "lieu": "Gideå (SWE)",
+   "vu": ""
+  },
+  "5e-grand-prix-de-france-beretta-fob-skeet-olympique": {
+   "t": "5e Grand Prix de France Beretta-FOB – skeet olympique",
+   "d": "2027-07-13",
+   "f": "2027-07-18",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "evaluations-nationales-skeet-olympique-n3-2027": {
+   "t": "Évaluations nationales skeet olympique n° 3",
+   "d": "2027-07-13",
+   "f": "2027-07-18",
+   "k": "evaluation",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "cm-issf-cible-bakou-2027": {
+   "t": "Coupe du monde ISSF cible – Bakou",
+   "d": "2027-07-15",
+   "f": "2027-07-23",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Bakou (AZE)",
+   "vu": ""
+  },
+  "5e-grand-prix-de-france-beretta-fob-fosse-olympique": {
+   "t": "5e Grand Prix de France Beretta-FOB – fosse olympique",
+   "d": "2027-07-20",
+   "f": "2027-07-25",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "evaluations-nationales-fosse-olympique-n3-2027": {
+   "t": "Évaluations nationales fosse olympique n° 3",
+   "d": "2027-07-20",
+   "f": "2027-07-25",
+   "k": "evaluation",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "cdm-arbalete-match-2027": {
+   "t": "Championnat du monde arbalète match",
+   "d": "2027-07-28",
+   "f": "2027-08-01",
+   "k": "international",
+   "disc": [
+    "arbalete-match-et-field"
+   ],
+   "lieu": "Munich (GER)",
+   "vu": ""
+  },
+  "cm-issf-plateau-hangzhou-2027": {
+   "t": "Coupe du monde ISSF plateau – Hangzhou",
+   "d": "2027-09-03",
+   "f": "2027-09-12",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Hangzhou (CHN)",
+   "vu": ""
+  },
+  "cde-esc-25-50-300-m-2027": {
+   "t": "Championnat d’Europe ESC 25 / 50 / 300 m",
+   "d": "2027-09-09",
+   "f": "2027-09-25",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Bakou (AZE)",
+   "vu": ""
+  },
+  "20e-grand-prix-france-tar": {
+   "t": "20e Grand Prix de France TAR",
+   "d": "2027-09-17",
+   "f": "2027-09-19",
+   "k": "national",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "CNTS (CEN)",
+   "vu": ""
+  },
+  "cdm-issf-plateau-le-caire-2027": {
+   "t": "Championnat du monde ISSF plateau – Le Caire",
+   "d": "2027-09-23",
+   "f": "2027-10-02",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Le Caire (EGY)",
+   "vu": ""
+  },
+  "cm-issf-cible-rome-2027": {
+   "t": "Coupe du monde ISSF cible – Rome",
+   "d": "2027-10-05",
+   "f": "2027-10-14",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Rome (ITA)",
+   "vu": ""
+  },
+  "cde-esc-plateau-2027": {
+   "t": "Championnat d’Europe ESC plateau",
+   "d": "2027-10-07",
+   "f": "2027-10-23",
+   "k": "international",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Osijek (CRO)",
+   "vu": ""
+  },
+  "cdm-issf-cible-daegu-2027": {
+   "t": "Championnat du monde ISSF cible – Daegu",
+   "d": "2027-10-28",
+   "f": "2027-11-09",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "cible-mobile",
+    "pistolet"
+   ],
+   "lieu": "Daegu (KOR)",
+   "vu": ""
+  },
+  "finale-cm-issf-2027": {
+   "t": "Finale de la Coupe du monde ISSF",
+   "d": "2027-11-10",
+   "f": "2027-11-15",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet",
+    "plateau"
+   ],
+   "lieu": "Daegu (KOR)",
+   "vu": ""
+  },
+  "cdm-issf-juniors-cible-2027": {
+   "t": "Championnat du monde ISSF juniors cible",
+   "d": "2027-11-19",
+   "f": "2027-11-29",
+   "k": "international",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "Zigong (CHN)",
+   "vu": ""
+  }
+ }
+}

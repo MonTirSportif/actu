@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MonTirSportif//Calendrier//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tir sportif : armes anciennes
+NAME:Tir sportif : armes anciennes
+X-WR-TIMEZONE:Europe/Paris
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:cdf-armes-anciennes@actu.montirsportif.com
+DTSTAMP:20261225T000000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270609
+DTEND;VALUE=DATE:20270614
+SUMMARY:45e championnat de France armes anciennes
+LOCATION:Volmerange-les-Mines
+DESCRIPTION:Championnat de France. Armes anciennes.\nDates prévisionnelle
+ s\, à vérifier avant de vous déplacer : https://www.fftir.org/competit
+ ions/45e-cdf-armes-anciennes
+URL:https://www.fftir.org/competitions/45e-cdf-armes-anciennes
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

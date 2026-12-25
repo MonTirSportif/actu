@@ -1,0 +1,202 @@
+{
+ "valide_le": "2026-12-25",
+ "pdf": [
+  "CAL-RGS-Nat-2026-2027-v4.pdf",
+  "CAl-RGS-Nat-2021-2022-V2.pdf",
+  "CAl-RGS-Nat-2022-2023-V3.pdf",
+  "CAl-RGS-Nat-2023-2024-V7.pdf",
+  "CAl-RGS-Nat-2024-2025-V7.pdf",
+  "CAl-RGS-Nat-2025-2026-09022026.pdf"
+ ],
+ "cdf": {
+  "10e-cdf-unss-ffsu": {
+   "t": "10e CdF UNSS / FFSU",
+   "d": "2027-03-22",
+   "f": "2027-03-26",
+   "disc": [
+    "carabine",
+    "pistolet"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "11e-cdf-rimfire": {
+   "t": "11e CdF Rimfire",
+   "d": "2027-05-27",
+   "f": "2027-05-30",
+   "disc": [
+    "bench-rest"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "20e-cdf-clubs-fosse-olympique": {
+   "t": "20e CdF Clubs Fosse Olympique",
+   "d": "2027-06-11",
+   "f": "2027-06-13",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "Fêternes/Thonons-les-Bains (D-S)"
+  },
+  "20e-cdf-clubs-skeet-olympique": {
+   "t": "20e CdF Clubs Skeet Olympique",
+   "d": "2027-09-17",
+   "f": "2027-09-19",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": ""
+  },
+  "20e-cdf-tar": {
+   "t": "20e CdF TAR",
+   "d": "2027-06-25",
+   "f": "2027-06-27",
+   "disc": [
+    "tir-aux-armes-reglementaires"
+   ],
+   "lieu": "Vitrolles (PRO)"
+  },
+  "22e-cdf-clubs-10-m": {
+   "t": "22e CdF Clubs 10 m",
+   "d": "2027-03-13",
+   "f": "2027-03-14",
+   "disc": [
+    "carabine",
+    "ecoles-de-tir",
+    "pistolet"
+   ],
+   "lieu": "Narbonne (L-R)"
+  },
+  "35e-cdf-arbalete-field": {
+   "t": "35e CdF Arbalète Field",
+   "d": "2027-06-04",
+   "f": "2027-06-06",
+   "disc": [
+    "arbalete-match-et-field"
+   ],
+   "lieu": "Bischwiller (ALS)"
+  },
+  "41e-cdf-ecoles-de-tir": {
+   "t": "41e CdF Écoles de Tir",
+   "d": "2027-05-06",
+   "f": "2027-05-09",
+   "disc": [
+    "ecoles-de-tir"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "44e-cdf-bench-rest": {
+   "t": "44e CdF Bench-Rest",
+   "d": "2027-06-15",
+   "f": "2027-06-20",
+   "disc": [
+    "bench-rest"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "44e-cdf-silhouettes-metalliques": {
+   "t": "44e CdF Silhouettes Métalliques",
+   "d": "2027-08-01",
+   "f": "2027-08-07",
+   "disc": [
+    "silhouettes-metalliques"
+   ],
+   "lieu": "Volmerange-les-Mines (LOR)"
+  },
+  "45e-cdf-armes-anciennes": {
+   "t": "45e CdF Armes Anciennes",
+   "d": "2027-06-09",
+   "f": "2027-06-13",
+   "disc": [
+    "armes-anciennes-mlaic"
+   ],
+   "lieu": "Volmerange-les-Mines (LOR)"
+  },
+  "46e-cdf-arbalete-match-30-m": {
+   "t": "46e CdF Arbalète Match 30 m",
+   "d": "2027-06-25",
+   "f": "2027-06-27",
+   "disc": [
+    "arbalete-match-et-field"
+   ],
+   "lieu": "Strasbourg (ALS)"
+  },
+  "48e-cdf-25-50-m": {
+   "t": "48e CdF 25 / 50 m",
+   "d": "2027-07-21",
+   "f": "2027-07-28",
+   "disc": [
+    "carabine",
+    "para-tir",
+    "pistolet"
+   ],
+   "lieu": "Moulins (AUV)"
+  },
+  "48e-cdf-300-m-isr": {
+   "t": "48e CdF 300 m / ISR",
+   "d": "2027-09-16",
+   "f": "2027-09-19",
+   "disc": [
+    "carabine"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "49e-cdf-10-18-m": {
+   "t": "49e CdF 10/18 m",
+   "d": "2027-02-08",
+   "f": "2027-02-13",
+   "disc": [
+    "arbalete-match-et-field",
+    "carabine",
+    "cible-mobile",
+    "para-tir",
+    "pistolet"
+   ],
+   "lieu": "Châlons-en-Champagne (CHA)"
+  },
+  "cdf-cible-mobile-50-m-2027": {
+   "t": "CdF Cible Mobile 50 m 2027",
+   "d": "2027-06-17",
+   "f": "2027-06-20",
+   "disc": [
+    "cible-mobile"
+   ],
+   "lieu": "Lingolsheim (ALS)"
+  },
+  "cdf-fosse-olympique-2027": {
+   "t": "CdF Fosse Olympique 2027",
+   "d": "2027-09-10",
+   "f": "2027-09-12",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "cdf-skeet-olympique-ecole-de-tir-plateau-2027": {
+   "t": "CdF Skeet Olympique 2027",
+   "d": "2027-08-27",
+   "f": "2027-08-29",
+   "disc": [
+    "plateau"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "cdf-tsv-handgun-2027": {
+   "t": "CdF TSV Handgun 2027",
+   "d": "2027-07-28",
+   "f": "2027-07-31",
+   "disc": [
+    "tir-sportif-de-vitesse"
+   ],
+   "lieu": "CNTS (CEN)"
+  },
+  "cdf-tsv-shotgun-2027": {
+   "t": "CdF TSV Shotgun 2027",
+   "d": "2027-09-10",
+   "f": "2027-09-12",
+   "disc": [
+    "tir-sportif-de-vitesse"
+   ],
+   "lieu": ""
+  }
+ }
+}
