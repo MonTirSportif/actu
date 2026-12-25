@@ -1,0 +1,61 @@
+name: Calendrier FFTir (chaque nuit et à la demande)
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 2 h 17 UTC, soit 3 h 17 à Paris en hiver
+  workflow_dispatch: {}
+  push:
+    branches: [calendrier-vues]
+    paths: ['.github/workflows/calendrier-fftir.yml', 'tools/calendrier_fftir.py']
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency: calendrier-fftir
+jobs:
+  calendrier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Relever le calendrier de la FFTir
+        id: releve
+        continue-on-error: true
+        run: python tools/calendrier_fftir.py
+      - name: Reconstruire la page et les abonnements
+        if: steps.releve.outcome == 'success' && hashFiles('tools/calendrier_page.py') != ''
+        run: python tools/calendrier_page.py
+      - name: Publier si quelque chose a changé
+        if: steps.releve.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A -- . ':!rapport.md'
+          git diff --cached --quiet && exit 0
+          git commit -m "Calendrier FFTir : relevé du $(date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && ok=1 && break; sleep 5; done
+          [ -n "$ok" ] || exit 1
+          # une publication faite par ce robot ne relance pas toujours GitHub Pages : on la demande
+          [ "$GITHUB_REF_NAME" = main ] && gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || true
+      - name: Prévenir (championnats de France à valider, ou relevé en échec)
+        if: github.ref_name == 'main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETAT: ${{ steps.releve.outcome }}
+        run: |
+          T1="Calendrier FFTir : championnats de France à valider"
+          T2="Calendrier FFTir : le relevé automatique a échoué"
+          num() { gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title==\"$1\") | .number" | head -1; }
+          fermer() { n=$(num "$1"); [ -z "$n" ] || gh issue close "$n" --comment "$2"; }
+          [ "$ETAT" != success ] || fermer "$T2" "Le relevé fonctionne de nouveau."
+          if [ -f rapport.md ]; then
+            [ "$ETAT" = success ] && T="$T1" || T="$T2"
+            n=$(num "$T")
+            if [ -z "$n" ]; then gh issue create --title "$T" --body-file rapport.md --assignee "$GITHUB_REPOSITORY_OWNER" || gh issue create --title "$T" --body-file rapport.md
+            elif [ "$(gh issue view "$n" --json body --jq .body)" != "$(cat rapport.md)" ]; then gh issue edit "$n" --body-file rapport.md; gh issue comment "$n" --body "Nouveaux changements : la liste ci-dessus est à jour."; fi
+          elif [ "$ETAT" = success ]; then fermer "$T1" "Plus aucun écart avec la page."
+          else exit 1; fi
