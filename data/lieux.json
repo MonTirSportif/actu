@@ -1,0 +1,242 @@
+{
+ "Acapulco (MEX)": {
+  "nom": "Acapulco",
+  "pays": "mx",
+  "lat": 16.868,
+  "lon": -99.894
+ },
+ "Athènes (GRE)": {
+  "nom": "Athènes",
+  "pays": "gr",
+  "lat": 37.976,
+  "lon": 23.735
+ },
+ "Aussac (P-C)": {
+  "nom": "Aussac",
+  "pays": "fr",
+  "lat": 43.865,
+  "lon": 2.041
+ },
+ "Baie-Mahault (GUA)": {
+  "nom": "Baie-Mahault",
+  "pays": "fr",
+  "lat": 16.268,
+  "lon": -61.587
+ },
+ "Bakou (AZE)": {
+  "nom": "Bakou",
+  "pays": "az",
+  "lat": 40.376,
+  "lon": 49.833
+ },
+ "Beaulieu (AUV)": {
+  "nom": "Beaulieu",
+  "pays": "fr",
+  "lat": 47.728,
+  "lon": 4.727
+ },
+ "Bischwiller (ALS)": {
+  "nom": "Bischwiller",
+  "pays": "fr",
+  "lat": 48.768,
+  "lon": 7.86
+ },
+ "Brno (CZE)": {
+  "nom": "Brno",
+  "pays": "cz",
+  "lat": 49.192,
+  "lon": 16.611
+ },
+ "Bully-les-Mines (NPC)": {
+  "nom": "Bully-les-Mines",
+  "pays": "fr",
+  "lat": 50.446,
+  "lon": 2.72
+ },
+ "CNTS (CEN)": {
+  "nom": "CNTS",
+  "pays": "fr",
+  "lat": 46.815,
+  "lon": 1.755
+ },
+ "Châlons-en-Champagne (CHA)": {
+  "nom": "Châlons-en-Champagne",
+  "pays": "fr",
+  "lat": 48.957,
+  "lon": 4.363
+ },
+ "Creil (PIC)": {
+  "nom": "Creil",
+  "pays": "fr",
+  "lat": 49.261,
+  "lon": 2.473
+ },
+ "Daegu (KOR)": {
+  "nom": "Daegu",
+  "pays": "kr",
+  "lat": 35.871,
+  "lon": 128.602
+ },
+ "Fleury-les-Aubrais (CEN)": {
+  "nom": "Fleury-les-Aubrais",
+  "pays": "fr",
+  "lat": 47.931,
+  "lon": 1.921
+ },
+ "Gideå (SWE)": {
+  "nom": "Gideå",
+  "pays": "se",
+  "lat": 63.479,
+  "lon": 18.977
+ },
+ "Grenade (SPA)": {
+  "nom": "Grenade",
+  "pays": "es",
+  "lat": 37.173,
+  "lon": -3.6
+ },
+ "Hangzhou (CHN)": {
+  "nom": "Hangzhou",
+  "pays": "cn",
+  "lat": 30.249,
+  "lon": 120.205
+ },
+ "Harthouse-Haguenau (ALS)": {
+  "nom": "Harthouse-Haguenau",
+  "pays": "fr",
+  "lat": 48.788,
+  "lon": 7.729
+ },
+ "Istanbul (TUR)": {
+  "nom": "Istanbul",
+  "pays": "tr",
+  "lat": 41.006,
+  "lon": 28.976
+ },
+ "Izmir (TUR)": {
+  "nom": "Izmir",
+  "pays": "tr",
+  "lat": 38.419,
+  "lon": 27.128
+ },
+ "Langelsheim (GER)": {
+  "nom": "Langelsheim",
+  "pays": "de",
+  "lat": 51.936,
+  "lon": 10.33
+ },
+ "Larnaca (CHY)": {
+  "nom": "Larnaca",
+  "pays": "cy",
+  "lat": 34.924,
+  "lon": 33.624
+ },
+ "Le Caire (EGY)": {
+  "nom": "Le Caire",
+  "pays": "eg",
+  "lat": 30.044,
+  "lon": 31.236
+ },
+ "Lingolsheim (ALS)": {
+  "nom": "Lingolsheim",
+  "pays": "fr",
+  "lat": 48.556,
+  "lon": 7.682
+ },
+ "Lonato (ITA)": {
+  "nom": "Lonato",
+  "pays": "it",
+  "lat": 45.444,
+  "lon": 10.48
+ },
+ "Moulins (AUV)": {
+  "nom": "Moulins",
+  "pays": "fr",
+  "lat": 46.566,
+  "lon": 3.333
+ },
+ "Munich (GER)": {
+  "nom": "Munich",
+  "pays": "de",
+  "lat": 48.137,
+  "lon": 11.575
+ },
+ "New Delhi (IND)": {
+  "nom": "New Delhi",
+  "pays": "in",
+  "lat": 28.614,
+  "lon": 77.209
+ },
+ "Osijek (CRO)": {
+  "nom": "Osijek",
+  "pays": "hr",
+  "lat": 45.555,
+  "lon": 18.695
+ },
+ "Pageas (LIM)": {
+  "nom": "Pageas",
+  "pays": "fr",
+  "lat": 45.678,
+  "lon": 1.0
+ },
+ "Rome (ITA)": {
+  "nom": "Rome",
+  "pays": "it",
+  "lat": 41.893,
+  "lon": 12.483
+ },
+ "Ruše (SLO)": {
+  "nom": "Ruše",
+  "pays": "si",
+  "lat": 46.519,
+  "lon": 15.492
+ },
+ "Strasbourg (ALS)": {
+  "nom": "Strasbourg",
+  "pays": "fr",
+  "lat": 48.585,
+  "lon": 7.751
+ },
+ "Suhl (GER)": {
+  "nom": "Suhl",
+  "pays": "de",
+  "lat": 50.609,
+  "lon": 10.693
+ },
+ "Sävsjö (SWE)": {
+  "nom": "Sävsjö",
+  "pays": "se",
+  "lat": 57.333,
+  "lon": 14.667
+ },
+ "Treignat (AUV)": {
+  "nom": "Treignat",
+  "pays": "fr",
+  "lat": 46.349,
+  "lon": 2.34
+ },
+ "Varsovie (POL)": {
+  "nom": "Varsovie",
+  "pays": "pl",
+  "lat": 52.233,
+  "lon": 21.071
+ },
+ "Vitrolles (PRO)": {
+  "nom": "Vitrolles",
+  "pays": "fr",
+  "lat": 44.435,
+  "lon": 5.95
+ },
+ "Volmerange-les-Mines (LOR)": {
+  "nom": "Volmerange-les-Mines",
+  "pays": "fr",
+  "lat": 49.442,
+  "lon": 6.082
+ },
+ "Zigong (CHN)": {
+  "nom": "Zigong",
+  "pays": "cn",
+  "lat": 29.3,
+  "lon": 104.693
+ }
+}
