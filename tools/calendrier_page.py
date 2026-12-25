@@ -53,7 +53,7 @@ for e in ld:
     v = (memo or {}).get(x['id'])
     n = {'d': e['startDate'], 'f': e['endDate'], 'lieu': cle, 'vu': v['vu'] if v else ('' if memo is None else str(AUJ))}
     if v and v.get('modif'): n['modif'] = v['modif']
-    if v and any(v[c] and v[c] != n[c] for c in ('d', 'f', 'lieu')):
+    if v and (v['d'], v['f']) != (n['d'], n['f']) or v and v['lieu'] and lieu_txt(v['lieu']) != lieu_txt(n['lieu']):
         n['modif'] = {'le': str(AUJ), 'd': v['d'], 'f': v['f'], 'lieu': v['lieu'], 'n': (v.get('modif') or {}).get('n', 0) + 1}
     neuf[x['id']] = n
     page_ = e['url'].rsplit('/', 1)[1]
@@ -63,6 +63,7 @@ autres = lire('calendrier.json')
 E += [dict(e, id=k, fiche=k, page='') for k, e in autres['evenements'].items()]
 E = sorted((e for e in E if e['f'] >= str(AUJ)), key=lambda e: (e['d'], e['f'], e['t']))
 for e in E:
+    e['t'] = re.sub(r'(?<=n°) (?=\d)|(?<=\d) (?=m\b)', '\u00a0', e['t'])
     e['a'], e['b'] = D.date.fromisoformat(e['d']), D.date.fromisoformat(e['f'])
     e['x'] = [DISC.get(c, (c, c.replace('-', ' ').capitalize())) for c in e['disc']]
     e['fr'] = e['k'] != 'international' or LIEUX.get(e['lieu'], {}).get('pays') == 'fr'

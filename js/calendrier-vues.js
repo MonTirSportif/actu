@@ -128,7 +128,7 @@
         var a = Math.max(0, (T(e.d) - s) / JOUR), b = Math.min(6, (T(e.f) - s) / JOUR), l = 0;
         while ((pris[l] || []).some(function (p) { return a <= p[1] && b >= p[0]; })) l++;
         (pris[l] = pris[l] || []).push([a, b]);
-        bars += '<button type="button" tabindex="-1" class="cv-bar k-' + e.k + '" style="grid-column:' + (a + 1) + '/' + (b + 2) + ';grid-row:' + (l + 2) + '" data-det="' + e.id + '" title="' + esc(e.t) + '">' + esc(e.t) + '</button>';
+        bars += '<span aria-hidden="true" class="cv-bar k-' + e.k + '" style="grid-column:' + (a + 1) + '/' + (b + 2) + ';grid-row:' + (l + 2) + '" data-det="' + e.id + '" title="' + esc(e.t) + '">' + esc(e.t) + '</span>';
       });
       h += '<div class="cv-sem">' + j + bars + '</div>';
     }

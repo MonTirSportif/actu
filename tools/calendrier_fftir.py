@@ -118,7 +118,7 @@ def main():
     neuf = {}; journal = []
     for k, e in autres.items():
         v = avant.get(k)
-        n = {'t': titre(k, e['brut'], titres), 'd': e['d'], 'f': e['f'], 'k': type_(e['cls']), 'disc': e['disc'], 'lieu': v['lieu'] if v else '', 'vu': (v or {}).get('vu') or ('' if premier else JOUR)}
+        n = {'t': titre(k, e['brut'], titres), 'd': e['d'], 'f': e['f'], 'k': type_(e['cls']), 'disc': e['disc'], 'lieu': v['lieu'] if v else '', 'vu': v['vu'] if v else '' if premier else JOUR}
         if lundi or not v or not v['lieu'] or (v['d'], v['f']) != (e['d'], e['f']):
             x = lieu_fiche(k); time.sleep(1)
             if x and x[0]: situer(x[0], x[1], lieux); n['lieu'] = f'{x[0]} ({x[1]})'
