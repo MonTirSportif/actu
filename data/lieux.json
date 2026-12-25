@@ -11,12 +11,6 @@
   "lat": 37.976,
   "lon": 23.735
  },
- "Aussac (P-C)": {
-  "nom": "Aussac",
-  "pays": "fr",
-  "lat": 43.865,
-  "lon": 2.041
- },
  "Baie-Mahault (GUA)": {
   "nom": "Baie-Mahault",
   "pays": "fr",
@@ -28,12 +22,6 @@
   "pays": "az",
   "lat": 40.376,
   "lon": 49.833
- },
- "Beaulieu (AUV)": {
-  "nom": "Beaulieu",
-  "pays": "fr",
-  "lat": 47.728,
-  "lon": 4.727
  },
  "Bischwiller (ALS)": {
   "nom": "Bischwiller",
@@ -54,10 +42,10 @@
   "lon": 2.72
  },
  "CNTS (CEN)": {
-  "nom": "CNTS",
+  "nom": "CNTS, Châteauroux-Déols",
   "pays": "fr",
-  "lat": 46.815,
-  "lon": 1.755
+  "lat": 46.858,
+  "lon": 1.735
  },
  "Châlons-en-Champagne (CHA)": {
   "nom": "Châlons-en-Champagne",
@@ -161,6 +149,12 @@
   "lat": 48.137,
   "lon": 11.575
  },
+ "Narbonne (L-R)": {
+  "nom": "Narbonne",
+  "pays": "fr",
+  "lat": 43.184,
+  "lon": 3.004
+ },
  "New Delhi (IND)": {
   "nom": "New Delhi",
   "pays": "in",
@@ -209,6 +203,12 @@
   "lat": 57.333,
   "lon": 14.667
  },
+ "Thonon-les-Bains (D-S)": {
+  "nom": "Thonon-les-Bains",
+  "pays": "fr",
+  "lat": 46.371,
+  "lon": 6.479
+ },
  "Treignat (AUV)": {
   "nom": "Treignat",
   "pays": "fr",
@@ -220,12 +220,6 @@
   "pays": "pl",
   "lat": 52.233,
   "lon": 21.071
- },
- "Vitrolles (PRO)": {
-  "nom": "Vitrolles",
-  "pays": "fr",
-  "lat": 44.435,
-  "lon": 5.95
  },
  "Volmerange-les-Mines (LOR)": {
   "nom": "Volmerange-les-Mines",

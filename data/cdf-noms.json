@@ -1,0 +1,182 @@
+{
+ "Championnat de France Carabine 10 m · Cible mobile 10 m · Pistolet 10 m · Para tir 10 m · Arbalète match 10 m · Arbalète field 18 m": {
+  "id": "cdf-10-18-m",
+  "t": "49e championnat de France 10/18 m",
+  "fiche": "49e-cdf-10-18-m",
+  "disc": [
+   "carabine",
+   "pistolet",
+   "cible-mobile",
+   "para-tir",
+   "arbalete-match-et-field"
+  ]
+ },
+ "Championnat de France des clubs 10 m adultes / EDT": {
+  "id": "cdf-clubs-10-m",
+  "t": "22e championnat de France des clubs 10 m",
+  "fiche": "22e-cdf-clubs-10-m",
+  "disc": [
+   "carabine",
+   "pistolet",
+   "ecoles-de-tir"
+  ]
+ },
+ "Championnat de France FFSU / UNSS": {
+  "id": "cdf-ffsu-unss",
+  "t": "10e championnat de France FFSU / UNSS",
+  "fiche": "10e-cdf-unss-ffsu",
+  "disc": [
+   "carabine",
+   "pistolet"
+  ]
+ },
+ "Championnat de France Écoles de tir 10 m · Écoles de tir paratir": {
+  "id": "cdf-ecoles-de-tir",
+  "t": "41e championnat de France des écoles de tir",
+  "fiche": "41e-cdf-ecoles-de-tir",
+  "disc": [
+   "ecoles-de-tir",
+   "para-tir"
+  ]
+ },
+ "Championnat de France Bench rest rimfire": {
+  "id": "cdf-bench-rest-rimfire",
+  "t": "11e championnat de France bench rest rimfire",
+  "fiche": "11e-cdf-rimfire",
+  "disc": [
+   "bench-rest"
+  ]
+ },
+ "Championnat de France Arbalète field IR 900": {
+  "id": "cdf-arbalete-field",
+  "t": "35e championnat de France arbalète field IR 900",
+  "fiche": "35e-cdf-arbalete-field",
+  "disc": [
+   "arbalete-match-et-field"
+  ]
+ },
+ "Championnat de France des clubs fosse olympique": {
+  "id": "cdf-clubs-fosse",
+  "t": "20e championnat de France des clubs fosse olympique",
+  "fiche": "20e-cdf-clubs-fosse-olympique",
+  "disc": [
+   "plateau"
+  ]
+ },
+ "Championnat de France Armes anciennes": {
+  "id": "cdf-armes-anciennes",
+  "t": "45e championnat de France armes anciennes",
+  "fiche": "45e-cdf-armes-anciennes",
+  "disc": [
+   "armes-anciennes-mlaic"
+  ]
+ },
+ "Championnat de France Bench rest gros calibre": {
+  "id": "cdf-bench-rest-gros-calibre",
+  "t": "44e championnat de France bench rest gros calibre",
+  "fiche": "44e-cdf-bench-rest",
+  "disc": [
+   "bench-rest"
+  ]
+ },
+ "Championnat de France Tir armes réglementaires": {
+  "id": "cdf-tar",
+  "t": "20e championnat de France de tir aux armes réglementaires",
+  "fiche": "20e-cdf-tar",
+  "disc": [
+   "tir-aux-armes-reglementaires"
+  ]
+ },
+ "Championnat de France Arbalète match 30 m": {
+  "id": "cdf-arbalete-30-m",
+  "t": "46e championnat de France arbalète match 30 m",
+  "fiche": "46e-cdf-arbalete-match-30-m",
+  "disc": [
+   "arbalete-match-et-field"
+  ]
+ },
+ "Championnat de France Carabine 50 m · Pistolet 25/50 m · Para tir 25/50 m": {
+  "id": "cdf-25-50-m",
+  "t": "48e championnat de France 25/50 m",
+  "fiche": "48e-cdf-25-50-m",
+  "disc": [
+   "carabine",
+   "pistolet",
+   "para-tir"
+  ]
+ },
+ "Championnat de France des clubs 25-50 m": {
+  "id": "cdf-clubs-25-50-m",
+  "t": "Championnat de France des clubs 25-50 m",
+  "fiche": "",
+  "disc": [
+   "carabine",
+   "pistolet"
+  ]
+ },
+ "Championnat de France Silhouettes métalliques": {
+  "id": "cdf-silhouettes",
+  "t": "44e championnat de France silhouettes métalliques",
+  "fiche": "44e-cdf-silhouettes-metalliques",
+  "disc": [
+   "silhouettes-metalliques"
+  ]
+ },
+ "Championnat de France Carabine 300 m / ISR": {
+  "id": "cdf-300-m",
+  "t": "48e championnat de France 300 m / ISR",
+  "fiche": "48e-cdf-300-m-isr",
+  "disc": [
+   "carabine"
+  ]
+ },
+ "Championnat de France Skeet olympique · Écoles de tir plateau": {
+  "id": "cdf-skeet",
+  "t": "Championnat de France skeet olympique et écoles de tir plateau",
+  "fiche": "cdf-skeet-olympique-ecole-de-tir-plateau-2027",
+  "disc": [
+   "plateau",
+   "ecoles-de-tir"
+  ]
+ },
+ "Championnat de France Fosse olympique": {
+  "id": "cdf-fosse",
+  "t": "Championnat de France fosse olympique",
+  "fiche": "cdf-fosse-olympique-2027",
+  "disc": [
+   "plateau"
+  ]
+ },
+ "Championnat de France Cible mobile 50 m": {
+  "id": "cdf-cible-mobile-50-m",
+  "t": "Championnat de France cible mobile 50 m",
+  "fiche": "cdf-cible-mobile-50-m-2027",
+  "disc": [
+   "cible-mobile"
+  ]
+ },
+ "Championnat de France des clubs skeet olympique": {
+  "id": "cdf-clubs-skeet",
+  "t": "20e championnat de France des clubs skeet olympique",
+  "fiche": "20e-cdf-clubs-skeet-olympique",
+  "disc": [
+   "plateau"
+  ]
+ },
+ "Championnat de France Tir sportif de vitesse – armes de poing": {
+  "id": "cdf-tsv-poing",
+  "t": "Championnat de France de tir sportif de vitesse, armes de poing",
+  "fiche": "cdf-tsv-handgun-2027",
+  "disc": [
+   "tir-sportif-de-vitesse"
+  ]
+ },
+ "Championnat de France Tir sportif de vitesse – armes d'épaule": {
+  "id": "cdf-tsv-epaule",
+  "t": "Championnat de France de tir sportif de vitesse, armes d’épaule",
+  "fiche": "cdf-tsv-shotgun-2027",
+  "disc": [
+   "tir-sportif-de-vitesse"
+  ]
+ }
+}

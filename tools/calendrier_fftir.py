@@ -51,7 +51,11 @@ def analyser(s):
                      'disc': sorted(champ(b, 'discipline') or []), 'cls': champ(b, 'class')[3:]}
     return out
 
-LIGUES = set('ALS AQU AUV BNO BOU BRE CEN CHA COR D-S DAU FRC FLA GUA GUY IDF LAN LGR LIM LOR LYO MAR MPY MIP N-C NCA NPC NOR P-C PDL PIC POI PRO REU ROU TAH'.split())
+# centre approximatif de chaque ligue : sert à choisir la bonne commune parmi les homonymes
+LIGUES = {'ALS': (48.5, 7.6), 'AQU': (44.4, -.3), 'AUV': (45.8, 3.2), 'BNO': (49.1, -.4), 'BOU': (47.2, 4.2), 'BRE': (48.2, -2.9), 'CEN': (47.5, 1.7), 'CHA': (48.7, 4.5), 'COR': (42.2, 9.1),
+          'D-S': (45.6, 6.3), 'IDF': (48.8, 2.4), 'L-R': (43.6, 3.2), 'LAN': (43.6, 3.2), 'LIM': (45.8, 1.7), 'LOR': (48.8, 6.2), 'LYO': (45.8, 4.6), 'MIP': (43.8, 1.6), 'MPY': (43.8, 1.6),
+          'N-C': (47.2, 6.2), 'F-C': (47.2, 6.2), 'NCA': (43.8, 7.2), 'NPC': (50.5, 2.8), 'NOR': (49.3, .9), 'P-C': (46.0, .1), 'PDL': (47.4, -.8), 'PIC': (49.7, 2.7), 'PRO': (43.7, 5.5), 'PRV': (43.7, 5.5),
+          'GUA': (16.2, -61.5), 'MAR': (14.6, -61.0), 'GUY': (4.8, -52.5), 'REU': (-21.1, 55.5), 'NCL': (-21.5, 165.5), 'TAH': (-17.6, -149.5)}
 PAYS = dict(GER='de', SLO='si', SWE='se', SPA='es', ESP='es', POL='pl', CZE='cz', CRO='hr', TUR='tr', GRE='gr', ITA='it', AZE='az', MEX='mx', IND='in', EGY='eg', CHN='cn',
             KOR='kr', CHY='cy', CYP='cy', FIN='fi', SUI='ch', AUT='at', HUN='hu', SRB='rs', DEN='dk', NOR='no', NED='nl', BEL='be', LUX='lu', GBR='gb', POR='pt', USA='us', BRA='br',
             ARG='ar', PER='pe', JPN='jp', KAZ='kz', QAT='qa', MAR='ma', TUN='tn', SVK='sk', ROU='ro', BUL='bg', EST='ee', LAT='lv', LTU='lt', GEO='ge', UAE='ae', KUW='kw', RSA='za', AUS='au', CAN='ca')
@@ -71,13 +75,18 @@ def situer(nom, code, lieux):
     """Coordonnées d'une ville nouvelle (OpenStreetMap, une requête par ville, gardée ensuite)."""
     cle = f'{nom} ({code})'
     if not nom or cle in lieux: return
-    pays = 'fr' if code in LIGUES - AMBIGU else PAYS.get(code) if code not in AMBIGU else None
-    if not pays: print('lieu à situer à la main :', cle); return
-    q = urllib.parse.urlencode({'q': nom.replace('-', ' ') if pays == 'fr' else nom, 'countrycodes': 'fr,gp,mq,re,gf,nc,pf' if pays == 'fr' else pays, 'format': 'json', 'limit': 1, 'accept-language': 'fr'})
-    try: r = json.loads(page('https://nominatim.openstreetmap.org/search?' + q, 1))
+    centre = LIGUES.get(code)
+    pays = None if code in AMBIGU else 'fr' if centre else PAYS.get(code)
+    if not pays: print('lieu à situer à la main dans data/lieux.json :', cle); return
+    q = {'q': nom, 'countrycodes': 'fr,gp,mq,re,gf,nc,pf' if centre else pays, 'format': 'json', 'limit': 20 if centre else 1, 'accept-language': 'fr'}
+    if centre: a, o = centre; q.update(viewbox=f'{o-2.2},{a+1.6},{o+2.2},{a-1.6}', bounded=1)
+    try: r = json.loads(page('https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(q), 1))
     except (Doute, ValueError) as e: print(e); return
     time.sleep(1.5)
+    r = [x for x in r if x.get('class') in ('boundary', 'place')] or r
+    if centre: r.sort(key=lambda x: (nom.lower() not in x.get('display_name', '').lower().split(',')[0], (float(x['lat']) - centre[0]) ** 2 + (float(x['lon']) - centre[1]) ** 2))
     if r: lieux[cle] = {'nom': nom, 'pays': pays, 'lat': round(float(r[0]['lat']), 3), 'lon': round(float(r[0]['lon']), 3)}
+    else: print('lieu introuvable, à situer à la main dans data/lieux.json :', cle)
 
 def type_(c):
     return {'circuits-nationaux': 'circuit', 'evaluations-nationales': 'evaluation', 'competitions-nationales': 'national', 'concours-de-club': 'club'}.get(c, 'international')
