@@ -11,15 +11,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          curl -sS -L --max-time 60 -A "MonTirSportif-calendrier (+https://actu.montirsportif.com/)" -o /tmp/p.html -w '%{http_code} %{size_download}\n' https://www.fftir.org/les-calendriers/ | tee /tmp/code.txt
           python3 - <<'P'
-          import re
-          s=open('/tmp/p.html',errors='replace').read()
-          i=s.find('events: [')
-          b=re.findall(r'\{title  : .*?class : "[^"]*"\}',s[i:],re.S)
-          ok=[x for x in b if (re.search(r'end : "(\d{4}-\d\d-\d\d)',x) or [0,''])[1]>='2026-12-01']
-          open('essai-fftir.txt','w').write(open('/tmp/code.txt').read()+f'{len(b)} evenements\n'+'\n'.join(ok)+'\n'+'\n'.join(sorted(set(re.findall(r'https://[^"]+\.pdf',s))))+'\n'+('' if b else s[:3000]))
+          import re,urllib.request as u,html,time
+          H={'User-Agent':'MonTirSportif-calendrier (+https://actu.montirsportif.com/)'}
+          def g(x):
+              r=u.urlopen(u.Request(x,headers=H),timeout=60); return r.geturl(),r.read().decode('utf8','replace')
+          s=g('https://www.fftir.org/les-calendriers/')[1]
+          i=s.find('events: ['); o=[]
+          for m in re.finditer(r'\.link',s): o.append('JS '+s[max(0,m.start()-200):m.start()+200].replace('\n',' '))
+          sl=['cn-tar-26-27-club-de-tir-de-la-valouze','cn-tar-26-27-a-s-t-la-treignatoise','cn-tar-26-27-tir-sportif-16','cn-tar-26-27-vitrolles-sport-tir','cn-issf-26-27-tir-sportif-beaulieu-emblavez','cn-issf-26-27-harthouse-haguenau','cn-issf-26-27-ast-creil','cn-issf-26-27-fta-bully-les-mines','gp-issf-10-m-2027','hn-cup-2027','swedish-cup-cible-mobile-2026','1er-open-u16-u18-2027','cde-esc-10-m-2027','cde-esc-10-m-u16-u18-2027','evaluation-nationale-n1-plateau-2027','evaluations-nationales-plateau-n2-2027','evaluations-nationales-skeet-olympique-n3-2027','evaluations-nationales-fosse-olympique-n3-2027','4e-idecup-2026','5e-grand-prix-de-france-beretta-fob-para-trap','5e-grand-prix-de-france-beretta-fob-skeet-olympique','5e-grand-prix-de-france-beretta-fob-fosse-olympique','cdm-issf-juniors-plateau-2027','iv-jeux-europeens','cde-esc-plateau-u18-2027','cde-silhouettes-metalliques-2027','cdm-arbalete-match-2027','cde-esc-25-50-300-m-2027','20e-grand-prix-france-tar','cde-esc-plateau-2027','finale-cm-issf-2027','cdm-issf-juniors-cible-2027','12e-karu-skeet','cdf-tsv-shotgun-2027','utir-challenge-2021','cm-issf-plateau-tanger-2027']
+          for x in sl:
+              try:
+                  url,t=g('https://www.fftir.org/competitions/'+x+'/')
+                  m=re.search(r'<h1.*',t,re.S); t=m[0] if m else t
+                  t=t.split('<footer')[0]
+                  t=re.sub(r'<(script|style).*?</\1>','',t,flags=re.S); t=re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',t)))
+                  o.append('## '+x+' '+url+'\n'+t[:900])
+              except Exception as e: o.append('## '+x+' ERREUR '+repr(e))
+              time.sleep(1)
+          open('essai-fftir.txt','w').write('\n'.join(o))
           P
       - run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add essai-fftir.txt; git commit -m "Essai : relevé FFTir depuis GitHub"; git push
+          git config user.name "github-actions[bot]"; git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add essai-fftir.txt; git commit -m "Essai : fiches FFTir"; git push
