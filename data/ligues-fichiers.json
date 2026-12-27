@@ -17,9 +17,8 @@
   "https://www.liguetirdauphinesavoie.com/media/uploaded/sites/7389/kcupload/files/CALENDRIER%20GS%202026-2027(4).pdf": "110bf1b94f1b563f"
  },
  "Champagne": {
-  "illisible": [
-   "https://www.champagne-fftir.fr/p-68-calendriers.html"
-  ]
+  "https://www.champagne-fftir.fr/documents/CALENDRIER_OFFICIEL_LIGUE_2026_2027__7_octobre_2026_page-0001.jpg": "97b8149490c61ae7",
+  "https://www.champagne-fftir.fr/documents/Calendrier_Aube_ebauche_2026-2027.pdf": "d19a13fcc5f3dbc4"
  },
  "Lorraine": {
   "https://www.lltir.fr/files/LLTIR/Gestion%20Sportive/Calendriers/Calendrier%20site%20internet%20%C3%A9t%C3%A9%20V5.pdf": "88f7b4d58412863e",
@@ -75,10 +74,7 @@
  },
  "Île-de-France": {
   "https://www.lrtidf.org/wp-content/uploads/2026/10/Calendrier-HIVER-2026-2027_page-0001.jpg": "fd9e9274abc5970b",
-  "https://www.lrtidf.org/wp-content/uploads/2026/10/Reg-ligues-26-27-V2_page-0001.jpg": "93dadddee8cce36f",
-  "illisible": [
-   "https://tir570.duckdns.org/Doc-libres/Calendriers/CDTE_Calendrier_Sportif_2026-27_V1.pdf"
-  ]
+  "https://www.lrtidf.org/wp-content/uploads/2026/10/Reg-ligues-26-27-V2_page-0001.jpg": "93dadddee8cce36f"
  },
  "Lyonnais": {
   "https://liguelyonnaisfftir.org/championnats-régionaux-a-venir": "95865ce7e4a12951"
