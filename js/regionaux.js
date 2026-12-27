@@ -6,13 +6,13 @@
   var DISC = { 'armes-anciennes': 'Armes anciennes', arbalete: 'Arbalète', 'bench-rest': 'Bench rest', carabine: 'Carabine', 'cible-mobile': 'Cible mobile', 'ecoles-de-tir': 'Écoles de tir', pistolet: 'Pistolet', plateau: 'Plateau', 'silhouettes-metalliques': 'Silhouettes métalliques', tar: 'TAR' };
   app.innerHTML = '<section id="chercher" class="first"><h2>Choisir</h2><form id="clubs-form" aria-label="Filtrer les compétitions">' +
     '<label>Ligue <select name="ligue"><option value="">Toutes</option></select></label>' +
-    '<label>Échelon <select name="ech"><option value="">Tous</option><option value="regional">Régional</option><option value="departemental">Départemental</option><option value="open">Open et amical</option></select></label>' +
+    '<label>Échelon <select name="ech"><option value="">Tous</option><option value="regional">Régional</option><option value="departemental">Départemental</option><option value="open">Open et amical</option><option value="challenge">Challenge et coupe</option></select></label>' +
     '<label>Département <select name="dep"><option value="">Tous</option></select></label>' +
     '<label>Discipline <select name="disc"><option value="">Toutes</option></select></label></form>' +
     '<p><button type="reset" form="clubs-form" class="cl-b2">Effacer les critères</button></p></section>' +
     '<section id="dates"><h2>Les dates</h2><p id="rg-nb" aria-live="polite"></p><div id="rg-liste"><p>Chargement…</p></div><p><button type="button" id="rg-plus" class="cl-b2" hidden></button></p></section>' +
-    '<section id="a-savoir"><h2>À savoir</h2><p>Ces dates sont prévisionnelles : vérifiez auprès de votre club ou de la ligue avant de vous déplacer. L’inscription aux championnats passe par votre club ; pour un open, ouvrez sa fiche.</p>' +
-    '<p id="rg-src"></p><p>Les championnats viennent des calendriers des ligues et des comités, et à défaut de celui de la fédération, qui ne donne pas les villes. Certains départementaux ne sont pas encore annoncés. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
+    '<section id="a-savoir"><h2>À savoir</h2><p>Ces dates sont prévisionnelles : vérifiez auprès de votre club ou de la ligue avant de vous déplacer. L’inscription aux championnats passe par votre club ; pour un open, ouvrez sa fiche. Pour un challenge ou une coupe, vérifiez les conditions auprès de l’organisateur : certaines finales sont réservées aux qualifiés.</p>' +
+    '<p id="rg-src"></p><p>Les championnats, challenges et coupes viennent des calendriers des ligues et des comités, et à défaut de celui de la fédération, qui ne donne pas les villes. Certains départementaux ne sont pas encore annoncés. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
   var F = $('clubs-form'), L = [], DEP = {}, PAS = 60, max = PAS;
   function j(s) { return new Date(s + 'T12:00'); }
   function f(d, o) { return d.toLocaleDateString('fr-FR', o); }
@@ -22,7 +22,7 @@
   }
   function ligne(c) {
     var R = c.echelon === 'regional', O = c.echelon === 'open';
-    return '<li class="card rg' + (R ? ' rg-r' : '') + '"><p class="rg-d">' + esc(dates(c)) + '</p><div><h4>' + esc(c.titre) + '</h4><p><b class="rg-e">' + (R ? 'Régional' : O ? 'Open et amical' : 'Départemental') + '</b> · ' +
+    return '<li class="card rg' + (R ? ' rg-r' : '') + '"><p class="rg-d">' + esc(dates(c)) + '</p><div><h4>' + esc(c.titre) + '</h4><p><b class="rg-e">' + (R ? 'Régional' : O ? 'Open et amical' : c.echelon === 'challenge' ? 'Challenge et coupe' : 'Départemental') + '</b> · ' +
       (R ? 'ligue ' + esc(c.ligue) : c.departements.map(function (d) { return esc(DEP[d] || d) + ' (' + esc(d) + ')'; }).join(', ')) + '</p>' +
       '<p>' + esc([c.lieu, c.ville].filter(Boolean).join(', ') || 'Lieu à préciser') + '</p>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
       (c.a_confirmer ? '<p class="rg-c"><b>À confirmer :</b> ' + esc(c.a_confirmer) + '.</p>' : '') +
@@ -31,7 +31,7 @@
   }
   /* ce qui part dans l'agenda : journées entières, avec le doute éventuel et le lien de la page */
   function evenement(c) {
-    var q = c.echelon === 'open' ? '' : c.echelon === 'regional' ? ' – régional ' + c.ligue : ' – départemental ' + c.departements.map(function (d) { return DEP[d] || d; }).join(', ');
+    var q = c.echelon === 'open' || c.echelon === 'challenge' ? '' : c.echelon === 'regional' ? ' – régional ' + c.ligue : ' – départemental ' + c.departements.map(function (d) { return DEP[d] || d; }).join(', ');
     return { id: 'competition-' + c.id, jour: c.date_debut, fin: c.date_fin, titre: 'Tir : ' + c.titre + q, lieu: [c.lieu, c.ville].filter(Boolean).join(', '),
       texte: ['Date prévisionnelle, à vérifier auprès du club ou de la ligue.', c.a_confirmer && 'À confirmer : ' + c.a_confirmer + '.', c.note, c.echelon === 'open' && /^https:/.test(c.source) && 'Fiche et inscription : ' + c.source, 'https://actu.montirsportif.com/regionaux.html'].filter(Boolean).join('\n') };
   }
@@ -57,7 +57,9 @@
     var x = $('rg-liste').querySelectorAll('.rg')[n]; if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); }
   });
   var n = new Date(), auj = n.getFullYear() + '-' + ('0' + (n.getMonth() + 1)).slice(-2) + '-' + ('0' + n.getDate()).slice(-2);
-  Promise.all([SB.get('competitions_regionales?select=*&date_fin=gte.' + auj + '&order=date_debut,echelon.desc,titre,id'), SB.get('departements?select=code,nom')]).then(function (r) {
+  /* la base ne rend que 1000 lignes à la fois */
+  function toutes(n, d) { return SB.get('competitions_regionales?select=*&date_fin=gte.' + auj + '&order=date_debut,echelon.desc,titre,id&limit=1000&offset=' + n).then(function (r) { d = d.concat(r); return r.length < 1000 ? d : toutes(n + 1000, d); }); }
+  Promise.all([toutes(0, []), SB.get('departements?select=code,nom')]).then(function (r) {
     L = r[0]; r[1].forEach(function (d) { DEP[d.code] = d.nom; });
     vals('ligue').forEach(function (v) { option(F.ligue, v, v); }); vals('departements').forEach(function (v) { option(F.dep, v, (DEP[v] || v) + ' (' + v + ')'); }); vals('disciplines').forEach(function (v) { option(F.disc, v, DISC[v] || v); });
     var S = {}; L.forEach(function (c) { if (c.echelon !== 'open' && /^https?:\/\//.test(c.source)) { var t = S[c.ligue] = S[c.ligue] || []; if (t.indexOf(c.source) < 0) t.push(c.source); } });
