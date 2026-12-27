@@ -1,0 +1,46 @@
+name: Calendrier de la ligue de Provence (chaque semaine et à la demande)
+on:
+  schedule:
+    - cron: "41 4 * * 1"   # chaque lundi matin
+  workflow_dispatch:
+    inputs:
+      valider: { description: "Enregistrer l'état actuel comme validé", type: boolean, default: false }
+permissions:
+  contents: write
+  issues: write
+concurrency: ligue-provence
+jobs:
+  provence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer le lecteur de PDF
+        run: pip install -q pdfplumber==0.11.7
+      - name: Comparer le calendrier de la ligue au dernier état validé
+        id: releve
+        continue-on-error: true
+        run: python3 tools/ligue_provence.py ${{ inputs.valider && '--valider' || '' }}
+      - name: Garder l'état validé
+        if: success()
+        run: |
+          git add data/ligue-provence.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Calendrier de la ligue de Provence : état validé"; git pull -q --rebase; git push -q
+      - name: Signaler les écarts dans une fiche GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ETAT: ${{ steps.releve.outcome }}
+        run: |
+          T="Ligue de Provence : calendrier modifié"
+          [ "$ETAT" = success ] || T="Ligue de Provence : la vérification a échoué"
+          [ -f rapport.md ] || [ "$ETAT" = success ] || echo "Erreur du script : voir le journal." > rapport.md
+          num() { gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title==\"$1\") | .number" | head -1; }
+          if [ "$ETAT" = success ]; then n=$(num "Ligue de Provence : la vérification a échoué"); [ -z "$n" ] || gh issue close "$n" --comment "La vérification fonctionne de nouveau."; fi
+          n=$(num "$T")
+          if [ -f rapport.md ]; then
+            if [ -z "$n" ]; then gh issue create --title "$T" --body-file rapport.md
+            else gh issue edit "$n" --body-file rapport.md; gh issue comment "$n" --body "Vérifié le $(date +%d/%m/%Y) : la liste ci-dessus est à jour."; fi
+          elif [ -n "$n" ]; then gh issue close "$n" --comment "Vérifié le $(date +%d/%m/%Y) : plus aucun écart."; fi
+          [ "$ETAT" = success ]
