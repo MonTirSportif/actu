@@ -4,31 +4,37 @@
 - autres compétitions : met à jour data/calendrier.json (publication automatique) ;
 - championnats de France : ne change rien, compare avec data/cdf-fftir.json (dernier état validé)
   et écrit les écarts dans rapport.md : ils attendent une décision humaine ;
+- PDF de la saison (dates limites, sélections nationales) : comparé ligne par ligne avec
+  data/cdf-pdf.json (dernier état validé), voir tools/calendrier_pdf.py ;
 - au moindre doute (page vide, format changé, trop de disparitions), ne touche à rien (code 3).
 
 Après un changement validé des championnats de France (tableau et données structurées de la page) :
     python3 tools/calendrier_fftir.py --valider-cdf   puis   python3 tools/calendrier_page.py
 """
 import re, json, sys, time, html, pathlib, datetime as D, urllib.request, urllib.parse
+import calendrier_pdf
 R = pathlib.Path(__file__).resolve().parent.parent
 SITE = 'https://www.fftir.org'
 UA = {'User-Agent': 'MonTirSportif-calendrier (+https://actu.montirsportif.com/calendrier-fftir-2026-2027.html)'}
 F_CAL, F_CDF, F_LIEUX, F_TITRES = (R / 'data' / n for n in ('calendrier.json', 'cdf-fftir.json', 'lieux.json', 'titres.json'))
+F_PDF = R / 'data' / 'cdf-pdf.json'
 JOUR = D.date.today().isoformat()
 
 class Doute(Exception): pass
 def lire(p, d): return json.loads(p.read_text()) if p.exists() else d
 def ecrire(p, o): p.write_text(json.dumps(o, ensure_ascii=False, indent=1) + '\n')
 
-def page(url, essais=3):
+def octets(url, essais=3):
     for n in range(essais):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-                return r.read().decode('utf8', 'replace')
+                return r.read()
         except Exception as e:
             err = e
             if n < essais - 1: time.sleep(20 * (n + 1))
     raise Doute(f'{url} : {err}')
+
+def page(url, essais=3): return octets(url, essais).decode('utf8', 'replace')
 
 def champ(b, k):
     m = re.search(r'(?:\{|\n)\s*' + k + r'\s*:\s*(\[[^\]]*\]|"[^"\n]*")', b)
@@ -137,7 +143,9 @@ def main():
 
     # championnats de France et PDF : comparer seulement
     ref = lire(F_CDF, None)
-    pdf = sorted({m.rsplit('/', 1)[1] for m in re.findall(r'href="([^"]+\.pdf)"', s) if re.search('RGS|calendrier', m, re.I)})
+    urls = list(dict.fromkeys(urllib.parse.urljoin(SITE, html.unescape(m)) for m in re.findall(r'href="([^"]+\.pdf)"', s) if re.search('RGS|calendrier', m, re.I)))
+    pdf = sorted({u.rsplit('/', 1)[1] for u in urls})
+    alertes_pdf, etat_pdf = calendrier_pdf.releve(urls, lire(F_PDF, {}), octets)
     cdf = {k: {'t': e['brut'], 'd': e['d'], 'f': e['f'], 'disc': e['disc'], 'lieu': ''} for k, e in sorted(lus.items()) if est_cdf(e)}
     vieux = (ref or {}).get('cdf', {})
     for k in cdf:
@@ -147,17 +155,18 @@ def main():
     for l in {e['lieu'] for e in [*neuf.values(), *cdf.values()] if e['lieu'] and '/' not in e['lieu']}:
         situer(*re.fullmatch(r'(.*) \((.*)\)', l).groups(), lieux)  # villes encore sans coordonnées
     ecrire(F_LIEUX, dict(sorted(lieux.items())))
-    if ref is None or '--valider-cdf' in sys.argv: ecrire(F_CDF, {'valide_le': JOUR, 'pdf': pdf, 'cdf': cdf}); ecarts = []
+    if ref is None or '--valider-cdf' in sys.argv: ecrire(F_CDF, {'valide_le': JOUR, 'pdf': pdf, 'cdf': cdf}); ecrire(F_PDF, etat_pdf); ecarts = []
     else:
         dit = lambda e: f"{e['t']}, du {fr(e['d'])} au {fr(e['f'])}, {e['lieu'] or 'lieu non indiqué'}"
         ecarts = [f'- Nouveau : {dit(cdf[k])}' for k in cdf if k not in vieux]
         ecarts += [f'- Modifié : {dit(vieux[k])} → {dit(cdf[k])}' for k in cdf if k in vieux and any(cdf[k][c] != vieux[k][c] for c in ('t', 'd', 'f', 'lieu'))]
         ecarts += [f'- Retiré : {dit(vieux[k])}' for k in vieux if k not in cdf and vieux[k]['f'] >= JOUR]
-        ecarts += [f'- Nouveau PDF : {p}' for p in pdf if p not in ref['pdf']]
+        ecarts += [f'- Nouveau PDF : {p}' for p in pdf if p not in ref['pdf'] and not (calendrier_pdf.saison(p) and calendrier_pdf.en_cours(calendrier_pdf.saison(p)))]
+        ecarts += alertes_pdf
     if ecarts:
         (R / 'rapport.md').write_text('La FFTir a changé son calendrier des championnats de France. **Rien n’a été modifié sur la page** : ces changements attendent votre accord.\n\n' + '\n'.join(ecarts) +
             '\n\nPour les appliquer, demandez à Claude : « mets à jour les championnats de France du calendrier actu ».\n\nhttps://www.fftir.org/les-calendriers/\n')
-    print(len(lus), 'événements à venir,', len(neuf), 'autres compétitions,', len(cdf), 'championnats de France,', len(ecarts), 'écart(s) à valider')
+    print(len(lus), 'événements à venir,', len(neuf), 'autres compétitions,', len(cdf), 'championnats de France,', sum(x.startswith('- ') for x in ecarts), 'écart(s) à valider')
     print('\n'.join(journal))
 
 if __name__ == '__main__':

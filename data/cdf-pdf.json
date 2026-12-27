@@ -1,0 +1,152 @@
+{
+ "2026-2027": {
+  "pdf": "CAL-RGS-Nat-2026-2027-v4.pdf",
+  "maj": "15/10/2026",
+  "lignes": {
+   "CARABINE 10 M / CIBLE MOBILE 10 M / PISTOLET 10 M / PARA TIR 10 M": {
+    "limite": "10/01/2027",
+    "palmares": "11/01/2027",
+    "cdf": "Châlons en Champagne / du 8 au 13 février",
+    "selection": "11 au 15/12/2026 / Début Avril / Début Juillet"
+   },
+   "ARBALETE MATCH 10 M": {
+    "limite": "10/01/2027",
+    "palmares": "11/01/2027",
+    "cdf": "Châlons en Champagne / du 8 au 13 février",
+    "selection": "Avril"
+   },
+   "ARBALETE FIELD 18 M": {
+    "limite": "10/01/2027",
+    "palmares": "11/01/2027",
+    "cdf": "Châlons en Champagne / du 8 au 13 février",
+    "selection": "Début mai"
+   },
+   "CHAMPIONNAT DE FRANCE / DES CLUBS 10 M ADULTES/EDT": {
+    "limite": "31/01/2027",
+    "palmares": "01/02/2027",
+    "cdf": "Narbonne / du 13 au 14 mars",
+    "selection": ""
+   },
+   "FFSU / UNSS": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "CNTS / du 22 au 26 mars",
+    "selection": ""
+   },
+   "ECOLES DE TIR 10 M / ECOLES DE TIR PARATIR": {
+    "limite": "04/04/2027",
+    "palmares": "05/04/2027",
+    "cdf": "CNTS / du 6 au 9 mai",
+    "selection": ""
+   },
+   "BENCH REST RIMFIRE": {
+    "limite": "25/04/2027",
+    "palmares": "26/04/2027",
+    "cdf": "CNTS / du 27 au 30 mai",
+    "selection": ""
+   },
+   "ARBALETE FIELD IR 900": {
+    "limite": "02/05/2027",
+    "palmares": "03/05/2027",
+    "cdf": "Bischwiller / du 4 au 6 juin",
+    "selection": ""
+   },
+   "CHAMPIONNAT DE FRANCE / DES CLUBS FOSSE / OLYMPIQUE": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "Thonon les Bains / 12 et 13 juin",
+    "selection": ""
+   },
+   "ARMES ANCIENNES": {
+    "limite": "02/05/2027",
+    "palmares": "03/05/2027",
+    "cdf": "Volmerange les Mines / du 9 au 13 juin",
+    "selection": ""
+   },
+   "BENCH REST GROS CALIBRE": {
+    "limite": "16/05/2027",
+    "palmares": "17/05/2027",
+    "cdf": "CNTS / du 15 au 20 juin",
+    "selection": ""
+   },
+   "TIR ARMES REGLEMENTAIRES": {
+    "limite": "23/05/2027",
+    "palmares": "24/05/2027",
+    "cdf": "Vitrolles / du 25 au 27 juin",
+    "selection": ""
+   },
+   "ARBALETE MATCH 30 M": {
+    "limite": "23/05/2027",
+    "palmares": "24/05/2027",
+    "cdf": "Strasbourg / 25 au 27 juin 2026",
+    "selection": ""
+   },
+   "CIBLE MOBILE 50 M": {
+    "limite": "16/05/2027",
+    "palmares": "17/05/2027",
+    "cdf": "Lingolsheim / du 17 au 20 juin",
+    "selection": ""
+   },
+   "CHAMPIONNAT DE FRANCE / DES CLUBS SKEET / OLYMPIQUE": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "CNTS / 17 au 19 septembre",
+    "selection": ""
+   },
+   "CARABINE 50 M / PISTOLET 25/50 M / PARA TIR 25/50 M": {
+    "limite": "13/06/2027",
+    "palmares": "14/06/2027",
+    "cdf": "Moulins / du 21 au 28 juillet",
+    "selection": "11 au 15/12/2026 / Début Avril / Début Juillet"
+   },
+   "CHAMPIONNAT DE FRANCE / DES CLUBS 25-50 M": {
+    "limite": "13/06/2027",
+    "palmares": "14/06/2027",
+    "cdf": "Moulins / le 25 juillet",
+    "selection": ""
+   },
+   "TIR SPORTIF DE VITESSE / ARMES DE POING": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "CNTS / du 28 au 31 juillet",
+    "selection": ""
+   },
+   "SILHOUETTES METALLIQUES": {
+    "limite": "27/06/2027",
+    "palmares": "28/06/2027",
+    "cdf": "Volmerange les Mines / du 1er au 7 août",
+    "selection": "Volmerange les Mines / du 30 avril au 2 mai"
+   },
+   "CARABINE 300 M/ISR": {
+    "limite": "11/07/2027",
+    "palmares": "12/07/2027",
+    "cdf": "CNTS / du 16 au 19 septembre",
+    "selection": ""
+   },
+   "SKEET OLYMPIQUE / ECOLES DE TIR PLATEAU": {
+    "limite": "18/07/2027",
+    "palmares": "19/07/2027",
+    "cdf": "CNTS / du 27 au 29 août",
+    "selection": "Début avril / Mi mai / Mi juillet"
+   },
+   "FOSSE OLYMPIQUE": {
+    "limite": "18/07/2027",
+    "palmares": "19/07/2027",
+    "cdf": "CNTS / du 10 au 12 septembre",
+    "selection": "Début avril / Fin mai / Mi juillet"
+   },
+   "TIR SPORTIF DE VITESSE / ARMES D'ÉPAULE": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "A venir / du 10 au 12 septembre",
+    "selection": ""
+   },
+   "FRPRA / 22 LR / Gros Calibre": {
+    "limite": "",
+    "palmares": "",
+    "cdf": "à venir",
+    "selection": ""
+   }
+  }
+ }
+}
