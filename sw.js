@@ -1,6 +1,6 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-27-opens';
+var VERSION = 'mts-actu-2026-12-27-cote-azur';
 var PRECACHE = [
   "./",
   "clubs.html",

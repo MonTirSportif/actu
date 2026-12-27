@@ -12,7 +12,7 @@
     '<p><button type="reset" form="clubs-form" class="cl-b2">Effacer les critères</button></p></section>' +
     '<section id="dates"><h2>Les dates</h2><p id="rg-nb" aria-live="polite"></p><div id="rg-liste"><p>Chargement…</p></div></section>' +
     '<section id="a-savoir"><h2>À savoir</h2><p>Ces dates sont prévisionnelles : vérifiez auprès de votre club ou de la ligue avant de vous déplacer. L’inscription aux championnats passe par votre club ; pour un open, ouvrez sa fiche.</p>' +
-    '<p id="rg-src"></p><p>Pour l’instant, seuls les championnats de la ligue de Provence sont présents ; les autres suivront. Les opens viennent de toute la France. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
+    '<p id="rg-src"></p><p>Pour l’instant, les championnats viennent des ligues de Provence et de la Côte d’Azur ; les autres suivront. Les opens viennent de toute la France. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
   var F = $('clubs-form'), L = [], DEP = {};
   function j(s) { return new Date(s + 'T12:00'); }
   function f(d, o) { return d.toLocaleDateString('fr-FR', o); }
