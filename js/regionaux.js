@@ -3,7 +3,7 @@
   var SB = window.MTS_SB, app = document.getElementById('liste-regionaux'); if (!SB || !app) return;
   function $(i) { return document.getElementById(i); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  var DISC = { 'armes-anciennes': 'Armes anciennes', arbalete: 'Arbalète', 'bench-rest': 'Bench rest', carabine: 'Carabine', 'ecoles-de-tir': 'Écoles de tir', pistolet: 'Pistolet', 'silhouettes-metalliques': 'Silhouettes métalliques', tar: 'TAR' };
+  var DISC = { 'armes-anciennes': 'Armes anciennes', arbalete: 'Arbalète', 'bench-rest': 'Bench rest', carabine: 'Carabine', 'cible-mobile': 'Cible mobile', 'ecoles-de-tir': 'Écoles de tir', pistolet: 'Pistolet', 'silhouettes-metalliques': 'Silhouettes métalliques', tar: 'TAR' };
   app.innerHTML = '<section id="chercher" class="first"><h2>Choisir</h2><form id="clubs-form" aria-label="Filtrer les compétitions">' +
     '<label>Ligue <select name="ligue"><option value="">Toutes</option></select></label>' +
     '<label>Échelon <select name="ech"><option value="">Tous</option><option value="regional">Régional</option><option value="departemental">Départemental</option><option value="open">Open et amical</option></select></label>' +
@@ -12,7 +12,7 @@
     '<p><button type="reset" form="clubs-form" class="cl-b2">Effacer les critères</button></p></section>' +
     '<section id="dates"><h2>Les dates</h2><p id="rg-nb" aria-live="polite"></p><div id="rg-liste"><p>Chargement…</p></div></section>' +
     '<section id="a-savoir"><h2>À savoir</h2><p>Ces dates sont prévisionnelles : vérifiez auprès de votre club ou de la ligue avant de vous déplacer. L’inscription aux championnats passe par votre club ; pour un open, ouvrez sa fiche.</p>' +
-    '<p id="rg-src"></p><p>Pour l’instant, les championnats viennent des ligues de Provence et de la Côte d’Azur ; les autres suivront. Les opens viennent de toute la France. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
+    '<p id="rg-src"></p><p>Pour l’instant, les championnats viennent des ligues de Provence, de la Côte d’Azur et d’Alsace ; les autres suivront. Les opens viennent de toute la France. Une date à corriger ? Écrivez-nous : notre adresse est en bas de la page.</p></section>';
   var F = $('clubs-form'), L = [], DEP = {};
   function j(s) { return new Date(s + 'T12:00'); }
   function f(d, o) { return d.toLocaleDateString('fr-FR', o); }
