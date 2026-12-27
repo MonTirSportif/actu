@@ -6,7 +6,8 @@ AN = '2027'
 L, F, T = 'liens', 'fichier', 'texte'
 FC = 'https://www.liguetirfc.info/vie-sportive/calendriers/'
 LIGUES = {
- "Côte d'Azur": [(L, 'https://www.ligue-tir-cotedazur.com/', r'calendrier.*sportif'), (L, 'https://www.ligue-tir-cotedazur.com/agenda-competition/', r'calendrier.*sportif'), (L, 'https://cdtam.fr/gestion-sportive-et-arbitrage/', r'calendrier.*sportif')],
+ "Côte d'Azur": [(L, 'https://www.ligue-tir-cotedazur.com/', r'calendrier.*sportif'), (L, 'https://www.ligue-tir-cotedazur.com/agenda-competition/', r'calendrier.*sportif'), (L, 'https://cdtam.fr/gestion-sportive-et-arbitrage/', r'calendrier.*sportif'), (T, 'https://www.ligue-tir-cotedazur.com/actualites/actualites/'), (T, 'https://cdtam.fr/annonces-des-clubs/')],
+ 'Provence, clubs de Vitrolles et du Castellas (challenges)': [(T, 'https://stand.vitrolles-sport-tir.org/competitions/'), (L, 'https://stand.vitrolles-sport-tir.org/competitions/', r'^calendrier'), (L, 'https://www.ctcastellas.com/calendrier-des-concours/', r'concours')],
  'Régionaux de toutes les ligues (FFTir) et Midi-Pyrénées': [(L, 'https://liguetirmidipyrenees.fr/vie-sportive/calendrier-sportif/', r'Reg_ligues|Calendrier(Previsionnel|SM)|calendrier_amicaux')],
  'Nord/Pas-de-Calais': [(L, 'https://www.liguedetirnpdc.fr/calendrier-gs/', r'calendrier')],
  'Dauphiné-Savoie': [(L, 'https://www.liguetirdauphinesavoie.com/en-savoir-plus/calendrier-sportif-2026-2027-143730', r'calendrier')],
