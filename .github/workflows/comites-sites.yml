@@ -1,4 +1,4 @@
-name: Comités : sites (chaque mois et à la demande)
+name: Sites des comités (chaque mois et à la demande)
 on:
   schedule:
     - cron: "8 4 1 * *"   # le 1er du mois
