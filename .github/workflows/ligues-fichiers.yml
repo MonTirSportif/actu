@@ -1,4 +1,4 @@
-name: Calendriers de ligue en image (chaque semaine et à la demande)
+name: Calendriers des ligues, fichiers nouveaux ou modifiés (chaque semaine et à la demande)
 on:
   schedule:
     - cron: "53 4 * * 1"   # chaque lundi matin
@@ -12,7 +12,7 @@ concurrency: ligues-fichiers
 jobs:
   fichiers:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - name: Repérer un calendrier nouveau ou modifié
@@ -25,7 +25,7 @@ jobs:
           git add data/ligues-fichiers.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Calendriers de ligue en image : état validé"; git pull -q --rebase; git push -q
+          git commit -qm "Calendriers des ligues : état validé"; git pull -q --rebase; git push -q
       - name: Signaler les écarts dans une fiche GitHub
         env:
           GH_TOKEN: ${{ github.token }}
