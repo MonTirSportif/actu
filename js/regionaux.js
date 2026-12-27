@@ -26,7 +26,14 @@
       (R ? 'ligue ' + esc(c.ligue) : c.departements.map(function (d) { return esc(DEP[d] || d) + ' (' + esc(d) + ')'; }).join(', ')) + '</p>' +
       '<p>' + esc([c.lieu, c.ville].filter(Boolean).join(', ') || 'Lieu à préciser') + '</p>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') +
       (c.a_confirmer ? '<p class="rg-c"><b>À confirmer :</b> ' + esc(c.a_confirmer) + '.</p>' : '') +
-      (O && /^https:\/\//.test(c.source) ? '<p><a href="' + esc(c.source) + '" target="_blank" rel="noopener">Fiche et inscription sur Statis’tir ↗<span class="cl-cache"> : ' + esc(c.titre) + ' (nouvel onglet)</span></a></p>' : '') + '</div></li>';
+      (O && /^https:\/\//.test(c.source) ? '<p><a href="' + esc(c.source) + '" target="_blank" rel="noopener">Fiche et inscription sur Statis’tir ↗<span class="cl-cache"> : ' + esc(c.titre) + ' (nouvel onglet)</span></a></p>' : '') +
+      (window.MTS_AGENDA ? '<p class="rg-a"><span class="ag-w"><button type="button" class="ag-b" data-ag="' + esc(c.id) + '" aria-expanded="false">Ajouter à mon agenda<span class="cl-cache"> : ' + esc(c.titre) + ', ' + esc(dates(c)) + '</span></button></span></p>' : '') + '</div></li>';
+  }
+  /* ce qui part dans l'agenda : journées entières, avec le doute éventuel et le lien de la page */
+  function evenement(c) {
+    var q = c.echelon === 'open' ? '' : c.echelon === 'regional' ? ' – régional ' + c.ligue : ' – départemental ' + c.departements.map(function (d) { return DEP[d] || d; }).join(', ');
+    return { id: 'competition-' + c.id, jour: c.date_debut, fin: c.date_fin, titre: 'Tir : ' + c.titre + q, lieu: [c.lieu, c.ville].filter(Boolean).join(', '),
+      texte: ['Date prévisionnelle, à vérifier auprès du club ou de la ligue.', c.a_confirmer && 'À confirmer : ' + c.a_confirmer + '.', c.note, c.echelon === 'open' && /^https:/.test(c.source) && 'Fiche et inscription : ' + c.source, 'https://actu.montirsportif.com/regionaux.html'].filter(Boolean).join('\n') };
   }
   function rendre() {
     var g = F.ligue.value, e = F.ech.value, d = F.dep.value, s = F.disc.value, m = '', h = '';
@@ -42,6 +49,9 @@
   function debut() { max = PAS; rendre(); }
   F.addEventListener('input', debut);
   F.addEventListener('reset', function () { setTimeout(debut, 0); });
+  $('rg-liste').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ag]'), c = b && L.filter(function (x) { return String(x.id) === b.dataset.ag; })[0]; if (c) window.MTS_AGENDA.basculer(b, evenement(c));
+  });
   $('rg-plus').addEventListener('click', function () {
     var n = max; max += PAS; rendre();
     var x = $('rg-liste').querySelectorAll('.rg')[n]; if (x) { x.tabIndex = -1; x.focus({ preventScroll: true }); }
