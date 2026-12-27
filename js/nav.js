@@ -23,7 +23,7 @@
     'clubs.html': ['Annuaire des clubs', 'index.html'],
     'ligues.html': ['Annuaire des ligues', 'index.html'],
     'comites.html': ['Comités départementaux', 'index.html'],
-    'regionaux.html': ['Régionaux et départementaux', 'index.html'],
+    'regionaux.html': ['Régionaux, départementaux et opens', 'index.html'],
     'calendrier-fftir-2026-2027.html': ['Calendrier sportif FFTir 2026-2027', 'index.html'],
     '49e-cdf-10-18m-chalons.html': ['49e Championnat de France 10/18 m', 'calendrier-fftir-2026-2027.html'],
     '49e-cdf-ras-le-cut.html': ['Ras le cut', '49e-cdf-10-18m-chalons.html'],
