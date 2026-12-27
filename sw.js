@@ -1,9 +1,10 @@
 /* MonTirSportif – site Actu : fonctionnement hors connexion (application installable).
    À chaque modification importante du site, augmenter VERSION pour que les téléphones récupèrent la nouvelle version. */
-var VERSION = 'mts-actu-2026-12-26-inscriptions-cdf';
+var VERSION = 'mts-actu-2026-12-27-ligues';
 var PRECACHE = [
   "./",
   "clubs.html",
+  "ligues.html",
   "img/icones.svg",
   "49e-cdf-10-18m-chalons.html",
   "49e-cdf-ras-le-cut.html",
