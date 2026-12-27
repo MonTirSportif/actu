@@ -38,12 +38,14 @@ def grille(octets):
         for m in mots:
             t = m['text'].strip(); k = ou(m['top'])
             if k and m['x0'] > 45 and re.search(r'[A-Za-zÀ-ÿ]{2}|/', t): out[k]['textes'].append(re.sub(r'\s+', ' ', t))
-        for o in g.curves + g.rects:
-            f = o.get('non_stroking_color'); w, h = o['x1'] - o['x0'], o['bottom'] - o['top']; k = ou(o['top'])
-            if not k or not o.get('fill') or not isinstance(f, (tuple, list)) or len(f) not in (3, 4) or not (9 < w < 200 and 4 < h < 14): continue
-            if max(f) - min(f) < .15 and max(f) > .1: continue
+        gris = lambda f: isinstance(f, (tuple, list)) and len(f) in (1, 3) and max(f) - min(f) < .15 and max(f) > .1
+        for o in g.curves + g.rects + g.lines:
+            w, h = o['x1'] - o['x0'], o['bottom'] - o['top']; k = ou(o['top'])
+            if not k or o['x0'] < 48 or not (9 < w < 200 and 4 < h < 14): continue
+            if '--detail' in sys.argv: print(k, o['object_type'], f"{jour(o['x0']):.1f}→{jour(o['x1']):.1f} h{h:.1f}", o.get('fill'), o.get('non_stroking_color'), o.get('stroking_color'))
+            if gris(o.get('non_stroking_color')) and o.get('fill'): continue
             out[k]['pastilles'].append(f"{jour(o['x0']):.1f}→{jour(o['x1']):.1f}")
-    for v in out.values(): v['textes'].sort(); v['pastilles'].sort(key=lambda s: float(s.split('→')[0]))
+    for v in out.values(): v['textes'].sort(); v['pastilles'] = sorted(set(v['pastilles']), key=lambda s: float(s.split('→')[0]))
     if sum(len(v['pastilles']) for v in out.values()) < 30: raise ValueError('pastilles non reconnues')
     return out
 

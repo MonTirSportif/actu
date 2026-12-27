@@ -20,7 +20,7 @@ jobs:
       - name: Comparer le calendrier de la ligue au dernier état validé
         id: releve
         continue-on-error: true
-        run: python3 tools/ligue_provence.py ${{ inputs.valider && '--valider' || '' }}
+        run: python3 tools/ligue_provence.py ${{ inputs.valider && '--valider --detail' || '' }}
       - name: Garder l'état validé
         if: success()
         run: |
