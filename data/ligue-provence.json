@@ -1,0 +1,415 @@
+{
+ "calendrier": "https://www.ligue-tir-provence.fr/wp-content/uploads/2026/09/CAL-LRTP-2026-2027.pdf",
+ "pdf": [
+  "https://www.ligue-tir-provence.fr/wp-content/uploads/2026/09/CAL-LRTP-2026-2027.pdf",
+  "https://www.ligue-tir-provence.fr/wp-content/uploads/2026/09/GS-2026-2027-1-Note.pdf",
+  "https://www.ligue-tir-provence.fr/wp-content/uploads/2026/12/GS-TAR-2026-2027-V2.pdf"
+ ],
+ "mois": {
+  "septembre 2026": {
+   "textes": [
+    "3 Lucs",
+    "Barcelonnette",
+    "CT.Pertuis",
+    "Carabine 10.M",
+    "DPT 04 T.A.R",
+    "FORMATION",
+    "Ligue Pistolet10.M",
+    "Provence Tir",
+    "Stage Ligue",
+    "Stage U16/U18"
+   ],
+   "pastilles": [
+    "13.0→14.0",
+    "20.0→21.0",
+    "26.5→27.6",
+    "27.0→27.9"
+   ]
+  },
+  "octobre 2026": {
+   "textes": [
+    "/",
+    "3 Lucs",
+    "3 Lucs",
+    "CT.Salon",
+    "Car",
+    "Carabine 10.M",
+    "DPT 05 A.A",
+    "DPT 05 T.A.R",
+    "DPT 13/84/04/05",
+    "DPT 13/84/04/05",
+    "EXAMENARBITRE",
+    "FORMATION",
+    "Fare les Oliviers",
+    "Fare les Oliviers",
+    "HUNTER",
+    "Ligue Pistolet10.M",
+    "Ligue Pistolet10.M",
+    "Montgenevre",
+    "Provence Tir",
+    "Rimfire",
+    "Stage Ligue",
+    "Stage Ligue",
+    "Stage U16",
+    "Stage U18",
+    "Vitrolles",
+    "is",
+    "lo",
+    "olet"
+   ],
+   "pastilles": [
+    "4.0→4.9",
+    "4.0→5.0",
+    "9.9→11.1",
+    "11.0→12.0",
+    "11.0→12.0",
+    "17.4→18.5",
+    "18.0→19.0",
+    "31.1→31.9"
+   ]
+  },
+  "novembre 2026": {
+   "textes": [
+    "-DPT 05 10.M Briançon",
+    "A.Match",
+    "Av",
+    "CT.Pertuis",
+    "CT.Salon",
+    "Carabine 10.M",
+    "DPT 04 10.M Manosque",
+    "DPT 04 A.Field18.M",
+    "DPT 13 10.M Marseille",
+    "DPT 13 A.Field18.M",
+    "DPT 84 A.Field18.M",
+    "ETPA",
+    "ETPA",
+    "Eng",
+    "Fare les Oliviers",
+    "G.Prix Benchrest des",
+    "Inter-DPT 13/84/04/05",
+    "Ligue",
+    "Ligue Pistolet10.M",
+    "Lim",
+    "RGX 10.M",
+    "St Laurent Verdon",
+    "Stage Ligue",
+    "Stage U16",
+    "Vendanges",
+    "Vitrolles",
+    "ig",
+    "im",
+    "is",
+    "ite",
+    "le",
+    "lle",
+    "rs",
+    "t/",
+    "ta",
+    "te"
+   ],
+   "pastilles": [
+    "1.0→2.0",
+    "7.0→8.1",
+    "8.0→9.1",
+    "22.0→23.0",
+    "29.0→30.0"
+   ]
+  },
+  "décembre 2026": {
+   "textes": [
+    "An",
+    "CT.Pertuis",
+    "CT.Salon",
+    "Carabine 10.M",
+    "FORMATION",
+    "Ligue P",
+    "Lu",
+    "Marseille",
+    "RGX",
+    "RGX A.Field18.M",
+    "RGX A.Match10.M",
+    "St Laurent Verdon",
+    "Stage Ligue",
+    "Stage U16/U18",
+    "im",
+    "is",
+    "le",
+    "te",
+    "ur"
+   ],
+   "pastilles": [
+    "5.6→6.6",
+    "6.0→7.0"
+   ]
+  },
+  "janvier 2027": {
+   "textes": [
+    "+ EDT Avignon",
+    "+ EDT Briançon",
+    "+ EDT Marseille",
+    "-DPT 04 10.M Clubs+ EDT Manosque",
+    "-DPT 05 10.M Clubs",
+    "-DPT 13 10.M Clubs",
+    "-DPT 84 10.M Clubs",
+    "CDFC",
+    "Car",
+    "Clu",
+    "Clubs + EDT",
+    "DT",
+    "ETPA",
+    "Fare les Oliviers",
+    "HUNTER G.C",
+    "Ligue P",
+    "Ligue Pistolet10.M",
+    "LimiteEng",
+    "MARSEILLE",
+    "RGX",
+    "RGX",
+    "Stage Ligue",
+    "Stage U16",
+    "Stage U18",
+    "ab",
+    "is",
+    "ld",
+    "s/",
+    "tc",
+    "to"
+   ],
+   "pastilles": [
+    "17.0→18.0",
+    "30.9→31.9"
+   ]
+  },
+  "février 2027": {
+   "textes": [
+    "/1",
+    "CDF 10 m Châlons en Champagne",
+    "Fa",
+    "IO",
+    "Ligu",
+    "Lu",
+    "Po",
+    "St",
+    "Ti",
+    "ie",
+    "it",
+    "le",
+    "nt",
+    "tr",
+    "ur"
+   ],
+   "pastilles": [
+    "6.6→7.5",
+    "14.1→15.0",
+    "28.0→29.0"
+   ]
+  },
+  "mars 2027": {
+   "textes": [
+    "-DPT 04EDT Manosque",
+    "-DPT 05EDT Briançon",
+    "-DPT 84 E.D.T",
+    "-Dd",
+    "-RGX",
+    "3 Lucs",
+    "3X20 Briançon",
+    "3X20 Marseille",
+    "3X20APT",
+    "A.FieldIR 900",
+    "APT",
+    "An",
+    "CDF FFSU/UNSS CNTS",
+    "CDFC 10 m",
+    "DPT 04 A.A",
+    "DPT 13 E.D.T",
+    "DPT 13 T.A.R",
+    "DPT 13/84/04/05",
+    "DPT 13/84/04/05 S.M",
+    "DPT 13/84/04/05 S.M",
+    "EXAMEN",
+    "En",
+    "FORMATION",
+    "Fare ls Oliviers",
+    "GX",
+    "Gros Calibre, Field",
+    "Gros Calibre, Vitrolles",
+    "LA Barasse",
+    "Ligue",
+    "Ligue Pi",
+    "Lu",
+    "Marseille",
+    "Narbonne",
+    "PT 13 A.A Trap",
+    "Petit Calibre, Carabine",
+    "Provence Tir",
+    "Riez",
+    "St Laurent Verdon",
+    "Stage U18",
+    "TAR",
+    "Vitrolles",
+    "et25.M",
+    "im",
+    "im",
+    "is",
+    "it",
+    "le",
+    "ta",
+    "te",
+    "to",
+    "ur"
+   ],
+   "pastilles": [
+    "7.0→8.0",
+    "7.1→8.0",
+    "13.5→14.6",
+    "20.5→21.6",
+    "21.1→22.1",
+    "21.1→22.0",
+    "27.4→28.6"
+   ]
+  },
+  "avril 2027": {
+   "textes": [
+    "-DPT 05 25/50.M.",
+    "-DPT 13 25/50.M",
+    "-DPT 13 A.A",
+    "-DPT 84 T.A.RSAULT",
+    "Barasse",
+    "Barasse",
+    "Briançon",
+    "CTPN",
+    "Carabine G.C",
+    "EDT",
+    "EXAMEN",
+    "Gros Calibre Field",
+    "LA Barasse",
+    "Ligue",
+    "Ligue Pistolet25.M",
+    "Marseille",
+    "Marseille",
+    "Petit Calibre",
+    "Pi",
+    "Provence Tir",
+    "RGX",
+    "RGX A.A",
+    "RGX A.A Trap",
+    "RGX A.FieldIR 900",
+    "RGX S.M",
+    "RGX S.M",
+    "Rimfire",
+    "St Laurent Verdon",
+    "Stage U16",
+    "Stage U18",
+    "TAR",
+    "Vitrolles",
+    "Vitrolles",
+    "le",
+    "uDPT 84 A.A Sault"
+   ],
+   "pastilles": [
+    "3.4→4.5",
+    "10.5→11.5",
+    "11.0→12.0",
+    "17.4→18.5",
+    "17.4→18.5",
+    "18.0→18.9",
+    "18.0→19.0",
+    "24.5→25.6",
+    "24.5→25.6"
+   ]
+  },
+  "mai 2027": {
+   "textes": [
+    "-DPT 04 25/50.M Dignc",
+    "-DPT 13 25/50.M",
+    "-DPT 84 25/50.M Apt/Avigsnon",
+    "25/50.M",
+    "3 Lucs",
+    "BR",
+    "CDF Bench Rest RIMfIRE",
+    "CDF Ecoles de Tir CNTS",
+    "CNTS",
+    "CTPN",
+    "FORMATION",
+    "IR",
+    "Ligue Pistolet25.M",
+    "MARSEILLE",
+    "Poing",
+    "RGX",
+    "RGX",
+    "Recyclage",
+    "Stage U18",
+    "TAR",
+    "Vitrolles",
+    "iCDF T",
+    "ro"
+   ],
+   "pastilles": [
+    "23.0→24.0",
+    "23.0→24.0"
+   ]
+  },
+  "juin 2027": {
+   "textes": [
+    "-RGX",
+    "-RGX",
+    "25/50",
+    "25/50.M",
+    "50.M APT",
+    "900 Bischwiller",
+    "CARABINE",
+    "CDF Arb Field IR",
+    "CDF Armes Anciennes",
+    "CDF Bench Rest G.C CNTS",
+    "CDF TAR",
+    "Ligue Pi",
+    "Ligue Pistolet25.M",
+    "SM",
+    "Stage U18",
+    "Stage U18",
+    "Vitrolles",
+    "Volmerange les Mines",
+    "et25.M",
+    "to"
+   ],
+   "pastilles": [
+    "5.5→6.6",
+    "13.0→14.0",
+    "27.0→28.0"
+   ]
+  },
+  "juillet 2027": {
+   "textes": [
+    "CDF 25/50 m Moulins",
+    "CNTS",
+    "FOSSE",
+    "ISR",
+    "Ligue -",
+    "Match Inter",
+    "RGX 300.M/ISR",
+    "SAULT",
+    "SKEET"
+   ],
+   "pastilles": [
+    "3.4→4.5"
+   ]
+  },
+  "août 2027": {
+   "textes": [
+    "CDF SM Volmerange les Mines",
+    "CDF Skeet CNTS"
+   ],
+   "pastilles": [
+    "-0.7→1.0",
+    "15.0→16.0"
+   ]
+  },
+  "septembre 2027": {
+   "textes": [
+    "CDF 300.M/ISR CNTS",
+    "CDF FO CNTS"
+   ],
+   "pastilles": []
+  }
+ }
+}
