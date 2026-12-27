@@ -23,7 +23,7 @@ LIGUES = {
  'Picardie': [(F, 'http://liguepicardiedetir.com/calendrier-sportif-picardie-hiver-saison-2026-2027.pdf'), (F, 'http://liguepicardiedetir.com/calendrier-sportif-picardie-ete-saison-2026-2027.pdf')],
  'Franche-Comté': [(L, FC + s, r'calendrier|comp') for s in ('calendrier-régional/', 'calendrier-du-doubs/', 'calendrier-du-jura/', 'calendrier-de-la-haute-saône/', 'calendrier-du-t-de-belfort/')],
  'Auvergne': [(L, 'https://ligue-tir-auvergne.fr/index.php/gestion-sportive/calendriers/calendrier-saison-sportive', r'calendrier_sportif')],
- 'Île-de-France': [(L, 'https://www.lrtidf.org/calendriers/', r'^(calendrier|tab-dates|reg-)[^x]*?(-1)?\.jpg'), (F, 'https://tir570.duckdns.org/Doc-libres/Calendriers/CDTE_Calendrier_Sportif_2026-27_V1.pdf')],
+ 'Île-de-France': [(L, 'https://www.lrtidf.org/calendriers/', r'^(calendrier|tab-dates|reg-)[^x]*?(-1)?\.jpg')],
  'Lyonnais': [(T, 'https://liguelyonnaisfftir.org/championnats-régionaux-a-venir')],
  'La Réunion': [(F, 'https://www.ligue-de-tir-la-reunion.org/documents/calendrier-sportif-saison-2026-2027-460833')],
  'Corse': [(T, 'https://www.liguedetircorse.fr/compétitions')],
@@ -57,7 +57,7 @@ def relever(sources):
             elif s[0] == T: etat[s[1]] = empreinte(texte(lire(s[1])))
             else:
                 h, n = html.unescape(lire(s[1]).decode('utf8', 'replace')), 0
-                for x in sorted(set(re.findall(r'(?:href|src)="([^"]+\.(?:pdf|jpe?g|xlsx))(?:\?[^"]*)?"', h, re.I))):
+                for x in sorted(set(re.findall(r"""(?:href|src)=["']([^"'>]+\.(?:pdf|jpe?g|xlsx))(?:\?[^"'>]*)?["']""", h, re.I))):
                     if re.search(s[2], urllib.parse.unquote_plus(x.rsplit('/', 1)[1]), re.I):
                         n += 1; u = urllib.parse.urljoin(s[1], x)
                         if u not in etat: etat[u] = empreinte(lire(u))
